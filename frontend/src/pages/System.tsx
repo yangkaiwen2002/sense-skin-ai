@@ -15,6 +15,15 @@ import {
 } from "../services/workspace";
 
 export default function System() {
+  const [providers, setProviders] = useState<
+    {
+      id: string;
+      detail: string;
+      url?: string;
+      mapped_items?: number;
+      last_attempt?: { status: string; checked_at: string };
+    }[]
+  >([]);
   const [status, setStatus] = useState<RuntimeStatus | null>(null),
     [error, setError] = useState(""),
     [loading, setLoading] = useState(false);
@@ -31,6 +40,10 @@ export default function System() {
     setError("");
     try {
       setStatus(await workspaceRequest<RuntimeStatus>("/workspace/status"));
+      const data = await workspaceRequest<{ providers: typeof providers }>(
+        "/items/providers",
+      );
+      setProviders(data.providers);
     } catch (e) {
       setError((e as Error).message);
     } finally {
@@ -222,6 +235,40 @@ export default function System() {
           </section>
         </>
       )}
+      <section className="provider-diagnostics" aria-label="真实行情接入状态">
+        {providers.map((p) => (
+          <article className="surface-card" key={p.id}>
+            <h3>{p.id}</h3>
+            <p>{p.detail}</p>
+            {p.mapped_items !== undefined && (
+              <p>已映射 {p.mapped_items} 个商品规格</p>
+            )}
+            {p.last_attempt && (
+              <p>
+                最近尝试：
+                {p.last_attempt.status === "ok"
+                  ? "成功"
+                  : "未成功 · " + p.last_attempt.status}{" "}
+                · {new Date(p.last_attempt.checked_at).toLocaleString("zh-CN")}
+              </p>
+            )}
+            {p.url && (
+              <a
+                className="knowledge-research-link"
+                href={p.url}
+                target="_blank"
+                rel="noreferrer"
+              >
+                开放平台申请 ↗
+              </a>
+            )}
+          </article>
+        ))}
+      </section>
+      <p className="notice">
+        <Link to="/knowledge">打开完整知识库 →</Link>
+        　按分类、来源浏览万条基础资料与规则，查看原文和核验日期。
+      </p>
       <div className="system-grid">
         <section className="surface-card system-card">
           <div className="card-title">
@@ -268,7 +315,7 @@ export default function System() {
             <Flask size={22} />
             <h2>检索质量评估</h2>
           </div>
-          <p>运行仓库中的 24 条中英文标注问题，检查当前检索器的 Top 3 结果。</p>
+          <p>运行当前版本的中英文标注问题，检查扩容语料上的 Top 3 结果。</p>
           <button
             className="action-secondary"
             disabled={evaluating}

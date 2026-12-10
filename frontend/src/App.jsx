@@ -3,6 +3,7 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import Navbar from "./components/Navbar";
 import WorkspaceBanner from "./components/WorkspaceBanner";
 import { lazy, Suspense, useEffect } from "react";
+const Knowledge = lazy(() => import("./pages/Knowledge"));
 const Library = lazy(() => import("./pages/Library"));
 const System = lazy(() => import("./pages/System"));
 const News = lazy(() => import("./pages/News"));
@@ -44,6 +45,7 @@ export default function App() {
               }
             >
               <Routes>
+                <Route path="/knowledge" element={<Knowledge />} />
                 <Route path="/library" element={<Library />} />
                 <Route path="/system" element={<System />} />
                 <Route path="/news" element={<News />} />

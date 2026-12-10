@@ -13,6 +13,8 @@ async function request(path, options = {}) {
   }
 }
 
+export const getCatalog = (params) =>
+  request(`/items/catalog?${new URLSearchParams(params)}`);
 export const getItems = (limit = 50) => request(`/items?limit=${limit}`);
 export const searchItems = (q) =>
   request(`/items/search?q=${encodeURIComponent(q)}`);

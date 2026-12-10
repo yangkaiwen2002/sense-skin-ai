@@ -30,6 +30,8 @@ class ItemOverview(BaseModel):
     stattrak: bool = False
     souvenir: bool = False
     icon_url: str | None = None
+    market_hash_name: str | None = None
+    catalog: dict = {}
     platforms: list[PlatformAnalytics] = []
 
 

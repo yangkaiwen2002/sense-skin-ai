@@ -1,5 +1,7 @@
 from datetime import datetime, timedelta
 from fastapi import APIRouter, Depends, Query
+from typing import Literal
+from app.services.catalog_service import market_page
 from sqlalchemy.orm import Session
 
 from app.database import get_db
@@ -7,6 +9,16 @@ from app.services.item_service import search_items, list_items
 from app.services.market_data import best_quote
 
 router = APIRouter(prefix="/items", tags=["items"])
+
+
+@router.get('/catalog')
+def catalog_page(q: str = Query('',max_length=200), category: str = Query('',max_length=80),
+                 exterior: str = Query('',max_length=80),
+                 source: Literal['','observed','demo','legacy_unknown','missing'] = '',
+                 sort: Literal['default','price-asc','price-desc'] = 'default',
+                 offset: int = Query(0,ge=0,le=100000), limit: int = Query(24,ge=1,le=100),
+                 db: Session = Depends(get_db)):
+    return market_page(db,q,category,exterior,source,sort,offset,limit)
 
 
 @router.get("")

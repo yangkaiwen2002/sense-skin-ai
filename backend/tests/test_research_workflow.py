@@ -97,7 +97,7 @@ def test_short_followup_keeps_item_context_for_retrieval(research, monkeypatch):
     client, _ = research
     queries = []
     class Recorder:
-        def search(self, query, top_k):
+        def search(self, query, top_k, **kwargs):
             queries.append(query)
             return {'results': []}
     monkeypatch.setattr(service, 'get_retriever', Recorder)

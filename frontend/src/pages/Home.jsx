@@ -19,7 +19,7 @@ import EmptyState from "../components/ui/EmptyState";
 import Skeleton from "../components/ui/Skeleton";
 import ErrorState from "../components/ui/ErrorState";
 import {
-  getItems,
+  getCatalog,
   getOpportunities,
   getMarketSummary,
   getMarketEvents,
@@ -77,6 +77,7 @@ export default function Home() {
     setParams(
       (current) => {
         const next = new URLSearchParams(current);
+        if (key !== "page") next.delete("page");
         if (!value || value === "all" || value === "default") next.delete(key);
         else next.set(key, value);
         return next;
@@ -87,6 +88,15 @@ export default function Home() {
     setExterior = (value) => filter("exterior", value),
     setSort = (value) => filter("sort", value),
     setSourceFilter = (value) => filter("source", value);
+  const [catalog, setCatalog] = useState(null);
+  const [searchInput, setSearchInput] = useState(query);
+  useEffect(() => setSearchInput(query), [query]);
+  useEffect(() => {
+    if (searchInput === query) return;
+    const timer = setTimeout(() => filter("q", searchInput), 250);
+    return () => clearTimeout(timer);
+  }, [searchInput, query]);
+  const page = Math.min(4000, Math.max(0, Number(params.get("page")) || 0));
   const [items, setItems] = useState([]),
     [opportunities, setOpp] = useState([]);
   const [news, setNews] = useState([]);
@@ -102,50 +112,30 @@ export default function Home() {
     [loadError, setLoadError] = useState(false);
   const [busy, setBusy] = useState(""),
     [actionError, setActionError] = useState("");
-  const categories = useMemo(
-    () => [...new Set(items.map((i) => i.weapon_type).filter(Boolean))],
-    [items],
-  );
-  const exteriors = useMemo(
-    () => [...new Set(items.map((i) => i.exterior).filter(Boolean))],
-    [items],
-  );
-  const visible = useMemo(() => {
-    const result = items.filter(
-      (i) =>
-        i.item_name.toLowerCase().includes(query.toLowerCase()) &&
-        (category === "all" || i.weapon_type === category) &&
-        (exterior === "all" || i.exterior === exterior) &&
-        (sourceFilter === "all" ||
-          (sourceFilter === "legacy_unknown"
-            ? !["observed", "demo"].includes(i.price_kind)
-            : i.price_kind === sourceFilter)),
-    );
-    return sort === "default"
-      ? result
-      : [...result].sort((a, b) =>
-          a.current_price == null
-            ? b.current_price == null
-              ? 0
-              : 1
-            : b.current_price == null
-              ? -1
-              : sort === "price-asc"
-                ? a.current_price - b.current_price
-                : b.current_price - a.current_price,
-        );
-  }, [items, category, exterior, sort, sourceFilter, query]);
+  const categories = catalog?.categories || [];
+  const exteriors = catalog?.exteriors || [];
+  const visible = items;
   useEffect(() => {
-    load();
+    setLoading(true);
+    const timer = setTimeout(() => load(), query ? 250 : 0);
     return () => {
+      clearTimeout(timer);
       loadVersion.current++;
     };
-  }, []);
+  }, [category, exterior, sort, sourceFilter, query, page]);
   async function load(initial = true) {
     const version = ++loadVersion.current;
     if (initial) setLoading(true);
     const [data, opp, sum, evt, official] = await Promise.all([
-      getItems(50),
+      getCatalog({
+        q: query,
+        category: category === "all" ? "" : category,
+        exterior: exterior === "all" ? "" : exterior,
+        sort,
+        source: sourceFilter === "all" ? "" : sourceFilter,
+        offset: page * 24,
+        limit: 24,
+      }),
       getOpportunities(8),
       getMarketSummary(),
       getMarketEvents(),
@@ -154,7 +144,10 @@ export default function Home() {
     if (version !== loadVersion.current) return;
     setLoadError(data === null);
     setNewsFailed(official === null);
-    if (data) setItems(data);
+    if (data) {
+      setCatalog(data);
+      setItems(data.items);
+    }
     setOpportunitiesFailed(opp === null);
     if (opp) setOpp(opp.opportunities || []);
     if (sum) setSummary(sum);
@@ -213,8 +206,8 @@ export default function Home() {
               <span className="sr-only">搜索市场饰品</span>
               <input
                 placeholder="搜索饰品、武器或皮肤名称…"
-                value={query}
-                onChange={(e) => filter("q", e.target.value)}
+                value={searchInput}
+                onChange={(e) => setSearchInput(e.target.value)}
               />
             </label>
             <button className="text-action" onClick={research}>
@@ -223,7 +216,14 @@ export default function Home() {
             </button>
           </div>
         </div>
-        <MarketMetrics items={visible} total={items.length} loading={loading} failed={loadError} />
+        <MarketMetrics
+          items={visible}
+          total={catalog?.catalog_total || 0}
+          matched={catalog?.total}
+          metrics={catalog?.metrics}
+          loading={loading}
+          failed={loadError}
+        />
         <div className="market-context">
           <div className="market-pulse">
             <span className="pulse-heading">
@@ -267,7 +267,7 @@ export default function Home() {
             {actionNote}
           </p>
         )}
-        {!loading && !loadError && !items.length && (
+        {!loading && !loadError && catalog?.catalog_total === 0 && (
           <EmptyState
             icon={MagnifyingGlass}
             title="还没有饰品数据"
@@ -287,7 +287,9 @@ export default function Home() {
         <section id="market-catalog" className="catalog-section">
           <div className="catalog-tabs">
             <h2>全部饰品</h2>
-            <span>{visible.length} 件饰品</span>
+            <span>
+              {catalog?.total?.toLocaleString() || 0} 个规格 · 每页 24 件
+            </span>
             <Button
               size="sm"
               variant="ghost"
@@ -296,7 +298,7 @@ export default function Home() {
               onClick={() => act("prices", refreshPrices)}
             >
               <ArrowsClockwise size={14} />
-              {busy === "prices" ? "正在刷新价格…" : "刷新价格"}
+              {busy === "prices" ? "正在更新报价…" : "更新工作区报价"}
             </Button>
           </div>
           <div className="catalog-filters">
@@ -348,6 +350,7 @@ export default function Home() {
                   <option value="observed">采集报价</option>
                   <option value="demo">演示数据</option>
                   <option value="legacy_unknown">来源未核验</option>
+                  <option value="missing">等待采集</option>
                 </select>
               </label>
               <label>
@@ -381,18 +384,39 @@ export default function Home() {
                   />
                 ))}
           </div>
-          {!loading && items.length > 0 && !visible.length && (
-            <div className="catalog-empty">
-              没有符合条件的饰品。
+          {!loading &&
+            !loadError &&
+            catalog?.catalog_total > 0 &&
+            !visible.length && (
+              <div className="catalog-empty">
+                没有符合条件的饰品。
+                <button
+                  onClick={() => {
+                    setParams(new URLSearchParams());
+                  }}
+                >
+                  清除筛选
+                </button>
+              </div>
+            )}
+          {!loading && !loadError && catalog?.total > 24 && (
+            <div className="catalog-pagination">
               <button
-                onClick={() => {
-                  setCategory("all");
-                  setExterior("all");
-                  setSourceFilter("all");
-                  filter("q", "");
-                }}
+                className="action-secondary"
+                disabled={page === 0}
+                onClick={() => filter("page", String(page - 1))}
               >
-                清除筛选
+                上一页
+              </button>
+              <span>
+                第 {page + 1} / {Math.ceil(catalog.total / 24)} 页
+              </span>
+              <button
+                className="action-secondary"
+                disabled={(page + 1) * 24 >= catalog.total}
+                onClick={() => filter("page", String(page + 1))}
+              >
+                下一页
               </button>
             </div>
           )}

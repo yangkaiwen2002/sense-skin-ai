@@ -5,6 +5,7 @@ import {
   Calculator,
   Sparkle,
   Books,
+  BookOpen,
   Newspaper,
   PlugsConnected,
 } from "@phosphor-icons/react";
@@ -14,6 +15,7 @@ const links = [
   { to: "/rent-vs-buy", label: "租买计算", icon: Calculator },
   { to: "/watchlist", label: "自选监控", icon: Star },
   { to: "/news", label: "事件中心", icon: Newspaper },
+  { to: "/knowledge", label: "知识库", icon: BookOpen },
   { to: "/library", label: "研究库", icon: Books },
 ];
 export default function Navbar() {

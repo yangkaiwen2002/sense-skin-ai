@@ -7,6 +7,7 @@ from app.models.price_snapshot import PriceSnapshot
 from app.schemas.analytics import PlatformAnalytics, ItemOverview, PricePoint
 from app.services.market_data import summarize_snapshots
 from app.utils.risk_rules import compute_risk_labels
+from app.services.catalog_service import catalog_metadata
 
 
 def get_item_overview(db: Session, item_id: int) -> ItemOverview | None:
@@ -60,6 +61,8 @@ def get_item_overview(db: Session, item_id: int) -> ItemOverview | None:
         stattrak=item.stattrak,
         souvenir=item.souvenir,
         icon_url=item.icon_url,
+        market_hash_name=item.market_hash_name,
+        catalog=catalog_metadata(item),
         platforms=sorted(platform_analytics, key=lambda p: (p.current_price is None, p.is_stale, p.current_price or 0, p.platform_id)),
     )
 

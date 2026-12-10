@@ -34,7 +34,7 @@ async def status(db: Session = Depends(get_db)):
     rows = db.query(ResearchRun).order_by(ResearchRun.created_at.desc()).limit(100).all()
     successful = [r for r in rows if r.status == "completed"]
     return {"data_mode": settings.DATA_MODE, "model": model, "single_user": True,
-        "catalog_count": db.query(Item).count(), "snapshot_count": db.query(PriceSnapshot).count(),
+        "catalog_count": db.query(Item).filter(Item.catalog_active.is_(True)).count(), "snapshot_count": db.query(PriceSnapshot).count(),
         "runs": {"sample_size": len(rows), "completed": len(successful), "failed": sum(r.status == "failed" for r in rows),
                  "validated_reports": sum(bool(r.artifact and r.artifact.get("validation", {}).get("validated")) for r in successful if r.artifact and r.artifact.get("validation"))},
         "recent_runs": [{"id": r.id, "session_id": r.session_id, "question": r.question, "status": r.status, "mode": r.answer_mode,

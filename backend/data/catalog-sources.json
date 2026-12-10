@@ -1,0 +1,178 @@
+[
+  {
+    "id": "catalog-skins",
+    "title": "CSGO-API / skins",
+    "publisher": "ByMykel · 非 Valve 官方",
+    "source_type": "community",
+    "url": "https://raw.githubusercontent.com/ByMykel/CSGO-API/2e0a0ccb7f92aeb227d618b6648e983b6defc4cd/public/api/en/skins.json",
+    "checked_at": "2026-12-10",
+    "revision": "2e0a0ccb7f92aeb227d618b6648e983b6defc4cd",
+    "license": "MIT",
+    "note": "社区解析的游戏目录快照；不是行情或掉落概率。"
+  },
+  {
+    "id": "catalog-stickers",
+    "title": "CSGO-API / stickers",
+    "publisher": "ByMykel · 非 Valve 官方",
+    "source_type": "community",
+    "url": "https://raw.githubusercontent.com/ByMykel/CSGO-API/2e0a0ccb7f92aeb227d618b6648e983b6defc4cd/public/api/en/stickers.json",
+    "checked_at": "2026-12-10",
+    "revision": "2e0a0ccb7f92aeb227d618b6648e983b6defc4cd",
+    "license": "MIT",
+    "note": "社区解析的游戏目录快照；不是行情或掉落概率。"
+  },
+  {
+    "id": "catalog-collections",
+    "title": "CSGO-API / collections",
+    "publisher": "ByMykel · 非 Valve 官方",
+    "source_type": "community",
+    "url": "https://raw.githubusercontent.com/ByMykel/CSGO-API/2e0a0ccb7f92aeb227d618b6648e983b6defc4cd/public/api/en/collections.json",
+    "checked_at": "2026-12-10",
+    "revision": "2e0a0ccb7f92aeb227d618b6648e983b6defc4cd",
+    "license": "MIT",
+    "note": "社区解析的游戏目录快照；不是行情或掉落概率。"
+  },
+  {
+    "id": "catalog-crates",
+    "title": "CSGO-API / crates",
+    "publisher": "ByMykel · 非 Valve 官方",
+    "source_type": "community",
+    "url": "https://raw.githubusercontent.com/ByMykel/CSGO-API/2e0a0ccb7f92aeb227d618b6648e983b6defc4cd/public/api/en/crates.json",
+    "checked_at": "2026-12-10",
+    "revision": "2e0a0ccb7f92aeb227d618b6648e983b6defc4cd",
+    "license": "MIT",
+    "note": "社区解析的游戏目录快照；不是行情或掉落概率。"
+  },
+  {
+    "id": "catalog-agents",
+    "title": "CSGO-API / agents",
+    "publisher": "ByMykel · 非 Valve 官方",
+    "source_type": "community",
+    "url": "https://raw.githubusercontent.com/ByMykel/CSGO-API/2e0a0ccb7f92aeb227d618b6648e983b6defc4cd/public/api/en/agents.json",
+    "checked_at": "2026-12-10",
+    "revision": "2e0a0ccb7f92aeb227d618b6648e983b6defc4cd",
+    "license": "MIT",
+    "note": "社区解析的游戏目录快照；不是行情或掉落概率。"
+  },
+  {
+    "id": "catalog-patches",
+    "title": "CSGO-API / patches",
+    "publisher": "ByMykel · 非 Valve 官方",
+    "source_type": "community",
+    "url": "https://raw.githubusercontent.com/ByMykel/CSGO-API/2e0a0ccb7f92aeb227d618b6648e983b6defc4cd/public/api/en/patches.json",
+    "checked_at": "2026-12-10",
+    "revision": "2e0a0ccb7f92aeb227d618b6648e983b6defc4cd",
+    "license": "MIT",
+    "note": "社区解析的游戏目录快照；不是行情或掉落概率。"
+  },
+  {
+    "id": "catalog-graffiti",
+    "title": "CSGO-API / graffiti",
+    "publisher": "ByMykel · 非 Valve 官方",
+    "source_type": "community",
+    "url": "https://raw.githubusercontent.com/ByMykel/CSGO-API/2e0a0ccb7f92aeb227d618b6648e983b6defc4cd/public/api/en/graffiti.json",
+    "checked_at": "2026-12-10",
+    "revision": "2e0a0ccb7f92aeb227d618b6648e983b6defc4cd",
+    "license": "MIT",
+    "note": "社区解析的游戏目录快照；不是行情或掉落概率。"
+  },
+  {
+    "id": "catalog-music_kits",
+    "title": "CSGO-API / music_kits",
+    "publisher": "ByMykel · 非 Valve 官方",
+    "source_type": "community",
+    "url": "https://raw.githubusercontent.com/ByMykel/CSGO-API/2e0a0ccb7f92aeb227d618b6648e983b6defc4cd/public/api/en/music_kits.json",
+    "checked_at": "2026-12-10",
+    "revision": "2e0a0ccb7f92aeb227d618b6648e983b6defc4cd",
+    "license": "MIT",
+    "note": "社区解析的游戏目录快照；不是行情或掉落概率。"
+  },
+  {
+    "id": "catalog-keychains",
+    "title": "CSGO-API / keychains",
+    "publisher": "ByMykel · 非 Valve 官方",
+    "source_type": "community",
+    "url": "https://raw.githubusercontent.com/ByMykel/CSGO-API/2e0a0ccb7f92aeb227d618b6648e983b6defc4cd/public/api/en/keychains.json",
+    "checked_at": "2026-12-10",
+    "revision": "2e0a0ccb7f92aeb227d618b6648e983b6defc4cd",
+    "license": "MIT",
+    "note": "社区解析的游戏目录快照；不是行情或掉落概率。"
+  },
+  {
+    "id": "catalog-collectibles",
+    "title": "CSGO-API / collectibles",
+    "publisher": "ByMykel · 非 Valve 官方",
+    "source_type": "community",
+    "url": "https://raw.githubusercontent.com/ByMykel/CSGO-API/2e0a0ccb7f92aeb227d618b6648e983b6defc4cd/public/api/en/collectibles.json",
+    "checked_at": "2026-12-10",
+    "revision": "2e0a0ccb7f92aeb227d618b6648e983b6defc4cd",
+    "license": "MIT",
+    "note": "社区解析的游戏目录快照；不是行情或掉落概率。"
+  },
+  {
+    "id": "catalog-keys",
+    "title": "CSGO-API / keys",
+    "publisher": "ByMykel · 非 Valve 官方",
+    "source_type": "community",
+    "url": "https://raw.githubusercontent.com/ByMykel/CSGO-API/2e0a0ccb7f92aeb227d618b6648e983b6defc4cd/public/api/en/keys.json",
+    "checked_at": "2026-12-10",
+    "revision": "2e0a0ccb7f92aeb227d618b6648e983b6defc4cd",
+    "license": "MIT",
+    "note": "社区解析的游戏目录快照；不是行情或掉落概率。"
+  },
+  {
+    "id": "catalog-base_weapons",
+    "title": "CSGO-API / base_weapons",
+    "publisher": "ByMykel · 非 Valve 官方",
+    "source_type": "community",
+    "url": "https://raw.githubusercontent.com/ByMykel/CSGO-API/2e0a0ccb7f92aeb227d618b6648e983b6defc4cd/public/api/en/base_weapons.json",
+    "checked_at": "2026-12-10",
+    "revision": "2e0a0ccb7f92aeb227d618b6648e983b6defc4cd",
+    "license": "MIT",
+    "note": "社区解析的游戏目录快照；不是行情或掉落概率。"
+  },
+  {
+    "id": "catalog-highlights",
+    "title": "CSGO-API / highlights",
+    "publisher": "ByMykel · 非 Valve 官方",
+    "source_type": "community",
+    "url": "https://raw.githubusercontent.com/ByMykel/CSGO-API/2e0a0ccb7f92aeb227d618b6648e983b6defc4cd/public/api/en/highlights.json",
+    "checked_at": "2026-12-10",
+    "revision": "2e0a0ccb7f92aeb227d618b6648e983b6defc4cd",
+    "license": "MIT",
+    "note": "社区解析的游戏目录快照；不是行情或掉落概率。"
+  },
+  {
+    "id": "catalog-tools",
+    "title": "CSGO-API / tools",
+    "publisher": "ByMykel · 非 Valve 官方",
+    "source_type": "community",
+    "url": "https://raw.githubusercontent.com/ByMykel/CSGO-API/2e0a0ccb7f92aeb227d618b6648e983b6defc4cd/public/api/en/tools.json",
+    "checked_at": "2026-12-10",
+    "revision": "2e0a0ccb7f92aeb227d618b6648e983b6defc4cd",
+    "license": "MIT",
+    "note": "社区解析的游戏目录快照；不是行情或掉落概率。"
+  },
+  {
+    "id": "catalog-pets",
+    "title": "CSGO-API / pets",
+    "publisher": "ByMykel · 非 Valve 官方",
+    "source_type": "community",
+    "url": "https://raw.githubusercontent.com/ByMykel/CSGO-API/2e0a0ccb7f92aeb227d618b6648e983b6defc4cd/public/api/en/pets.json",
+    "checked_at": "2026-12-10",
+    "revision": "2e0a0ccb7f92aeb227d618b6648e983b6defc4cd",
+    "license": "MIT",
+    "note": "社区解析的游戏目录快照；不是行情或掉落概率。"
+  },
+  {
+    "id": "catalog-skins_not_grouped",
+    "title": "CSGO-API / skins_not_grouped",
+    "publisher": "ByMykel · 非 Valve 官方",
+    "source_type": "community",
+    "url": "https://raw.githubusercontent.com/ByMykel/CSGO-API/2e0a0ccb7f92aeb227d618b6648e983b6defc4cd/public/api/en/skins_not_grouped.json",
+    "checked_at": "2026-12-10",
+    "revision": "2e0a0ccb7f92aeb227d618b6648e983b6defc4cd",
+    "license": "MIT",
+    "note": "社区解析的游戏目录快照；不是行情或掉落概率。"
+  }
+]

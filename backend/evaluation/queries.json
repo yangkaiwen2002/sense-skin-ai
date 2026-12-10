@@ -1,6 +1,6 @@
 {
-  "version": "1.0",
-  "limitations": "24 author-labeled smoke queries over 32 static entries; not a held-out benchmark, human relevance study, or verification of market facts. Labels cover selected relevant entries, not exhaustive relevance. English queries deliberately test cross-language limitations. Latency excludes model loading and is machine-dependent. No weights tuned on these queries.",
+  "version": "2.0",
+  "limitations": "Author-labeled lexical regression set on 19180 entries. Retains 24 old questions, adds rule-topic queries and exact bilingual catalog names. Not held out, not exhaustive relevance, not fact accuracy. Corpus and labels changed; v1 and v2 metrics are not directly comparable.",
   "queries": [
     {
       "id": "zh-01",
@@ -200,6 +200,630 @@
       "relevant_ids": [
         32,
         9
+      ]
+    },
+    {
+      "id": "rules-zh-33",
+      "language": "zh",
+      "query": "Steam 交易保护的七天窗口",
+      "relevant_ids": [
+        33
+      ]
+    },
+    {
+      "id": "rules-en-33",
+      "language": "en",
+      "query": "trade protection seven days 7 day cooldown",
+      "relevant_ids": [
+        33
+      ]
+    },
+    {
+      "id": "rules-zh-34",
+      "language": "zh",
+      "query": "撤回交易会发生什么",
+      "relevant_ids": [
+        34
+      ]
+    },
+    {
+      "id": "rules-en-34",
+      "language": "en",
+      "query": "reverse trade reversal thirty days 30 days",
+      "relevant_ids": [
+        34
+      ]
+    },
+    {
+      "id": "rules-zh-35",
+      "language": "zh",
+      "query": "交易保护与传统交易暂挂不同",
+      "relevant_ids": [
+        35
+      ]
+    },
+    {
+      "id": "rules-en-35",
+      "language": "en",
+      "query": "trade hold escrow protection immediately delivered",
+      "relevant_ids": [
+        35
+      ]
+    },
+    {
+      "id": "rules-zh-36",
+      "language": "zh",
+      "query": "Steam 市场费用与确认页",
+      "relevant_ids": [
+        36
+      ]
+    },
+    {
+      "id": "rules-en-36",
+      "language": "en",
+      "query": "Steam fee 5% 10% buyer seller net proceeds",
+      "relevant_ids": [
+        36
+      ]
+    },
+    {
+      "id": "rules-zh-37",
+      "language": "zh",
+      "query": "Steam 求购单的最高支出与余额",
+      "relevant_ids": [
+        37
+      ]
+    },
+    {
+      "id": "rules-en-37",
+      "language": "en",
+      "query": "buy orders wallet balance maximum price",
+      "relevant_ids": [
+        37
+      ]
+    },
+    {
+      "id": "rules-zh-38",
+      "language": "zh",
+      "query": "Steam 市场成交与退款边界",
+      "relevant_ids": [
+        38
+      ]
+    },
+    {
+      "id": "rules-en-38",
+      "language": "en",
+      "query": "market purchase final refund reversal",
+      "relevant_ids": [
+        38
+      ]
+    },
+    {
+      "id": "rules-zh-39",
+      "language": "zh",
+      "query": "市场不可交易：先查看账户与物品限制",
+      "relevant_ids": [
+        39
+      ]
+    },
+    {
+      "id": "rules-en-39",
+      "language": "en",
+      "query": "cannot trade market restrictions guard account",
+      "relevant_ids": [
+        39
+      ]
+    },
+    {
+      "id": "rules-zh-40",
+      "language": "zh",
+      "query": "Valve 官方箱子租赁的成本与期限",
+      "relevant_ids": [
+        40
+      ]
+    },
+    {
+      "id": "rules-en-40",
+      "language": "en",
+      "query": "official weapon rentals case key Open to Rent seven days",
+      "relevant_ids": [
+        40
+      ]
+    },
+    {
+      "id": "rules-zh-41",
+      "language": "zh",
+      "query": "官方租用武器能否改名、贴纸或拥有 StatTrak",
+      "relevant_ids": [
+        41
+      ]
+    },
+    {
+      "id": "rules-en-41",
+      "language": "en",
+      "query": "rented weapons stickers name tags StatTrak inventory",
+      "relevant_ids": [
+        41
+      ]
+    },
+    {
+      "id": "rules-zh-42",
+      "language": "zh",
+      "query": "汰换合约：旧 FAQ 与更新冲突",
+      "relevant_ids": [
+        42
+      ]
+    },
+    {
+      "id": "rules-en-42",
+      "language": "en",
+      "query": "trade up contracts Covert five red skins outdated FAQ",
+      "relevant_ids": [
+        42
+      ]
+    },
+    {
+      "id": "rules-zh-43",
+      "language": "zh",
+      "query": "五件隐秘级合约：普通版与 StatTrak",
+      "relevant_ids": [
+        43
+      ]
+    },
+    {
+      "id": "rules-en-43",
+      "language": "en",
+      "query": "five covert trade up StatTrak knife gloves contract",
+      "relevant_ids": [
+        43
+      ]
+    },
+    {
+      "id": "rules-zh-44",
+      "language": "zh",
+      "query": "传统十件汰换：版本与收藏品限制",
+      "relevant_ids": [
+        44
+      ]
+    },
+    {
+      "id": "rules-en-44",
+      "language": "en",
+      "query": "ten skins trade up same rarity collection",
+      "relevant_ids": [
+        44
+      ]
+    },
+    {
+      "id": "rules-zh-45",
+      "language": "zh",
+      "query": "挂件如何拆卸并重新使用",
+      "relevant_ids": [
+        45
+      ]
+    },
+    {
+      "id": "rules-en-45",
+      "language": "en",
+      "query": "charm detach keychain detachment return inventory",
+      "relevant_ids": [
+        45
+      ]
+    },
+    {
+      "id": "rules-zh-46",
+      "language": "zh",
+      "query": "挂件拆卸次数从哪里来",
+      "relevant_ids": [
+        46
+      ]
+    },
+    {
+      "id": "rules-en-46",
+      "language": "en",
+      "query": "charm detachment charges armory care package",
+      "relevant_ids": [
+        46
+      ]
+    },
+    {
+      "id": "rules-zh-47",
+      "language": "zh",
+      "query": "布章移除后不会返回库存",
+      "relevant_ids": [
+        47
+      ]
+    },
+    {
+      "id": "rules-en-47",
+      "language": "en",
+      "query": "agent patch remove reposition inventory",
+      "relevant_ids": [
+        47
+      ]
+    },
+    {
+      "id": "rules-zh-48",
+      "language": "zh",
+      "query": "存储组件容量与使用限制",
+      "relevant_ids": [
+        48
+      ]
+    },
+    {
+      "id": "rules-en-48",
+      "language": "en",
+      "query": "Storage Unit 1000 inventory hidden trade",
+      "relevant_ids": [
+        48
+      ]
+    },
+    {
+      "id": "rules-zh-49",
+      "language": "zh",
+      "query": "涂鸦解封与使用次数",
+      "relevant_ids": [
+        49
+      ]
+    },
+    {
+      "id": "rules-en-49",
+      "language": "en",
+      "query": "graffiti 50 charges unseal sealed",
+      "relevant_ids": [
+        49
+      ]
+    },
+    {
+      "id": "rules-zh-50",
+      "language": "zh",
+      "query": "名称标签的永久性",
+      "relevant_ids": [
+        50
+      ]
+    },
+    {
+      "id": "rules-en-50",
+      "language": "en",
+      "query": "Name Tag rename remove position",
+      "relevant_ids": [
+        50
+      ]
+    },
+    {
+      "id": "rules-zh-51",
+      "language": "zh",
+      "query": "StatTrak 计数交换工具的条件",
+      "relevant_ids": [
+        51
+      ]
+    },
+    {
+      "id": "rules-en-51",
+      "language": "en",
+      "query": "StatTrak Swap Tool kills transfer same weapon",
+      "relevant_ids": [
+        51
+      ]
+    },
+    {
+      "id": "rules-zh-52",
+      "language": "zh",
+      "query": "Major 观赛通行证与纪念包",
+      "relevant_ids": [
+        52
+      ]
+    },
+    {
+      "id": "rules-en-52",
+      "language": "en",
+      "query": "Viewer Pass souvenir package watching drops Major",
+      "relevant_ids": [
+        52
+      ]
+    },
+    {
+      "id": "rules-zh-53",
+      "language": "zh",
+      "query": "Pick’Em 是否需要购买战队印花",
+      "relevant_ids": [
+        53
+      ]
+    },
+    {
+      "id": "rules-en-53",
+      "language": "en",
+      "query": "PickEm team stickers Viewer Pass",
+      "relevant_ids": [
+        53
+      ]
+    },
+    {
+      "id": "rules-zh-54",
+      "language": "zh",
+      "query": "交易报价不支持直接转移钱包余额",
+      "relevant_ids": [
+        54
+      ]
+    },
+    {
+      "id": "rules-en-54",
+      "language": "en",
+      "query": "wallet credit trade scam money gift card",
+      "relevant_ids": [
+        54
+      ]
+    },
+    {
+      "id": "rules-zh-55",
+      "language": "zh",
+      "query": "核对交易对象和物品",
+      "relevant_ids": [
+        55
+      ]
+    },
+    {
+      "id": "rules-en-55",
+      "language": "en",
+      "query": "trade scam impersonation middleman empty offer",
+      "relevant_ids": [
+        55
+      ]
+    },
+    {
+      "id": "rules-zh-56",
+      "language": "zh",
+      "query": "Float 数值与显示精度",
+      "relevant_ids": [
+        56
+      ]
+    },
+    {
+      "id": "rules-en-56",
+      "language": "en",
+      "query": "float precision duplicate floats IEEE 754",
+      "relevant_ids": [
+        56
+      ]
+    },
+    {
+      "id": "catalog-zh-0",
+      "language": "zh",
+      "query": "印花 | dupreeh（全息）| 2022年里约热内卢锦标赛",
+      "relevant_ids": [
+        141211190168693
+      ]
+    },
+    {
+      "id": "catalog-en-0",
+      "language": "en",
+      "query": "Sticker | dupreeh (Holo) | Rio 2022",
+      "relevant_ids": [
+        141211190168693
+      ]
+    },
+    {
+      "id": "catalog-zh-1",
+      "language": "zh",
+      "query": "穿肠刀",
+      "relevant_ids": [
+        171706101676818
+      ]
+    },
+    {
+      "id": "catalog-en-1",
+      "language": "en",
+      "query": "Gut Knife",
+      "relevant_ids": [
+        171706101676818
+      ]
+    },
+    {
+      "id": "catalog-zh-2",
+      "language": "zh",
+      "query": "宠物鸡 | Polish (Orange White Blue)",
+      "relevant_ids": [
+        178053337731453
+      ]
+    },
+    {
+      "id": "catalog-en-2",
+      "language": "en",
+      "query": "Pet Chicken | Polish (Orange White Blue)",
+      "relevant_ids": [
+        178053337731453
+      ]
+    },
+    {
+      "id": "catalog-zh-3",
+      "language": "zh",
+      "query": "2017年克拉科夫锦标赛古堡激战纪念包",
+      "relevant_ids": [
+        145393459122846
+      ]
+    },
+    {
+      "id": "catalog-en-3",
+      "language": "en",
+      "query": "Krakow 2017 Cobblestone Souvenir Package",
+      "relevant_ids": [
+        145393459122846
+      ]
+    },
+    {
+      "id": "catalog-zh-4",
+      "language": "zh",
+      "query": "StatTrak™ 数据互换器",
+      "relevant_ids": [
+        89070412987615
+      ]
+    },
+    {
+      "id": "catalog-en-4",
+      "language": "en",
+      "query": "StatTrak™ Swap Tool",
+      "relevant_ids": [
+        89070412987615
+      ]
+    },
+    {
+      "id": "catalog-zh-5",
+      "language": "zh",
+      "query": "布章 | 爱莉克斯",
+      "relevant_ids": [
+        107878344430414
+      ]
+    },
+    {
+      "id": "catalog-en-5",
+      "language": "en",
+      "query": "Patch | Alyx",
+      "relevant_ids": [
+        107878344430414
+      ]
+    },
+    {
+      "id": "catalog-zh-6",
+      "language": "zh",
+      "query": "挂件 | 大聪明",
+      "relevant_ids": [
+        119468580680655
+      ]
+    },
+    {
+      "id": "catalog-en-6",
+      "language": "en",
+      "query": "Charm | Big Brain",
+      "relevant_ids": [
+        119468580680655
+      ]
+    },
+    {
+      "id": "catalog-zh-7",
+      "language": "zh",
+      "query": "准备就绪的列赞 | 军刀",
+      "relevant_ids": [
+        94749772768821
+      ]
+    },
+    {
+      "id": "catalog-en-7",
+      "language": "en",
+      "query": "Rezan The Ready | Sabre",
+      "relevant_ids": [
+        94749772768821
+      ]
+    },
+    {
+      "id": "catalog-zh-8",
+      "language": "zh",
+      "query": "凤凰收藏品",
+      "relevant_ids": [
+        130135253013363
+      ]
+    },
+    {
+      "id": "catalog-en-8",
+      "language": "en",
+      "query": "The Phoenix Collection",
+      "relevant_ids": [
+        130135253013363
+      ]
+    },
+    {
+      "id": "catalog-zh-9",
+      "language": "zh",
+      "query": "咆哮胸章",
+      "relevant_ids": [
+        134590907584309
+      ]
+    },
+    {
+      "id": "catalog-en-9",
+      "language": "en",
+      "query": "Howl Pin",
+      "relevant_ids": [
+        134590907584309
+      ]
+    },
+    {
+      "id": "catalog-zh-10",
+      "language": "zh",
+      "query": "封装的涂鸦 | 担心 (纯紫)",
+      "relevant_ids": [
+        141126215767693
+      ]
+    },
+    {
+      "id": "catalog-en-10",
+      "language": "en",
+      "query": "Sealed Graffiti | Worry (Violent Violet)",
+      "relevant_ids": [
+        141126215767693
+      ]
+    },
+    {
+      "id": "catalog-zh-11",
+      "language": "zh",
+      "query": "P250 | 葡萄酒",
+      "relevant_ids": [
+        139537531265866
+      ]
+    },
+    {
+      "id": "catalog-en-11",
+      "language": "en",
+      "query": "P250 | Vino Primo",
+      "relevant_ids": [
+        139537531265866
+      ]
+    },
+    {
+      "id": "catalog-zh-12",
+      "language": "zh",
+      "query": "挂件（纪念品） | 2025年奥斯汀锦标赛高光时刻 | 超级奶爸四杀救世",
+      "relevant_ids": [
+        145489412933960
+      ]
+    },
+    {
+      "id": "catalog-en-12",
+      "language": "en",
+      "query": "Souvenir Charm | Austin 2025 Highlight | Quad Kill And A Clutch",
+      "relevant_ids": [
+        145489412933960
+      ]
+    },
+    {
+      "id": "catalog-zh-13",
+      "language": "zh",
+      "query": "画廊武器箱钥匙",
+      "relevant_ids": [
+        150282245480544
+      ]
+    },
+    {
+      "id": "catalog-en-13",
+      "language": "en",
+      "query": "Gallery Case Key",
+      "relevant_ids": [
+        150282245480544
+      ]
+    },
+    {
+      "id": "catalog-zh-14",
+      "language": "zh",
+      "query": "音乐盒 | Midnight Riders - 圣诞之欲",
+      "relevant_ids": [
+        138257852624612
+      ]
+    },
+    {
+      "id": "catalog-en-14",
+      "language": "en",
+      "query": "Music Kit | Midnight Riders, All I Want for Christmas",
+      "relevant_ids": [
+        138257852624612
       ]
     }
   ]

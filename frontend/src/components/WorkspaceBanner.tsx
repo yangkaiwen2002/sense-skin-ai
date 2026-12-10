@@ -26,7 +26,7 @@ export default function WorkspaceBanner() {
             ? "后端连接失败"
             : status
               ? status.data_mode === "mock"
-                ? "演示工作区 · 行情与事件为 Mock 数据"
+                ? "含演示数据 · 可按件采集真实报价，请核对来源标签"
                 : "行情工作区 · 请核对每条数据来源"
               : "正在检查工作区…"}
         </span>

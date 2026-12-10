@@ -14,6 +14,7 @@ from time import perf_counter
 
 import numpy as np
 from app.rag.retriever import HybridRetriever
+from app.rag.corpus import load_corpus, corpus_hash
 
 BACKEND = Path(__file__).resolve().parents[2]
 
@@ -85,7 +86,7 @@ def main():
     raw = args.dataset.read_bytes()
     dataset = json.loads(raw)
     cases = dataset['queries']
-    ids = {e['id'] for e in json.loads(args.knowledge.read_text())}
+    ids = {e.id for e in load_corpus(args.knowledge)}
     if len({c['id'] for c in cases}) != len(cases):
         parser.error('duplicate query IDs')
     if any(not c['relevant_ids'] or set(c['relevant_ids']) - ids for c in cases):
@@ -94,7 +95,7 @@ def main():
     if args.semantic:
         modes['hybrid_rrf'] = ('tfidf', 'bm25', 'faiss')
     report = {'dataset_version': dataset['version'], 'dataset_sha256': hashlib.sha256(raw).hexdigest(),
-              'corpus_sha256': hashlib.sha256(args.knowledge.read_bytes()).hexdigest(),
+              'corpus_sha256': corpus_hash(args.knowledge),
               'top_k': args.top_k, 'corpus_size': len(ids),
               'limitations': dataset['limitations'], 'modes': {}}
     for name, engines in modes.items():

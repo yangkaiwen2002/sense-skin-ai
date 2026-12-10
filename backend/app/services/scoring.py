@@ -34,6 +34,7 @@ if TYPE_CHECKING:
 RARITY_SCORES: dict[str, int] = {
     "违禁": 95, "隐秘": 85, "保密": 70,
     "受限": 55, "军规": 40, "精工": 32, "普通": 20,
+    "隐秘级": 85, "保密级": 70, "受限级": 55, "军规级": 40, "工业级": 32, "消费级": 20,
 }
 EXTERIOR_SCORES: dict[str, int] = {
     "崭新出厂": 95, "略有磨损": 80, "久经沙场": 60,
@@ -42,6 +43,7 @@ EXTERIOR_SCORES: dict[str, int] = {
 CATEGORY_DEMAND_BASE: dict[str, int] = {
     "刀": 80, "手套": 75, "狙击枪": 65, "步枪": 60,
     "手枪": 55, "冲锋枪": 45, "霰弹枪": 35, "机枪": 28,
+    "匕首": 80, "微型冲锋枪": 45, "重型武器": 35,
 }
 
 WEIGHTS = {
@@ -100,7 +102,7 @@ def _build_reasons_and_risks(
     if ss.rarity >= 95:
         reasons.append("违禁级品（全球仅 M4A4 | Howl），收藏价值极为稀缺")
     elif ss.rarity >= 85:
-        reasons.append("隐秘级稀有度，市场流通量极少，长期保值性强")
+        reasons.append("隐秘级稀有度；实际供应量和保值能力仍需市场数据验证")
     elif ss.rarity >= 70:
         reasons.append(f"保密级稀有度（{item.rarity}），具备一定收藏溢价")
 
@@ -108,11 +110,11 @@ def _build_reasons_and_risks(
     if ss.exterior >= 90:
         reasons.append("崭新出厂品相，磨损最低，适合收藏及溢价流转")
     elif ss.exterior >= 75:
-        reasons.append("略有磨损品相良好，外观接近全新，持有价值稳定")
+        reasons.append("略有磨损外观等级；具体品相需核对检视图和磨损值")
 
     # Liquidity
     if ss.liquidity >= 65:
-        reasons.append(f"市场流动性良好（{ss.liquidity}/100），随时可变现")
+        reasons.append(f"流动性规则评分较高（{ss.liquidity}/100），成交速度仍取决于实际订单")
     elif ss.liquidity < 35:
         risks.append(f"流动性偏低（{ss.liquidity}/100），急售时可能承受折价")
 

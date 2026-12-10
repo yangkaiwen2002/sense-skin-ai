@@ -1,13 +1,10 @@
 import { useState } from "react";
-import catalog from "../utils/skinImages.json";
 import { Cube } from "@phosphor-icons/react";
 
 // Artwork URLs are from the public ByMykel/CSGO-API catalog (see THIRD_PARTY.md).
 export default function SkinImage({ iconUrl, name, className = "" }) {
   const [failedUrl, setFailedUrl] = useState(null);
-  const src = Object.hasOwn(catalog, name)
-    ? catalog[name]
-    : iconUrl?.startsWith("https://")
+  const src = iconUrl?.startsWith("https://")
       ? iconUrl
       : iconUrl
         ? `https://community.fastly.steamstatic.com/economy/image/${iconUrl}/360fx360f`

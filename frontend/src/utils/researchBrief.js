@@ -1,18 +1,33 @@
+import { quoteMetadata } from "./quotes.js";
 const labels = { BUY: "偏多", WATCH: "关注", HOLD: "中性", AVOID: "偏谨慎" };
 const finite = (x) => typeof x === "number" && Number.isFinite(x);
 const money = (x) => `¥${x.toFixed(2)}`;
 
 // Deterministic synthesis of the loaded context. No model calls or invented facts.
 export function buildResearchBrief(overview, decision) {
-  const prices = (overview?.platforms || [])
-    .filter((p) => finite(p.current_price) && p.current_price > 0)
+  const fresh = (overview?.platforms || []).filter((p) => {
+    const m = quoteMetadata(p);
+    return (
+      finite(p.current_price) &&
+      p.current_price > 0 &&
+      !m.stale &&
+      m.date &&
+      m.date.getTime() <= Date.now() &&
+      ["observed", "demo"].includes(p.price_kind)
+    );
+  });
+  const kind = fresh.some((p) => p.price_kind === "observed")
+    ? "observed"
+    : "demo";
+  const prices = fresh
+    .filter((p) => p.price_kind === kind)
     .sort((a, b) => a.current_price - b.current_price);
   const low = prices[0],
     high = prices.at(-1);
   const facts = [];
   if (low)
     facts.push(
-      `已载入平台中，${low.platform} 参考价最低：${money(low.current_price)}。`,
+      `${kind === "observed" ? "有效采集报价" : "有效演示数据"}中，${low.platform} 参考价最低：${money(low.current_price)}。`,
     );
   if (prices.length > 1)
     facts.push(
