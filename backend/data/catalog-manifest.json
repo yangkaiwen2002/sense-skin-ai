@@ -1,0 +1,181 @@
+{
+  "revision": "2e0a0ccb7f92aeb227d618b6648e983b6defc4cd",
+  "imported_at": "2026-12-10",
+  "knowledge_count": 19110,
+  "market_count": 22607,
+  "skin_count": 2246,
+  "inputs": [
+    {
+      "url": "https://raw.githubusercontent.com/ByMykel/CSGO-API/2e0a0ccb7f92aeb227d618b6648e983b6defc4cd/public/api/en/skins.json",
+      "sha256": "6f6e52e8b810fc45cf1c23bf1f8220d3c14638960eb4e6b15e595854ee767f1a",
+      "count": 2246
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ByMykel/CSGO-API/2e0a0ccb7f92aeb227d618b6648e983b6defc4cd/public/api/zh-CN/skins.json",
+      "sha256": "a02d520b46b6ce5508a9e5277a6192af889cb3abd60606118b1a8227eb44b171",
+      "count": 2246
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ByMykel/CSGO-API/2e0a0ccb7f92aeb227d618b6648e983b6defc4cd/public/api/en/stickers.json",
+      "sha256": "968637fb4e1016076c8a4badfab2afdf45f39d7da169b4b1687c062226731d2c",
+      "count": 11907
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ByMykel/CSGO-API/2e0a0ccb7f92aeb227d618b6648e983b6defc4cd/public/api/zh-CN/stickers.json",
+      "sha256": "665f0f3bfeb42cd894a6a30dc4b4b5757917e103e400eba2fae458a64e1fa1cd",
+      "count": 11907
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ByMykel/CSGO-API/2e0a0ccb7f92aeb227d618b6648e983b6defc4cd/public/api/en/collections.json",
+      "sha256": "134b52440b210004d1b49b2a38eee70256376156862ebea723924e4eb3f16d08",
+      "count": 110
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ByMykel/CSGO-API/2e0a0ccb7f92aeb227d618b6648e983b6defc4cd/public/api/zh-CN/collections.json",
+      "sha256": "aae0f58b141d26f4e5a57f3092d8f8a7d3f2398e4085b55e5ee040124581ab9c",
+      "count": 110
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ByMykel/CSGO-API/2e0a0ccb7f92aeb227d618b6648e983b6defc4cd/public/api/en/crates.json",
+      "sha256": "2531480365d1aa886005d74186dcb220e6461af8fa235a6c81a7f907ab2b2a63",
+      "count": 485
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ByMykel/CSGO-API/2e0a0ccb7f92aeb227d618b6648e983b6defc4cd/public/api/zh-CN/crates.json",
+      "sha256": "7373a79c0f0890f60bec2108074171555073d83673d02e09e01eef8ea507d4e2",
+      "count": 485
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ByMykel/CSGO-API/2e0a0ccb7f92aeb227d618b6648e983b6defc4cd/public/api/en/agents.json",
+      "sha256": "d7e5ccd83c0de1eb5818676f080617d7657f7644a0c0d389db275e6cab71d806",
+      "count": 63
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ByMykel/CSGO-API/2e0a0ccb7f92aeb227d618b6648e983b6defc4cd/public/api/zh-CN/agents.json",
+      "sha256": "663f4130b3e352912a47744c3ebf25f80803112ab9a7e4a2986568a5200c06fc",
+      "count": 63
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ByMykel/CSGO-API/2e0a0ccb7f92aeb227d618b6648e983b6defc4cd/public/api/en/patches.json",
+      "sha256": "6dad2ea6e99364cd4f77dc02c4ad1816c5217688445e7af766c1d18b569acfcf",
+      "count": 112
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ByMykel/CSGO-API/2e0a0ccb7f92aeb227d618b6648e983b6defc4cd/public/api/zh-CN/patches.json",
+      "sha256": "46e994848db4be1ba750a135a42b3223feabb964d2a28ffc07c03515f1d8d23d",
+      "count": 112
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ByMykel/CSGO-API/2e0a0ccb7f92aeb227d618b6648e983b6defc4cd/public/api/en/graffiti.json",
+      "sha256": "485ebc57b9fa707cee1ee4adcbfe11376f168c7c057417d3d1754088bf99b1ee",
+      "count": 2144
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ByMykel/CSGO-API/2e0a0ccb7f92aeb227d618b6648e983b6defc4cd/public/api/zh-CN/graffiti.json",
+      "sha256": "af3120bcafd553713c90ffc4ee627fe1fbfc110019003e4a5fc15857528989d7",
+      "count": 2144
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ByMykel/CSGO-API/2e0a0ccb7f92aeb227d618b6648e983b6defc4cd/public/api/en/music_kits.json",
+      "sha256": "d473f8aef625034a498a6ba626655bd567158996c4a9b7cf74819dd79f637c64",
+      "count": 207
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ByMykel/CSGO-API/2e0a0ccb7f92aeb227d618b6648e983b6defc4cd/public/api/zh-CN/music_kits.json",
+      "sha256": "242012d5ac3d30a20d2e0be4845cec8c4fb5b3bf81bb7d601fadbb059721c54d",
+      "count": 207
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ByMykel/CSGO-API/2e0a0ccb7f92aeb227d618b6648e983b6defc4cd/public/api/en/keychains.json",
+      "sha256": "337182867d2b75302f64309ec352281070dc3af427cc389b47df13a28f8b67d1",
+      "count": 78
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ByMykel/CSGO-API/2e0a0ccb7f92aeb227d618b6648e983b6defc4cd/public/api/zh-CN/keychains.json",
+      "sha256": "56045bd5d42d2d584ff137ee6cf996ee733c38a355e193264f82effd4a73ea34",
+      "count": 78
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ByMykel/CSGO-API/2e0a0ccb7f92aeb227d618b6648e983b6defc4cd/public/api/en/collectibles.json",
+      "sha256": "74213b27c4953e7b9d883cfd78f5b10b7ceaa09bf2238dd42e15b668214cac26",
+      "count": 677
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ByMykel/CSGO-API/2e0a0ccb7f92aeb227d618b6648e983b6defc4cd/public/api/zh-CN/collectibles.json",
+      "sha256": "8859eee1df6ca6010d84356b412a9da3172557fd91aee1dc969c7ae643b2548f",
+      "count": 677
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ByMykel/CSGO-API/2e0a0ccb7f92aeb227d618b6648e983b6defc4cd/public/api/en/keys.json",
+      "sha256": "cbf74365f128a362c4da1acc83e51dae7ce07f8b826c027467bb9d0c897a93d8",
+      "count": 39
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ByMykel/CSGO-API/2e0a0ccb7f92aeb227d618b6648e983b6defc4cd/public/api/zh-CN/keys.json",
+      "sha256": "d0792bf5efd9d93eaa8f22206c5706742a6d27ef5807e8f5cb4975f819592b88",
+      "count": 39
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ByMykel/CSGO-API/2e0a0ccb7f92aeb227d618b6648e983b6defc4cd/public/api/en/base_weapons.json",
+      "sha256": "58b1530d2b8be219efdb79f22789e9caffd934ab73841e2639bbaded59f3b214",
+      "count": 75
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ByMykel/CSGO-API/2e0a0ccb7f92aeb227d618b6648e983b6defc4cd/public/api/zh-CN/base_weapons.json",
+      "sha256": "d7c7f0102d52ce54aac415033e3b384d45b85c791c35cb13874a397ed825b192",
+      "count": 75
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ByMykel/CSGO-API/2e0a0ccb7f92aeb227d618b6648e983b6defc4cd/public/api/en/highlights.json",
+      "sha256": "498539571c4df4a0b47b631ba3fe7ce214c62d4e47a501394d89fe8d510df38f",
+      "count": 926
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ByMykel/CSGO-API/2e0a0ccb7f92aeb227d618b6648e983b6defc4cd/public/api/zh-CN/highlights.json",
+      "sha256": "d5555cd2cfaad45fd304041a685ac6448bfb4717bd0105f41cfeff310348e83b",
+      "count": 926
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ByMykel/CSGO-API/2e0a0ccb7f92aeb227d618b6648e983b6defc4cd/public/api/en/tools.json",
+      "sha256": "5b1977df1a23085707427ac10182cdc712d57e2580a429fb63b34dbce045607f",
+      "count": 5
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ByMykel/CSGO-API/2e0a0ccb7f92aeb227d618b6648e983b6defc4cd/public/api/zh-CN/tools.json",
+      "sha256": "23b7f9c2bdedc701d83f8a3f46e6d005174c161f8e40946536947e0b7acc22d4",
+      "count": 5
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ByMykel/CSGO-API/2e0a0ccb7f92aeb227d618b6648e983b6defc4cd/public/api/en/pets.json",
+      "sha256": "8a9b0ffb3f9b377d3339cdd9482ce2f5ca24b8c4af232f5e2ae58dc565b01552",
+      "count": 36
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ByMykel/CSGO-API/2e0a0ccb7f92aeb227d618b6648e983b6defc4cd/public/api/zh-CN/pets.json",
+      "sha256": "256003dfb73281deab29875ba0db5ca8f9dca343cfec2cd86600ae6aefbd2687",
+      "count": 36
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ByMykel/CSGO-API/2e0a0ccb7f92aeb227d618b6648e983b6defc4cd/public/api/en/skins_not_grouped.json",
+      "sha256": "381398ba0ad08541bc73595ddb3a205cd4ac0133c43516e98af1f3f810734b8e",
+      "count": 22607
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ByMykel/CSGO-API/2e0a0ccb7f92aeb227d618b6648e983b6defc4cd/public/api/zh-CN/skins_not_grouped.json",
+      "sha256": "ab042cf801359a86ecc3620aba9ff7ad42f1309e0e22c7a7ee359778119489c4",
+      "count": 22607
+    }
+  ],
+  "outputs": {
+    "knowledge-catalog.jsonl": "624166447c0754e0b88c9c23a4b7603b8bca87ee7791d9c63d9b7f96879de8e7",
+    "market-catalog.jsonl": "460c565af76380529568fadc85398b8bed8e8bb9a77cfea0c405ca736c9ed97a",
+    "catalog-sources.json": "dd899768d209f6e7bbe1a0940c86701cb3cd8db5a2c0e26f6113d49f42061ce3"
+  },
+  "excluded": [
+    "flavor descriptions",
+    "images (URLs only)",
+    "prices",
+    "duplicate sticker slabs",
+    "per-wear knowledge duplicates"
+  ]
+}

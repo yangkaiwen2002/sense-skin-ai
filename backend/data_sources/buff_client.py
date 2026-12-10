@@ -10,6 +10,7 @@ Reads credentials from .env (never hardcoded):
 import time
 import random
 import requests
+import math
 from app.config import settings
 
 _BASE = "https://buff.163.com"
@@ -33,19 +34,20 @@ def _sleep():
 def _get(url: str, params: dict) -> dict | None:
     """Raw GET with error handling. Returns parsed JSON or None."""
     try:
-        r = requests.get(url, params=params, headers=_headers(), timeout=12)
+        r = requests.get(url, params=params, headers=_headers(), timeout=12, allow_redirects=False)
     except requests.exceptions.Timeout:
         return {"_err": "timeout"}
-    except requests.exceptions.RequestException as e:
-        return {"_err": str(e)}
+    except requests.exceptions.RequestException:
+        return {"_err": "network_error"}
 
     if r.status_code != 200:
         return {"_err": f"http_{r.status_code}"}
 
     try:
-        return r.json()
+        data = r.json()
+        return data if isinstance(data, dict) else {"_err": "invalid_response"}
     except ValueError:
-        return {"_err": "json_parse_failed", "_body": r.text[:200]}
+        return {"_err": "json_parse_failed"}
 
 
 # ── public API ──────────────────────────────────────────────────────────────
@@ -162,13 +164,21 @@ def fetch_buff_goods_info(goods_id: int) -> dict:
         return {"ok": False, "error": data.get("code"), "goods_id": goods_id}
 
     d = data.get("data", {})
+    if not isinstance(d, dict):
+        return {"ok": False, "error": "invalid_response", "goods_id": goods_id}
+    def amount(value):
+        try:
+            number = float(value)
+            return number if math.isfinite(number) and number > 0 else None
+        except (TypeError, ValueError):
+            return None
     return {
         "ok":             True,
         "goods_id":       goods_id,
         "name":           d.get("market_hash_name"),
         "name_zh":        d.get("short_name"),
-        "sell_min_price": float(d["sell_min_price"]) if d.get("sell_min_price") else None,
-        "buy_max_price":  float(d["buy_max_price"])  if d.get("buy_max_price")  else None,
+        "sell_min_price": amount(d.get("sell_min_price")),
+        "buy_max_price":  amount(d.get("buy_max_price")),
         "sell_num":       d.get("sell_num"),
     }
 
@@ -184,7 +194,7 @@ def fetch_buff_search(keyword: str, page_num: int = 1) -> dict:
         }
     """
     data = _get(
-        f"{_BASE}/api/market/search",
+        f"{_BASE}/api/market/goods",
         {"game": "csgo", "search": keyword, "page_num": page_num, "page_size": 20},
     )
     _sleep()

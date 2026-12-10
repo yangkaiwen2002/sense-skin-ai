@@ -1,194 +1,1202 @@
 [
   {
     "id": 1,
-    "title": "CS2 饰品稀有度等级体系",
-    "category": "rarity_guide",
-    "content": "CS2 饰品按稀有度从低到高分为：消费级（Consumer Grade）、工业级（Industrial Grade）、军规级（Mil-Spec）、受限级（Restricted）、保密级（Classified）、隐秘级（Covert）、违禁级（Contraband）。稀有度越高，箱子开出概率越低，市场价格通常越高。Contraband 仅有 M4A4 嚎叫一件，因为 Valve 将其从掉落池撤出导致绝版，价格极高且持续上涨。Covert 通常是箱子中最贵的皮肤之一，约 0.26% 的概率掉落。"
+    "title": "稀有度不是开箱概率，也不是收益保证",
+    "category": "饰品基础",
+    "content": "目录中的稀有度是商品属性。稀有度排序、某箱子的抽取概率和特定皮肤的成交价格是三类不同信息；不能把特殊物品概率直接写成隐秘级概率。若缺少该容器的可核验概率和当前价格，本项目不计算开箱收益。",
+    "aliases": [
+      "rarity grades",
+      "Covert Contraband Mil-Spec Classified Restricted"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "senseskin-method"
+    ],
+    "source_type": "editorial",
+    "evidence_status": "methodology",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 365
   },
   {
     "id": 2,
-    "title": "CS2 饰品磨损等级与价格关系",
-    "category": "rarity_guide",
-    "content": "饰品磨损分为五级：崭新出厂（Factory New, FN）、略有磨损（Minimal Wear, MW）、久经沙场（Field-Tested, FT）、破损不堪（Well-Worn, WW）、战痕累累（Battle-Scarred, BS）。崭新出厂价格最高，同一皮肤 FN 与 FT 价差可达 2-5 倍，FN 与 BS 价差可达 5-20 倍。收藏级别的高价皮肤（如 AWP 龙狙、AK 火蛇 FN）价差尤为显著。部分皮肤磨损值对外观影响较小，FT 性价比更高。"
+    "title": "磨损等级 FN / MW / FT / WW / BS",
+    "category": "饰品基础",
+    "content": "外观名称依次为崭新出厂 Factory New、略有磨损 Minimal Wear、久经沙场 Field-Tested、破损不堪 Well-Worn、战痕累累 Battle-Scarred。Float 表示磨损程度；具体皮肤有自己的可用范围。比较价格时须匹配同一外观，不能固定推断 FN 比 FT 贵几倍。",
+    "aliases": [
+      "wear condition",
+      "FN MW FT WW BS"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "csfloat-wear"
+    ],
+    "source_type": "platform",
+    "evidence_status": "reviewed",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 30
   },
   {
     "id": 3,
-    "title": "StatTrak™ 饰品的价格溢价",
-    "category": "rarity_guide",
-    "content": "StatTrak™ 版本饰品比普通版本价格高出 20%-100%，具体溢价取决于皮肤本身的受欢迎程度。高流动性皮肤如 AK-47 红线 StatTrak FT 溢价约 2-3 倍，而低流动性皮肤的 StatTrak 溢价可能更高但买家更少。StatTrak 工艺只出现在非纪念品武器上。一般认为 StatTrak 的投资价值和流动性不如同款普通版，因受众更窄。"
+    "title": "StatTrak 与普通版如何比较",
+    "category": "饰品基础",
+    "content": "StatTrak、普通版和纪念品版应分别识别和采集。计算溢价时，先固定皮肤、外观、平台和时间，再用（StatTrak 报价−普通报价）÷普通报价。缺少任一报价就不输出溢价；没有统一的百分比或必然更高的流动性。",
+    "aliases": [
+      "StatTrak premium normal skin",
+      "暗金 计数器 溢价"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "senseskin-method"
+    ],
+    "source_type": "editorial",
+    "evidence_status": "methodology",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 365
   },
   {
     "id": 4,
-    "title": "租皮肤 vs 买皮肤的核心决策框架",
-    "category": "rent_vs_buy",
-    "content": "核心公式：若使用天数 × 日租金 > 购买价格 × (1 - 预期残值率)，则买入合算；否则租用更省钱。短期使用（少于 30 天）通常租用更划算，尤其是高价皮肤。长期持有且预期皮肤升值，应选择购买。租用平台主要有悠悠有品和 IGXE，日租金通常为购买价的 0.6%-1.2%，换算成年化约 200%-400%，因此长期使用买入几乎总是更合算。"
+    "title": "租买比较：使用成本与资金占用",
+    "category": "租赁计算",
+    "content": "租赁使用成本＝天数×日租金＋不可退费用；购买使用成本＝买入总支出−预计卖出净到手。比较两项成本，同时单列购买本金、押金和预算缺口。预期残值是情景假设，未知费用和押金不按零处理，不能仅按使用天数断定租或买。",
+    "aliases": [
+      "rent versus buy knife",
+      "rental cost deposit resale"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "senseskin-method"
+    ],
+    "source_type": "editorial",
+    "evidence_status": "methodology",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 365
   },
   {
     "id": 5,
-    "title": "悠悠有品租皮肤费用详解",
-    "category": "rent_vs_buy",
-    "content": "悠悠有品租赁流程：需缴纳押金（通常为皮肤市价的 100%-120%）+ 日租金。日租金一般为皮肤估值的 0.6%-1.0%。例如一把价值 1000 元的刀，日租约 6-10 元，7 天费用约 42-70 元，30 天约 180-300 元。若持有超过 50 天，直接购买通常更合算。悠悠有品同时提供皮肤托管功能，把闲置皮肤挂出租赁可获得被动收益，年化收益率约 150%-300%。"
+    "title": "悠悠有品押金与日租金：以订单为准",
+    "category": "租赁计算",
+    "content": "本项目尚未接入悠悠有品的授权租赁报价。押金、免押资格、租期和日租金需在具体订单确认，不能用饰品市价的固定比例填充。历史文章或活动宣传不代表当前账户可获得的条件。预算判断应保留“押金未知”。",
+    "aliases": [
+      "YouPin rental deposit",
+      "悠悠有品 免押 押金"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "senseskin-method"
+    ],
+    "source_type": "editorial",
+    "evidence_status": "methodology",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 365
   },
   {
     "id": 6,
-    "title": "IGXE 租赁平台特点与对比",
-    "category": "rent_vs_buy",
-    "content": "IGXE 与悠悠有品同为国内主流租赁平台。IGXE 日租金通常略高于悠悠有品，约为皮肤价值的 0.8%-1.2%，但有时提供满减活动。两平台押金相似，均要求实名认证。IGXE 的皮肤库存种类相对多，悠悠有品的用户界面体验较好。对于高价刀类（万元以上），两平台日租金差距会被放大，建议对比后选择。"
+    "title": "IGXE 租赁：归还不等于立即结算",
+    "category": "租赁计算",
+    "content": "IGXE 的交易保护期公告讨论了归还后延时结算及月卡权益占用；说明租赁核算还涉及结算时点。公告中的特定补偿与示例不能直接当作当前所有订单规则，实际费用、续租和归还期限仍须核对订单协议。",
+    "aliases": [
+      "IGXE rental settlement",
+      "归还 交易保护 月卡"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "igxe-protection"
+    ],
+    "source_type": "platform",
+    "evidence_status": "reviewed",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 30
   },
   {
     "id": 7,
-    "title": "Major 赛事对 CS2 皮肤市场的影响",
-    "category": "tournament_effects",
-    "content": "CS2 Major 赛事（PGL、BLAST 等主办）对皮肤市场有显著影响：贴纸胶囊在赛事期间销售，参赛队伍贴纸和选手签名贴纸需求激增。历史规律显示，Major 开赛前 1-2 周胶囊价格上涨明显，赛事结束后回调。含有参赛强队贴纸的皮肤价格在赛事期间上涨 10%-30%。Major 还带来玩家回流，普通武器皮肤的整体交易量上升 20%-50%，部分高人气皮肤价格短期上涨。"
+    "title": "Major 赛事与印花需求：怎样验证关联",
+    "category": "赛事研究",
+    "content": "赛事会提供研究事件窗口，但不能直接推出印花涨幅。先区分官方公告、参赛信息和市场数据，再比较事件前后的成交量、价差、样本数量，并设置同期未受影响的对照组。本项目不保留原知识库无来源的固定涨幅。",
+    "aliases": [
+      "Major tournament sticker demand",
+      "赛事 事件研究"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "senseskin-method"
+    ],
+    "source_type": "editorial",
+    "evidence_status": "methodology",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 365
   },
   {
     "id": 8,
-    "title": "ESL Pro League 和 BLAST Premier 对市场的影响",
-    "category": "tournament_effects",
-    "content": "ESL Pro League 和 BLAST Premier 属于 CS2 常规顶级赛事，影响力次于 Major。这类赛事通常不发行新贴纸胶囊，对市场影响主要体现在：玩家活跃度短暂上升，高知名度选手使用的皮肤受到关注，整体皮肤交易量提升约 10%-20%。决赛周前观赛需求带动部分皮肤展示需求，对刀类和手套类皮肤影响最明显。"
+    "title": "ESL / BLAST 常规赛事研究边界",
+    "category": "赛事研究",
+    "content": "赛事名称和赛程不能替代饰品成交证据。观察选手使用皮肤时，记录公开出处与时间；要声称需求变化，还需同规格交易数据。没有足够样本时结论应为“待验证”，不要套用统一的量价增长率。",
+    "aliases": [
+      "ESL BLAST Premier Pro League event"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "senseskin-method"
+    ],
+    "source_type": "editorial",
+    "evidence_status": "methodology",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 365
   },
   {
     "id": 9,
-    "title": "赛事贴纸对皮肤价值的长期影响",
-    "category": "tournament_effects",
-    "content": "贴纸一旦贴在皮肤上无法取下（只能刮除），刮除会降低皮肤价值。保留稀有赛事贴纸的皮肤往往有额外溢价，尤其是包含已退役传奇选手（如 s1mple 时代 NaVi 贴纸）或冠军队贴纸的组合。四张稀有贴纸的全贴皮肤（俗称「贴纸枪」）价格可超过普通版本 5-50 倍甚至更高。贴纸投资需要长期视角，流动性较差。"
+    "title": "贴纸枪估价与不可逆操作",
+    "category": "饰品基础",
+    "content": "贴在武器上的印花无法移动，移除后也不会回到库存；刮除效果不可逆。估价必须区分未使用印花与贴纸枪，不能把单张印花市场价直接加到枪价上。",
+    "aliases": [
+      "sticker craft applied sticker value",
+      "Major sticker"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "stickers"
+    ],
+    "source_type": "official",
+    "evidence_status": "reviewed",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 30
   },
   {
     "id": 10,
-    "title": "AWP 龙狙（Dragon Lore）市场分析",
-    "category": "specific_skins",
-    "content": "AWP | Dragon Lore 是 CS2 最具标志性的皮肤之一，来自 Cobblestone 武器箱（已停止掉落），仅通过赛事掉落获取，极为稀缺。FN 版本价格长期在 10 万-20 万人民币区间，FT 版也在 2 万-5 万。价格受玩家回流、赛事热度和整体市场情绪驱动，波动率较高。买入时机通常在市场低迷期（如夏季淡季）。含有特定组合贴纸的龙狙价格可达数百万。"
+    "title": "AWP 龙狙：稀缺和波动需要哪些证据",
+    "category": "单品研究",
+    "content": "AWP Dragon Lore 龙狙的普通版、纪念品版、外观和印花组合应分开比较。目录可验证收藏品关联，不能证明当前存量、流动性或价格。分析波动须说明时间段、成交样本与异常值，不能引用旧价格区间冒充现价。",
+    "aliases": [
+      "AWP Dragon Lore scarce volatile scarcity"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "senseskin-method"
+    ],
+    "source_type": "editorial",
+    "evidence_status": "methodology",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 365
   },
   {
     "id": 11,
-    "title": "AK-47 红线（Redline）市场特征",
-    "category": "specific_skins",
-    "content": "AK-47 | Redline 是最具流动性的 CS2 皮肤之一，FT 版本价格约 300-450 元，因价格亲民、外观经典而持续受欢迎。其流动性评分通常在 BUFF 平台居于前列，每日交易量数百笔。价格较为稳定，年化波动率约 15%-25%。StatTrak FT 版本溢价约 2-3 倍，约 700-1200 元。适合作为第一把高性价比 AK，也是最容易变现的皮肤之一。"
+    "title": "AK-47 红线：如何判断是否容易卖出",
+    "category": "单品研究",
+    "content": "AK-47 Redline 红线的卖出难度应由同外观的近期成交频率、求购价、卖单深度和等待时间判断。展示挂牌价不代表已经成交；普通、StatTrak 版本不能混合统计。当前没有这些真实样本时，不声称它每天成交数百笔。",
+    "aliases": [
+      "AK-47 Redline easy resell liquidity"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "senseskin-method"
+    ],
+    "source_type": "editorial",
+    "evidence_status": "methodology",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 365
   },
   {
     "id": 12,
-    "title": "M4A4 嚎叫（Howl）的绝版溢价",
-    "category": "specific_skins",
-    "content": "M4A4 | Howl 因版权纠纷被 Valve 从掉落池永久移除，现有存量是市场上唯一来源，属于真正的绝版皮肤（Contraband 稀有度是专为其创建的）。FT 版本价格约 15000-25000 元，FN 版极少流通。绝版属性使其价格长期上涨，过去五年平均年化涨幅约 20%-40%。流动性相对较低，持有者多为长线投资者。市场上的 Howl 持续减少（部分被销毁），通缩效应明显。"
+    "title": "M4A4 嚎叫：目录属性与历史叙事分开",
+    "category": "单品研究",
+    "content": "可在图鉴中核对 M4A4 Howl 嚎叫的稀有度与版本。本项目没有入库完整的原始版权争议证据，不能从“违禁级”属性推出存量持续减少、价格只涨不跌或固定年化收益。历史撤出原因需要另行核对对应官方原文。",
+    "aliases": [
+      "M4A4 Howl contraband removed drops"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "senseskin-method"
+    ],
+    "source_type": "editorial",
+    "evidence_status": "methodology",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 365
   },
   {
     "id": 13,
-    "title": "蝴蝶刀（Butterfly Knife）价格规律",
-    "category": "specific_skins",
-    "content": "蝴蝶刀是最受欢迎的刀型之一，以独特的翻刀动画著称。价格区间从普通涂装约 3000-5000 元到顶级涂装（如渐变之色 FN）约 10000-20000 元。刀类皮肤整体受赛事期间需求拉动明显，Major 期间涨幅通常比步枪皮肤更显著。蝴蝶刀的二级市场流动性不如步枪，出售时可能需要等待更长时间，但保值性较好。渐变之色、多普勒、虎牙涂装最受欢迎。"
+    "title": "蝴蝶刀：比较时先固定涂装和外观",
+    "category": "单品研究",
+    "content": "Butterfly Knife 蝴蝶刀是刀型名称；渐变之色、虎牙、多普勒等是不同涂装。报价比较需固定刀型、涂装、外观、StatTrak 与相位等条件。一个刀型的平均价不能代表某件刀，目录图片也不证明具体花纹。",
+    "aliases": [
+      "Butterfly Knife Fade Doppler Tiger Tooth"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "senseskin-method"
+    ],
+    "source_type": "editorial",
+    "evidence_status": "methodology",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 365
   },
   {
     "id": 14,
-    "title": "手套皮肤的投资价值分析",
-    "category": "specific_skins",
-    "content": "手套类皮肤（运动手套、驾驶手套、摩托手套等）自 2016 年加入游戏，价格持续上涨。与刀类相似，手套受 Covert 稀有度保护，开箱概率极低。运动手套 | 潘多拉之盒 FT 现价约 8000-12000 元，过去三年涨幅约 3 倍。手套皮肤的特殊之处在于同一款手套不同磨损之间价差相对较小（与刀不同），FT 和 MW 价差通常在 30% 以内，是性价比较高的入场选择。"
+    "title": "手套：外观价格差不能一概而论",
+    "category": "单品研究",
+    "content": "运动手套、驾驶手套等应按型号、涂装与磨损分组。不同部位的视觉磨损需要查看具体物品检视，不能据单个 Float 推断外观完全相同，也不能把某种手套的外观溢价套到所有手套。",
+    "aliases": [
+      "gloves Sport Gloves Driver Gloves Pandora"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "senseskin-method"
+    ],
+    "source_type": "editorial",
+    "evidence_status": "methodology",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 365
   },
   {
     "id": 15,
-    "title": "BUFF163 平台交易机制与优势",
-    "category": "platform_comparison",
-    "content": "BUFF（网易 buff.163.com）是中国最大的 CS2 皮肤交易平台，占据国内市场约 60% 以上份额。主要特点：价格通常是国内最低（因竞争激烈）、交易量最大、流动性最高。平台收取 2.5% 手续费（买家承担）。支持人民币直接提现，卖出后 T+1 到账银行卡。缺点：时常出现价格战，卖家利润空间受压。适合需要快速变现或购买常见皮肤的用户。"
+    "title": "BUFF 报价：挂牌、求购和成交分开",
+    "category": "平台与来源",
+    "content": "BUFF 最低卖价、最高求购价、在售数量与成交数量含义不同。采集器只有核对商品 market_hash_name 后才保存报价。未配置或未获得授权的字段应显示缺失；本项目不固定声称 BUFF 最便宜或拥有特定市场份额。",
+    "aliases": [
+      "BUFF163 buy order listing quote liquidity"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "senseskin-method"
+    ],
+    "source_type": "editorial",
+    "evidence_status": "methodology",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 365
   },
   {
     "id": 16,
-    "title": "Steam 市场与国内平台价格差异原因",
-    "category": "platform_comparison",
-    "content": "Steam 市场价格通常比 BUFF 高 10%-30%，原因包括：Steam 余额无法提现为人民币（俗称'steam 钱'），变现路径受限导致卖家倾向于更高定价；Steam 全球用户访问，海外玩家占比更高，汇率因素推高价格；Steam 平台抽成 15% 远高于 BUFF 的 2.5%，导致卖家挂价更高。对于想用 Steam 余额购买游戏的玩家，Steam 市场买皮肤可能反而更划算。"
+    "title": "Steam 钱包价与现金平台报价",
+    "category": "平台与来源",
+    "content": "Steam 市场收入进入钱包，不能直接提现或转到银行账户。跨币种交易使用平台换算。比较 Steam 与 BUFF 等现金平台时，应把资金用途、币种、费用和采集时间列清，不能把差价直接称为可获利套利。",
+    "aliases": [
+      "Steam Market versus BUFF price wallet cash"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "steam-market"
+    ],
+    "source_type": "official",
+    "evidence_status": "reviewed",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 30
   },
   {
     "id": 17,
-    "title": "悠悠有品（YouPin）平台特点",
-    "category": "platform_comparison",
-    "content": "悠悠有品是国内第二大皮肤交易平台，同时支持买卖和租赁。价格通常比 BUFF 高 1%-5%，流动性仅次于 BUFF。特色功能：皮肤租赁（房东模式）、皮肤估价、饰品展示。手续费约 2.5%（卖家承担）。悠悠有品提供的租赁服务是目前国内最成熟的，租赁皮肤的年化收益约 150%-250%。适合有皮肤想挂租创收，或者短期需要某皮肤但不想购买的玩家。"
+    "title": "悠悠有品：租赁与交易分开核验",
+    "category": "平台与来源",
+    "content": "悠悠有品的买卖报价、租赁日租、押金和免押资格属于不同数据。缺少授权接口时只展示待配置状态，不抓取登录凭证，不把演示租金当成真实收益。免押或活动条件须在订单页确认。",
+    "aliases": [
+      "YouPin rental deposit market fees"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "senseskin-method"
+    ],
+    "source_type": "editorial",
+    "evidence_status": "methodology",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 365
   },
   {
     "id": 18,
-    "title": "CS2 皮肤价格波动的主要驱动因素",
-    "category": "price_factors",
-    "content": "CS2 皮肤价格波动受以下因素驱动：1）游戏更新（武器调整影响对应皮肤需求）；2）新箱子发布（分流玩家注意力，老箱稀有皮肤价格可能短暂下跌）；3）赛事日历（Major 前后价格显著变化）；4）Steam 夏季/冬季特卖（玩家花钱买游戏，皮肤预算减少，价格下跌）；5）汇率变化（影响海外买家购买力）；6）市场情绪和炒作（大主播展示、网红效应）；7）供给稀缺性（停产箱子、限量皮肤）。"
+    "title": "价格驱动因素：假说需要证据",
+    "category": "研究方法",
+    "content": "供给变化、武器调整、赛事关注、汇率和资金用途都可作为研究假说。要判断影响方向与强度，需匹配事件时间与实际价量序列，控制同期间其他事件。相关性不等于因果，本项目规则分不是价格预测。",
+    "aliases": [
+      "price drivers supply demand correlation causality"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "senseskin-method"
+    ],
+    "source_type": "editorial",
+    "evidence_status": "methodology",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 365
   },
   {
     "id": 19,
-    "title": "游戏更新对 CS2 皮肤市场的影响",
-    "category": "price_factors",
-    "content": "Valve 的游戏更新对皮肤市场影响规律：武器增强（buff）→ 对应皮肤需求短期上涨 5%-15%；武器削弱（nerf）→ 对应皮肤价格可能下跌 5%-10%；新地图或玩法更新 → 市场整体活跃度上升，多数皮肤受益；开箱系统调整 → 稀有皮肤供给量变化，价格影响较大。例如 M4A1-S 被削弱时，其皮肤价格普遍下跌；恢复强势后，价格回弹甚至超过原价。"
+    "title": "游戏更新、武器削弱与价格因果",
+    "category": "研究方法",
+    "content": "武器增强或削弱不自动对应固定价格涨跌。先阅读官方更新，标注受影响武器，再用同口径历史快照比较；历史不足、多个事件重叠时应保留不确定性，不能把更新文本直接当成交证据。",
+    "aliases": [
+      "weapon nerfs buffs game patches skin price impact"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "senseskin-method"
+    ],
+    "source_type": "editorial",
+    "evidence_status": "methodology",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 365
   },
   {
     "id": 20,
-    "title": "CS2 皮肤投资的风险提示",
-    "category": "skin_investment",
-    "content": "CS2 皮肤投资具有以下风险：1）Valve 可能随时修改掉落机制或添加新箱子稀释市场；2）皮肤账号存在被封禁风险；3）市场流动性风险——高价皮肤可能难以在理想价格快速变现；4）平台风险（BUFF 等第三方平台不受监管）；5）游戏本身的热度可能衰退。建议不超过可支配资产的 10%-20% 投入皮肤，以常用且喜爱的皮肤为主，投资性质的购买应以流动性高的热门皮肤为主。"
+    "title": "饰品研究的风险边界",
+    "category": "研究方法",
+    "content": "需要区分价格风险、流动性、账户安全、平台履约和规则变动。没有用户的使用目标与预算就不输出资产配置比例；没有足够历史样本就不声称收益稳定。研究结论只在已列证据范围内成立。",
+    "aliases": [
+      "skin risk investment uncertainty"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "senseskin-method"
+    ],
+    "source_type": "editorial",
+    "evidence_status": "methodology",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 365
   },
   {
     "id": 21,
-    "title": "CS2 皮肤投资的最优策略",
-    "category": "skin_investment",
-    "content": "CS2 皮肤投资最被验证的策略：1）买入绝版或供给受限的皮肤（如已停产箱子的 Covert 皮肤）；2）在市场低迷期（Steam 特卖、淡季）买入，赛事旺季前卖出；3）优先选择流动性高的皮肤（BUFF 每日交易量 50 笔以上）；4）长线持有（1 年以上）优质皮肤，历史数据显示 Covert 等级以上皮肤年均涨幅约 10%-30%；5）避免炒作期追高。"
+    "title": "策略回测：避免幸存者偏差",
+    "category": "量化方法",
+    "content": "只选择今天仍热门的皮肤回测，会漏掉曾经失败或失去流动性的标的。回测应保留当时可见的商品集合、退出样本、费用和无法成交情形，并分别记录训练与验证期间，不能把历史收益当作承诺。",
+    "aliases": [
+      "backtest survivorship bias selection investment strategy"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "senseskin-method"
+    ],
+    "source_type": "editorial",
+    "evidence_status": "methodology",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 365
   },
   {
     "id": 22,
-    "title": "CS2 皮肤价格季节性规律",
-    "category": "skin_investment",
-    "content": "CS2 皮肤市场存在明显的季节性规律：Steam 夏季特卖（6-7 月）和冬季特卖（12 月）期间，玩家购买游戏增多，皮肤预算减少，整体价格下跌 5%-15%，是买入好时机；寒假/暑假期间玩家增加，皮肤需求上升，价格走高；Major 赛事前后市场最活跃，多数皮肤价格最高；春节期间国内玩家减少，BUFF 价格可能下跌，海外需求支撑 Steam 价格。"
+    "title": "季节性研究：需要跨年样本",
+    "category": "量化方法",
+    "content": "检验特卖季或赛事季的季节效应，需要多个独立周期、统一规格与币种、扣除费用，并检查同期市场变化。一段上涨或下跌不足以建立季节规律；知识库不提供“旺季必涨”或固定回报区间。",
+    "aliases": [
+      "seasonality summer winter sale price effect"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "senseskin-method"
+    ],
+    "source_type": "editorial",
+    "evidence_status": "methodology",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 365
   },
   {
     "id": 23,
-    "title": "花纹（Pattern）对皮肤价格的影响",
-    "category": "rarity_guide",
-    "content": "部分皮肤（如多普勒、大理石渐变、Tiger Tooth）价格受花纹 Pattern 影响极大。多普勒系列分为 Phase 1-4（普通）和稀有的红宝石（Ruby）、蓝宝石（Sapphire）、黑珍珠（Black Pearl），其中蓝宝石价格约为 Phase 2 的 10-50 倍。虎牙的金虎（Gold Tiger）花纹价格是普通花纹的 3-5 倍。AK-47 | 表面淬火（Case Hardened）的蓝色成分百分比（俗称「蓝宝石」）决定价格，顶级蓝色全覆盖可达普通版本的数十倍。"
+    "title": "花纹 Pattern 与磨损 Float 是不同属性",
+    "category": "饰品基础",
+    "content": "Valve 涂装文档将图案偏移、旋转与磨损视为不同参数；相同磨损量也可能出现不同的刮痕分布。研究某个花纹溢价时须核对具体物品，不能把目录示意图当作实物检视。",
+    "aliases": [
+      "pattern seed paint index float wear"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "finishes"
+    ],
+    "source_type": "official",
+    "evidence_status": "reviewed",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 30
   },
   {
     "id": 24,
-    "title": "龙狙（AWP Dragon Lore）为什么波动大",
-    "category": "specific_skins",
-    "content": "AWP Dragon Lore 价格高波动的原因：1）极低的市场流通量，买卖双方稀少，单笔大额交易即可影响市场价格；2）总价过高（FN 十几万起），买家多为投资者而非实际使用者，情绪性交易占比高；3）对整体市场情绪极度敏感，牛市时大幅上涨，熊市时跌幅也大；4）受贴纸组合影响，带有名贴或队伍贴纸的版本价差巨大；5）赛事期间特别活跃，职业选手使用的 Dragon Lore 图片在社交媒体传播会带动价格上涨。"
+    "title": "高价饰品的波动估计与样本量",
+    "category": "量化方法",
+    "content": "龙狙等高价皮肤若只有少量报价，挂牌价变动可能由单个卖家调整造成。报告波动率时应同时给出观察天数、有效收益率点数和缺口；样本太少时不显示貌似精确的年化值。",
+    "aliases": [
+      "Dragon Lore volatility sparse sample variance"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "senseskin-method"
+    ],
+    "source_type": "editorial",
+    "evidence_status": "methodology",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 365
   },
   {
     "id": 25,
-    "title": "如何评估 CS2 皮肤的流动性",
-    "category": "market_mechanics",
-    "content": "CS2 皮肤流动性评估指标：1）BUFF 平台日均交易量（>50 笔为高流动性，10-50 笔为中，<10 笔为低）；2）买卖价差（spread）占比，<2% 为高流动性，>5% 为低流动性；3）求购订单数量（buy orders）多寡；4）同类型皮肤在售数量（listings 越多通常流动性越好，但竞争也更激烈）；5）价格稳定性（高波动率往往意味着低流动性）。高流动性皮肤适合需要随时变现的投资者。"
+    "title": "如何评估流动性与买卖价差",
+    "category": "量化方法",
+    "content": "流动性观察成交频率、可成交求购价、卖单深度与实际卖出耗时。价差＝最低卖价−最高买价；比例必须注明分母。挂牌数量不等于成交量，高价差也不自动代表投资机会；本项目不使用无来源的统一好坏阈值。",
+    "aliases": [
+      "assess liquidity bid ask spread depth resell"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "senseskin-method"
+    ],
+    "source_type": "editorial",
+    "evidence_status": "methodology",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 365
   },
   {
     "id": 26,
-    "title": "CS2 新箱子发布对市场的影响",
-    "category": "price_factors",
-    "content": "每次 Valve 发布新箱子，短期内会分流玩家的开箱预算，导致旧箱子价格下跌，新箱子市场价格在发布后 1-2 周内通常下跌 30%-50%（随着开箱量增加，稀有皮肤供给增加）。对整体市场的影响：玩家注意力转移，旧热门皮肤交易量短暂下降；新箱子 Covert 皮肤若受欢迎，在市场供给稳定后往往进入上涨趋势；新箱子本身在积压后会升值（开箱成本上升）。"
+    "title": "新箱子与供给变化：不要预设涨跌",
+    "category": "研究方法",
+    "content": "新容器发布属于供给或关注度事件，实际影响取决于内容、获取方式与市场需求。要比较旧箱、新箱或内含皮肤，先核对官方发布与目录关联，再使用成交数据；不套用固定的首周跌幅。",
+    "aliases": [
+      "new case release supply demand"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "senseskin-method"
+    ],
+    "source_type": "editorial",
+    "evidence_status": "methodology",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 365
   },
   {
     "id": 27,
-    "title": "CS2 刀类皮肤价格分层与选购建议",
-    "category": "specific_skins",
-    "content": "刀类皮肤按价格分层：入门级（3000-6000 元）包括折叠刀大马士革钢 FT、穿肠刀虎牙 FT、猎杀者大马士革钢；中端（6000-15000 元）包括爪子刀多普勒、M9 刺刀传说、蝴蝶刀渐变之色；高端（15000 元以上）包括蝴蝶刀蓝宝石/红宝石、爪子刀蓝宝石。选购建议：首把刀选流动性好的入门级刀，优先选折叠刀或猎杀者；注重性价比选择 FT 磨损；长线投资考虑稀有 Pattern 的 FN 刀。"
+    "title": "选刀比较：同预算、同规格",
+    "category": "单品研究",
+    "content": "先固定预算、刀型偏好和使用期，再比较具体涂装、外观、StatTrak 与可交易时间。刀型名称不是价格档位；缺少当期报价时不能把某刀永久归为入门或高端。",
+    "aliases": [
+      "knife comparison budget value Karambit M9"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "senseskin-method"
+    ],
+    "source_type": "editorial",
+    "evidence_status": "methodology",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 365
   },
   {
     "id": 28,
-    "title": "皮肤印花与涂鸦的价值",
-    "category": "rarity_guide",
-    "content": "CS2 印花（Sticker）可贴在皮肤特定位置，影响皮肤最终价值。稀有赛事印花（如 Katowice 2014 印花，单张价值数千至数万元）贴在热门皮肤上可大幅提升价值；普通印花对皮肤价值影响不大。涂鸦（Graffiti）是一次性使用的装饰品，价值较低。购买带有大量稀有贴纸的皮肤时需鉴别真伪，因为有些卖家以贴纸增值为由虚高定价，实际溢价合理性需具体分析。"
+    "title": "印花与涂鸦不是同类消耗品",
+    "category": "饰品基础",
+    "content": "印花贴附与涂鸦解封是不同操作。涂鸦在解封前可交易，解封后不可交易；买卖时必须核对密封状态。图鉴名称不等于某个库存物品仍可出售。",
+    "aliases": [
+      "sticker graffiti sealed marketable"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "graffiti"
+    ],
+    "source_type": "official",
+    "evidence_status": "reviewed",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 30
   },
   {
     "id": 29,
-    "title": "CS2 开箱 vs 直接购买的经济账",
-    "category": "market_mechanics",
-    "content": "开箱 vs 直接购买分析：一把箱子开出特定 Covert 皮肤的期望成本 = 箱子价格 / 0.26% ≈ 箱子价格 × 385 次。例如开出价值 1000 元的 Covert，理论期望花费 = 15 元/箱 × 385 ≈ 5775 元，是直接购买的 5-6 倍。数学上开箱长期必亏，直接在 BUFF 购买性价比远高于开箱。开箱的价值在于体验感和极低概率获得超高价值皮肤。建议：理性消费者直接购买，追求刺激者控制开箱预算。"
+    "title": "开箱期望值：概率与净价值缺一不可",
+    "category": "量化方法",
+    "content": "期望净值＝各结果概率×对应卖出净收入之和−箱子及钥匙成本。必须包括所有结果、正确概率、费用和不可成交风险；不能用某个稀有度概率代替特定皮肤概率，也不能只算箱子而漏掉钥匙。",
+    "aliases": [
+      "case expected value EV probability key cost"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "senseskin-method"
+    ],
+    "source_type": "editorial",
+    "evidence_status": "methodology",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 365
   },
   {
     "id": 30,
-    "title": "皮肤托管与出租的被动收益计算",
-    "category": "rent_vs_buy",
-    "content": "在悠悠有品或 IGXE 将皮肤挂出租赁的被动收益计算：以一把价值 10000 元的蝴蝶刀为例，设日租金为皮肤价值的 0.8%（即 80 元/天），平均出租率 70%（每月约 21 天有人租），月收益 = 80 × 21 = 1680 元，年化收益率 ≈ 1680 × 12 / 10000 = 201.6%。实际收益率因出租率不同有较大差异，流行皮肤（刀类、手套）出租率较高，冷门皮肤可能低于 40%。同时持有皮肤本身的升值潜力，租赁属于低风险被动收益策略。"
+    "title": "出租收益计算：把空置、费用和损耗纳入",
+    "category": "租赁计算",
+    "content": "出租净收入＝实际出租天数×净日租−平台费用−相关损失。年化换算需要明确观察期，短期满租不代表全年满租；本金价格变化、结算冻结和违约风险都需单列，不能称为低风险被动收益。",
+    "aliases": [
+      "rental yield utilization annualized return occupancy"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "senseskin-method"
+    ],
+    "source_type": "editorial",
+    "evidence_status": "methodology",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 365
   },
   {
     "id": 31,
-    "title": "CS2 皮肤市场的流动性风险",
-    "category": "skin_investment",
-    "content": "皮肤市场流动性风险：高价稀缺皮肤（如 AWP 龙狙 FN、M4A4 Howl FN）买方极少，急于变现时可能需要大幅降价（5%-15%）。中端皮肤（1000-10000 元）流动性最佳，BUFF 上通常 1-3 天内成交。低价大众皮肤（<200 元）竞争激烈，需紧跟最低价才能成交。建议投资组合以中流动性皮肤为主（占 60%-70%），高价皮肤不超过 20%-30%，保持足够的现金比例应对突发变现需求。"
+    "title": "流动性风险与退出情景",
+    "category": "研究方法",
+    "content": "用“按当前求购价出售”和“按挂牌价等待”分别估算退出成本。若缺少真实求购深度，不模拟保证能成交的退出路径，也不输出固定几天可卖出的承诺。",
+    "aliases": [
+      "liquidity risk exit slippage time to sell"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "senseskin-method"
+    ],
+    "source_type": "editorial",
+    "evidence_status": "methodology",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 365
   },
   {
     "id": 32,
-    "title": "CS2 皮肤的印花磨损（Scrape）风险",
-    "category": "market_mechanics",
-    "content": "皮肤上的印花被刮除（scrape）后颜色变淡，价值降低，但皮肤本身不受影响。买卖带有贴纸的皮肤时需注意：全新完整印花（尤其是稀有赛事贴纸）价值最高；部分刮除的印花价值大幅降低；完全刮除的皮肤仅剩皮肤本身价值。部分购买带贴纸皮肤的玩家会故意刮除贴纸变现（贴纸价值通过刮除取出无法实现，这是个误区——印花无法取出，只能刮掉）。购买时务必确认贴纸状态。"
+    "title": "刮除印花后能取下再卖吗",
+    "category": "饰品基础",
+    "content": "不能。Steam 说明刮除不可逆；移除已贴印花后，印花不会回到库存。刮除可能让图案淡化，但不是回收未使用印花的方法。",
+    "aliases": [
+      "scrape sticker recover resell remove irreversible"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "stickers"
+    ],
+    "source_type": "official",
+    "evidence_status": "reviewed",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 30
+  },
+  {
+    "id": 33,
+    "title": "Steam 交易保护的七天窗口",
+    "category": "交易与安全",
+    "content": "CS2 交易收到的物品有 7 天交易保护。期间可以装备使用，但不能消耗、修改或转移，包括移入存储组件；到期后该次交易不能再通过这项功能撤回。",
+    "aliases": [
+      "trade protection seven days 7 day cooldown"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "trade-protection"
+    ],
+    "source_type": "official",
+    "evidence_status": "reviewed",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 30
+  },
+  {
+    "id": 34,
+    "title": "撤回交易会发生什么",
+    "category": "交易与安全",
+    "content": "发起撤回会撤回最近 7 天内全部符合条件的受保护交易，并对发起账户施加 30 天交易及市场冷却。交易对手不会仅因被撤回而获得同样冷却。具体资格以交易历史页为准。",
+    "aliases": [
+      "reverse trade reversal thirty days 30 days"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "trade-protection"
+    ],
+    "source_type": "official",
+    "evidence_status": "reviewed",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 30
+  },
+  {
+    "id": 35,
+    "title": "交易保护与传统交易暂挂不同",
+    "category": "交易与安全",
+    "content": "Steam 说明 CS2 使用交易保护，物品在交易确认后立即送达，不适用传统 trade hold / escrow。物品可使用不代表可立即再次交易，需检查库存中的保护状态。",
+    "aliases": [
+      "trade hold escrow protection immediately delivered"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "trade-protection"
+    ],
+    "source_type": "official",
+    "evidence_status": "reviewed",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 30
+  },
+  {
+    "id": 36,
+    "title": "Steam 市场费用与确认页",
+    "category": "平台与来源",
+    "content": "核验时 FAQ 列出 Steam 交易费 5%（存在最低费用）及 CS2 游戏费 10%。最终购买金额和卖出到手以确认页为准，尤其低价物品有舍入及最低费，不能简单把买方总额乘以 85%当作精确净收入。",
+    "aliases": [
+      "Steam fee 5% 10% buyer seller net proceeds"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "steam-market"
+    ],
+    "source_type": "official",
+    "evidence_status": "reviewed",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 30
+  },
+  {
+    "id": 37,
+    "title": "Steam 求购单的最高支出与余额",
+    "category": "平台与来源",
+    "content": "求购价是最高可接受价格，若匹配更低卖单则按更低金额购买。余额不足时求购单可被取消；挂有求购单不等于已经成交。",
+    "aliases": [
+      "buy orders wallet balance maximum price"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "steam-market"
+    ],
+    "source_type": "official",
+    "evidence_status": "reviewed",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 30
+  },
+  {
+    "id": 38,
+    "title": "Steam 市场成交与退款边界",
+    "category": "交易与安全",
+    "content": "Steam 市场 FAQ 将完成的市场购买视为最终交易，不提供撤销退款。不要将受保护的玩家间交易撤回机制泛化到社区市场购买。",
+    "aliases": [
+      "market purchase final refund reversal"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "steam-market"
+    ],
+    "source_type": "official",
+    "evidence_status": "reviewed",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 30
+  },
+  {
+    "id": 39,
+    "title": "市场不可交易：先查看账户与物品限制",
+    "category": "交易与安全",
+    "content": "账户限制与具体物品的可交易日期应分别核对。Steam Guard、设备或账户状态可能影响市场使用；支持团队不能直接取消这些限制，准确原因以账户页面提示为准。",
+    "aliases": [
+      "cannot trade market restrictions guard account"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "trade-restrictions"
+    ],
+    "source_type": "official",
+    "evidence_status": "reviewed",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 30
+  },
+  {
+    "id": 40,
+    "title": "Valve 官方箱子租赁的成本与期限",
+    "category": "租赁计算",
+    "content": "选择 Open to Rent 会消耗箱子和钥匙，提供箱内武器但不包含极其稀有特殊物品，期限 7 天。这与第三方按件租赁不同；由于消耗了容器与钥匙，官方租赁不退款。",
+    "aliases": [
+      "official weapon rentals case key Open to Rent seven days"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "valve-rental"
+    ],
+    "source_type": "official",
+    "evidence_status": "reviewed",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 30
+  },
+  {
+    "id": 41,
+    "title": "官方租用武器能否改名、贴纸或拥有 StatTrak",
+    "category": "租赁计算",
+    "content": "官方租赁武器不能修改、不能贴印花或使用名称标签，也不会有 StatTrak。磨损随机；租用物品在游戏库存中显示，不显示在 Steam 社区库存中。",
+    "aliases": [
+      "rented weapons stickers name tags StatTrak inventory"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "valve-rental"
+    ],
+    "source_type": "official",
+    "evidence_status": "reviewed",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 30
+  },
+  {
+    "id": 42,
+    "title": "汰换合约：旧 FAQ 与更新冲突",
+    "category": "合约与规则",
+    "content": "旧 FAQ 中“隐秘级不能汰换”的说法与 2025-10-22 官方 CONTRACTS 更新冲突：后者新增 5 件隐秘级的合约。检索到旧文时必须同时阅读更新，不能仅凭 FAQ 标题推断当前可用性；最终资格在游戏内确认。",
+    "aliases": [
+      "trade up contracts Covert five red skins outdated FAQ"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "trade-up-faq",
+      "trade-up-update"
+    ],
+    "source_type": "official",
+    "evidence_status": "conflicting",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 30
+  },
+  {
+    "id": 43,
+    "title": "五件隐秘级合约：普通版与 StatTrak",
+    "category": "合约与规则",
+    "content": "2025-10-22 更新说明：5 件 StatTrak 隐秘级可兑换来自输入收藏品之一的 StatTrak 刀；5 件普通隐秘级可兑换来自输入收藏品之一的普通刀或手套。这段公告没有提供价格、盈利保证或完整概率。",
+    "aliases": [
+      "five covert trade up StatTrak knife gloves contract"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "trade-up-update"
+    ],
+    "source_type": "official",
+    "evidence_status": "reviewed",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 30
+  },
+  {
+    "id": 44,
+    "title": "传统十件汰换：版本与收藏品限制",
+    "category": "合约与规则",
+    "content": "FAQ 描述传统十件同稀有度输入换一件高一级武器，普通和 StatTrak 不能混用。该 FAQ 的隐秘级限制已与后续更新冲突，因此这里只概述传统机制，不能单独作为所有合约资格清单。",
+    "aliases": [
+      "ten skins trade up same rarity collection"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "trade-up-faq",
+      "trade-up-update"
+    ],
+    "source_type": "official",
+    "evidence_status": "conflicting",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 30
+  },
+  {
+    "id": 45,
+    "title": "挂件如何拆卸并重新使用",
+    "category": "饰品基础",
+    "content": "挂件可以通过 Charm Detachment 拆卸并返回库存，再附到武器上；刀不适用。不要把印花移除会消失的规则套到挂件上。",
+    "aliases": [
+      "charm detach keychain detachment return inventory"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "charms"
+    ],
+    "source_type": "official",
+    "evidence_status": "reviewed",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 30
+  },
+  {
+    "id": 46,
+    "title": "挂件拆卸次数从哪里来",
+    "category": "饰品基础",
+    "content": "Steam FAQ 列出军械库兑换挂件附带的拆卸次数、每周补给包与游戏内购买等途径。是否有可用次数需在库存搜索 Charm Detachment 核对，不能把拆卸视为无限免费。",
+    "aliases": [
+      "charm detachment charges armory care package"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "charms"
+    ],
+    "source_type": "official",
+    "evidence_status": "reviewed",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 30
+  },
+  {
+    "id": 47,
+    "title": "布章移除后不会返回库存",
+    "category": "饰品基础",
+    "content": "布章用于非默认探员；贴上后无法改变位置，移除后永久消失。交易带布章的探员时，已贴布章随探员保留。",
+    "aliases": [
+      "agent patch remove reposition inventory"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "patches"
+    ],
+    "source_type": "official",
+    "evidence_status": "reviewed",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 30
+  },
+  {
+    "id": 48,
+    "title": "存储组件容量与使用限制",
+    "category": "饰品基础",
+    "content": "一个存储组件增加 1,000 个物品容量。物品放入后在取出前不能装备、交易、上市或修改，且不会出现在 Steam 社区库存中。库存检索不到不一定代表物品丢失。",
+    "aliases": [
+      "Storage Unit 1000 inventory hidden trade"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "storage"
+    ],
+    "source_type": "official",
+    "evidence_status": "reviewed",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 30
+  },
+  {
+    "id": 49,
+    "title": "涂鸦解封与使用次数",
+    "category": "饰品基础",
+    "content": "解封一份涂鸦会提供 50 次使用；同图案的额外解封会增加次数。解封后不能交易或在市场出售，次数用完或主动删除后无法恢复。",
+    "aliases": [
+      "graffiti 50 charges unseal sealed"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "graffiti"
+    ],
+    "source_type": "official",
+    "evidence_status": "reviewed",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 30
+  },
+  {
+    "id": 50,
+    "title": "名称标签的永久性",
+    "category": "饰品基础",
+    "content": "名称标签是一次性工具。移除名称不会返还标签，已应用名称不能直接编辑，标签位置也不能移动。先在游戏预览中检查显示效果再确认。",
+    "aliases": [
+      "Name Tag rename remove position"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "name-tags"
+    ],
+    "source_type": "official",
+    "evidence_status": "reviewed",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 30
+  },
+  {
+    "id": 51,
+    "title": "StatTrak 计数交换工具的条件",
+    "category": "饰品基础",
+    "content": "StatTrak Swap Tool 是一次性工具，用于同一种武器之间转移计数，例如 StatTrak M4A1-S 只能转到另一把 StatTrak M4A1-S。它不是把普通皮肤转换成 StatTrak 的工具。",
+    "aliases": [
+      "StatTrak Swap Tool kills transfer same weapon"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "stattrak-swap"
+    ],
+    "source_type": "official",
+    "evidence_status": "reviewed",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 30
+  },
+  {
+    "id": 52,
+    "title": "Major 观赛通行证与纪念包",
+    "category": "赛事研究",
+    "content": "观赛通行证关联赛事硬币、纪念包兑换及 Pick'Em。FAQ 说明观看比赛本身不再随机掉落纪念包；兑换途径与截止时间需核对当届活动。不要用旧赛事的掉落规则推断新赛事。",
+    "aliases": [
+      "Viewer Pass souvenir package watching drops Major"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "viewer-pass"
+    ],
+    "source_type": "official",
+    "evidence_status": "reviewed",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 30
+  },
+  {
+    "id": 53,
+    "title": "Pick’Em 是否需要购买战队印花",
+    "category": "赛事研究",
+    "content": "Steam FAQ 说明，激活观赛通行证后可参与 Pick'Em，无需为此额外购买战队印花。活动挑战与截止时间以当届游戏页面为准。",
+    "aliases": [
+      "PickEm team stickers Viewer Pass"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "viewer-pass"
+    ],
+    "source_type": "official",
+    "evidence_status": "reviewed",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 30
+  },
+  {
+    "id": 54,
+    "title": "交易报价不支持直接转移钱包余额",
+    "category": "交易与安全",
+    "content": "Steam 交易界面不支持现金、钱包余额或礼品卡转移。对手声称会通过报价直接给钱包打款时，应检查实际交换物品，不把聊天中的承诺当作报价内容。",
+    "aliases": [
+      "wallet credit trade scam money gift card"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "trading-practices"
+    ],
+    "source_type": "official",
+    "evidence_status": "reviewed",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 30
+  },
+  {
+    "id": 55,
+    "title": "核对交易对象和物品",
+    "category": "交易与安全",
+    "content": "交易前核对对象与报价中的物品，不依赖昵称或头像识别人。不要先把物品交给所谓中间人或空报价；平台外承诺不属于 Steam 交易界面内的交换内容。",
+    "aliases": [
+      "trade scam impersonation middleman empty offer"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "trading-practices"
+    ],
+    "source_type": "official",
+    "evidence_status": "reviewed",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 30
+  },
+  {
+    "id": 56,
+    "title": "Float 数值与显示精度",
+    "category": "饰品基础",
+    "content": "CSFloat 技术文章说明磨损以有限精度浮点值表示。界面显示的小数截断可能隐藏差异；如果要比较极低磨损或排名，应保留来源的完整精度，并说明该文章是历史技术分析，不能据此保证当前概率模型。",
+    "aliases": [
+      "float precision duplicate floats IEEE 754"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "csfloat-floats"
+    ],
+    "source_type": "platform",
+    "evidence_status": "reviewed",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 30
+  },
+  {
+    "id": 57,
+    "title": "目录图片与实际饰品检视",
+    "category": "平台与来源",
+    "content": "目录图用于识别武器、涂装、外观与版本，不代表某个卖单的具体花纹、贴纸或所有刮痕。相位图应匹配相位标签；Steam 同名商品聚合可能不区分相位，不能把聚合价当作稀有相位的成交价。",
+    "aliases": [
+      "catalog image inspect pattern phase Doppler market hash name"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "senseskin-method"
+    ],
+    "source_type": "editorial",
+    "evidence_status": "methodology",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 365
+  },
+  {
+    "id": 58,
+    "title": "Steam Web API 与社区市场端点",
+    "category": "平台与来源",
+    "content": "Steamworks 文档区分 GetAssetPrices 与需要发行商密钥的 GetMarketPrices。公开社区市场页面使用的端点不等于有服务保证的正式价格 API；服务故障、限流或缺少报价时应保留失败状态。",
+    "aliases": [
+      "Steam API GetAssetPrices GetMarketPrices publisher key priceoverview"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "steam-api"
+    ],
+    "source_type": "official",
+    "evidence_status": "reviewed",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 30
+  },
+  {
+    "id": 59,
+    "title": "当前报价、历史快照与模拟曲线",
+    "category": "平台与来源",
+    "content": "当前报价只能证明采集时刻的观测。真实历史曲线需要实际历史快照，不能由一个现价反推过去走势。演示曲线必须单独标记，禁止与真实采集点连接成一条连续的真实曲线。",
+    "aliases": [
+      "observed price history snapshots mock synthetic chart"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "senseskin-method"
+    ],
+    "source_type": "editorial",
+    "evidence_status": "methodology",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 365
+  },
+  {
+    "id": 60,
+    "title": "区间涨跌幅计算口径",
+    "category": "量化方法",
+    "content": "区间涨跌额＝末点价格−首点价格；涨跌幅＝涨跌额÷首点价格。首点必须是选定时间区间内的有效观测，且价格大于零；没有两点时不输出涨跌幅。这里反映报价变化，不代表扣费后投资收益。",
+    "aliases": [
+      "period return percentage change baseline price chart"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "senseskin-method"
+    ],
+    "source_type": "editorial",
+    "evidence_status": "methodology",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 365
+  },
+  {
+    "id": 61,
+    "title": "缺失日期不能按零价或前值填满",
+    "category": "量化方法",
+    "content": "没有快照的日期是缺失，不是价格为零。用直线连过缺口可能造成持续交易的错觉，应显示缺口或明确采样口径。不可因请求更密集就把“快照数量”当作成交量。",
+    "aliases": [
+      "missing days gaps forward fill sampling history"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "senseskin-method"
+    ],
+    "source_type": "editorial",
+    "evidence_status": "methodology",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 365
+  },
+  {
+    "id": 62,
+    "title": "中位数、均价与异常值",
+    "category": "量化方法",
+    "content": "中位数是排序后的中间值，偶数样本取中间两值平均。它可减弱单个极端值影响，但仍需披露样本范围、币种和数据类型；不能混合不同磨损或把演示价与真实价算成一个市场基准。",
+    "aliases": [
+      "median mean outlier sample cohort"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "senseskin-method"
+    ],
+    "source_type": "editorial",
+    "evidence_status": "methodology",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 365
+  },
+  {
+    "id": 63,
+    "title": "成交量与在售深度的区别",
+    "category": "量化方法",
+    "content": "成交量是某段时间实际成交的数量，在售深度是当时未成交的挂单数量。两者单位、时间范围不同。接口只返回在售数量时不能标成 24 小时销量，也不能用快照条数代替成交量。",
+    "aliases": [
+      "volume listings depth snapshot count"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "senseskin-method"
+    ],
+    "source_type": "editorial",
+    "evidence_status": "methodology",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 365
+  },
+  {
+    "id": 64,
+    "title": "跨平台价差与费用后净额",
+    "category": "量化方法",
+    "content": "先统一具体商品、币种、时间与可交付条件，再比较价差。净额需要扣除买入、卖出、提现等已知费用；未知费率、锁定期和价格变动会使毛价差无法兑现，不能把毛差称为确定利润。",
+    "aliases": [
+      "cross platform spread arbitrage net fees currency"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "senseskin-method"
+    ],
+    "source_type": "editorial",
+    "evidence_status": "methodology",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 365
+  },
+  {
+    "id": 65,
+    "title": "回撤与波动率不是同一个指标",
+    "category": "量化方法",
+    "content": "最大回撤衡量样本中从历史高点到后续低点的最大跌幅；波动率描述收益率离散程度。二者都依赖观察窗口和缺口处理。样本短或时间不均匀时必须披露，不能随意年化。",
+    "aliases": [
+      "maximum drawdown volatility daily returns"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "senseskin-method"
+    ],
+    "source_type": "editorial",
+    "evidence_status": "methodology",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 365
+  },
+  {
+    "id": 66,
+    "title": "知识来源分层与核验日期",
+    "category": "研究方法",
+    "content": "官方说明、平台自身说明、社区目录和本项目方法说明分开标注。来源核验指核对到原文，不等于独立证明全部事实。来源过期或互相冲突时应回到原文检查，检索分数不是事实正确率。",
+    "aliases": [
+      "provenance source freshness review confidence verification"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "senseskin-method"
+    ],
+    "source_type": "editorial",
+    "evidence_status": "methodology",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 365
+  },
+  {
+    "id": 67,
+    "title": "BM25 与 TF-IDF 关键词检索",
+    "category": "检索方法",
+    "content": "BM25 利用词频、文档长度及词的区分度排序；TF-IDF 字符匹配补充中英文名称和缩写召回。融合分数是排序依据，不是概率或答案置信度。别名索引有助于跨语言命名，但不等于语义理解。",
+    "aliases": [
+      "BM25 TF-IDF lexical keyword retrieval RRF score"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "senseskin-method"
+    ],
+    "source_type": "editorial",
+    "evidence_status": "methodology",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 365
+  },
+  {
+    "id": 68,
+    "title": "检索评估指标怎样读",
+    "category": "检索方法",
+    "content": "Hit@k 表示前 k 条是否命中标注资料；Recall@k 衡量标注资料召回比例；MRR 看第一条正确结果的位置，nDCG 考虑全部结果排序。作者标注的回归集用于发现退化，不等于独立基准或模型事实准确率。",
+    "aliases": [
+      "retrieval evaluation Recall Hit MRR nDCG benchmark"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "senseskin-method"
+    ],
+    "source_type": "editorial",
+    "evidence_status": "methodology",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 365
+  },
+  {
+    "id": 69,
+    "title": "模型引用校验的边界",
+    "category": "检索方法",
+    "content": "引文能在来源中匹配，只能证明文本来自该来源。来源可能过时、冲突或误述；数字匹配也不证明解释正确。研究输出应同时携带来源类型、核验时间和数据限制。",
+    "aliases": [
+      "grounding citation validation factual correctness source"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "senseskin-method"
+    ],
+    "source_type": "editorial",
+    "evidence_status": "methodology",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 365
+  },
+  {
+    "id": 70,
+    "title": "商品身份：名字相似不等于同一件",
+    "category": "平台与来源",
+    "content": "采集前应匹配武器、涂装、外观、StatTrak、纪念品和适用相位。中文简称用于搜索，正式 market_hash_name 用于来源核对；无法确认的旧样例不自动映射到相似商品。",
+    "aliases": [
+      "identity exact match market_hash_name StatTrak souvenir exterior"
+    ],
+    "kind": "guide",
+    "source_ids": [
+      "senseskin-method"
+    ],
+    "source_type": "editorial",
+    "evidence_status": "methodology",
+    "reviewed_at": "2026-12-10",
+    "review_after_days": 365
   }
 ]

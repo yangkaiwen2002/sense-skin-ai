@@ -15,6 +15,21 @@ class KnowledgeEntry:
     title: str
     category: str
     content: str
+    aliases: list[str] = field(default_factory=list)
+    kind: str = "guide"
+    source_type: str = "unknown"
+    evidence_status: str = "unverified"
+    reviewed_at: str | None = None
+    review_after_days: int = 30
+    sources: list[dict] = field(default_factory=list)
+    source_record_id: str | None = None
+
+    def metadata(self):
+        from datetime import date
+        due = not self.reviewed_at or (date.today() - date.fromisoformat(self.reviewed_at)).days > self.review_after_days
+        return {"kind": self.kind, "source_type": self.source_type,
+                "evidence_status": self.evidence_status, "reviewed_at": self.reviewed_at,
+                "review_due": due, "sources": self.sources, "source_record_id": self.source_record_id}
 
 
 @dataclass

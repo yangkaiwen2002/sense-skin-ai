@@ -21,6 +21,15 @@ from app.services.scoring import score_item
 from app.services.event_ingestion import get_active_events
 from app.services.event_mapper import map_events_to_item
 from app.services.decision_engine import decide
+from datetime import datetime, timedelta
+
+
+def _scorable_items(db):
+    # An expanded catalog is not an excuse for one scoring query per unquoted SKU.
+    quoted = db.query(PriceSnapshot.item_id).filter(
+        PriceSnapshot.snapshot_time >= datetime.utcnow()-timedelta(hours=24),
+        PriceSnapshot.snapshot_time <= datetime.utcnow()).distinct()
+    return db.query(Item).filter(Item.catalog_active.is_(True), Item.id.in_(quoted)).all()
 
 _REC_COLORS = {
     "BUY":   "#22c55e",
@@ -67,7 +76,7 @@ def detect_opportunities(db: Session, limit: int = 8) -> list[dict]:
     # Load active events once — reused for all items (no repeated I/O)
     active_events = get_active_events(days=90)
 
-    items   = db.query(Item).all()
+    items   = _scorable_items(db)
     results = []
 
     for item in items:
@@ -159,7 +168,7 @@ def get_market_summary(db: Session) -> dict:
         return {}
 
     active_events = get_active_events(days=90)
-    items = db.query(Item).all()
+    items = _scorable_items(db)
 
     scores_list  = []
     trend_ups    = 0

@@ -1,3 +1,4 @@
+import KnowledgeProvenance from "../components/KnowledgeProvenance";
 import { useEffect, useRef, useState } from "react";
 import {
   Link,
@@ -117,6 +118,7 @@ function Source({ source, runId }) {
         ) : (
           <p>{source.summary}</p>
         )}
+        {source.kind === "knowledge" && <KnowledgeProvenance data={source.data || {}} />}
         {source.data?.fetched_at && (
           <p className="muted-copy">
             采集于{" "}
@@ -131,7 +133,7 @@ function Source({ source, runId }) {
             target={url.startsWith("https:") ? "_blank" : undefined}
             rel="noreferrer"
           >
-            {source.kind === "news" ? "查看官方原文" : "查看完整数据"}{" "}
+            {source.kind === "news" ? "查看官方原文" : source.kind === "knowledge" ? "查看来源原文" : "查看完整数据"}{" "}
             <ArrowUpRight size={14} />
           </a>
         )}

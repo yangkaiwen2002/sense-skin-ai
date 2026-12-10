@@ -162,9 +162,12 @@ async def execute_run(bind, run_id, options):
             scope = " ".join(scope_names)
             if len(run.question) < 15 and prior_questions:
                 scope += " " + prior_questions[0][:300]
-            search = get_retriever().search(f"{run.question} {scope}".strip(), top_k=3)
+            search = await asyncio.to_thread(get_retriever().search, f"{run.question} {scope}".strip(), top_k=3, mode='lexical_rrf')
             for item in search["results"]:
-                add_source("knowledge", item["title"], item["content"][:1800], {"category": item["category"], "type": "静态知识，不代表当前行情"})
+                metadata = {key:item.get(key) for key in ['category','source_type','evidence_status','reviewed_at','review_due','sources','source_record_id']}
+                metadata.update(type='静态知识，不代表当前行情', retrieval_details=item.get('retrieval_details'))
+                add_source("knowledge", item["title"], item["content"][:1800], metadata,
+                           item.get('sources',[{}])[0].get('url') if item.get('sources') else None)
             return f"检索到 {len(search['results'])} 条知识资料，已保留原文。", True
 
         try:

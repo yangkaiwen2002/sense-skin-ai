@@ -1,0 +1,8 @@
+{
+  "checked_at": "2026-12-10",
+  "note": "Each ID is revalidated against the upstream market_hash_name before every write. These mappings do not imply full catalog coverage.",
+  "items": {
+    "AK-47 | Redline (Field-Tested)": 33960,
+    "StatTrak™ AK-47 | Point Disarray (Field-Tested)": 38211
+  }
+}

@@ -32,8 +32,7 @@ def buff_sell_orders(
 
 
 @router.get("/goods-info")
-def buff_goods_info(goods_id: int = Query(...)):
-    _require_cookie()
+def buff_goods_info(goods_id: int = Query(..., gt=0)):
     result = fetch_buff_goods_info(goods_id)
     if not result["ok"]:
         raise HTTPException(status_code=502, detail=result.get("error"))

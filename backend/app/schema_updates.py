@@ -24,3 +24,14 @@ def ensure_workspace_schema(engine):
     if "archived" not in columns:
         with engine.begin() as conn:
             conn.execute(text("ALTER TABLE research_sessions ADD COLUMN archived BOOLEAN NOT NULL DEFAULT 0"))
+
+
+def ensure_catalog_schema(engine):
+    columns = {c['name'] for c in inspect(engine).get_columns('items')}
+    with engine.begin() as conn:
+        for name, definition in {'catalog_id':'VARCHAR', 'market_hash_name':'VARCHAR',
+                                 'catalog_active':'BOOLEAN NOT NULL DEFAULT 1'}.items():
+            if name not in columns:
+                conn.execute(text(f'ALTER TABLE items ADD COLUMN {name} {definition}'))
+        conn.execute(text('CREATE UNIQUE INDEX IF NOT EXISTS ix_items_catalog_id ON items(catalog_id)'))
+        conn.execute(text('CREATE INDEX IF NOT EXISTS ix_snapshots_item_platform_time ON price_snapshots(item_id, platform_id, snapshot_time)'))

@@ -33,6 +33,8 @@ from app.rag.embeddings import Embedder, SentenceTransformerEmbedder, build_fais
 from app.rag.fusion import DEFAULT_RRF_K, FusionWeights, reciprocal_rank_fusion
 from app.rag.models import KnowledgeBaseError, KnowledgeEntry, RetrievalDetail, RetrievalResult
 from app.rag.tokenization import tokenize
+from app.rag.corpus import load_corpus, corpus_hash
+from collections import Counter
 
 logger = logging.getLogger(__name__)
 
@@ -42,7 +44,7 @@ MAX_TOP_K = 20   # hard upper bound so a bad top_k value can't blow up candidate
 
 def _doc_text(entry: KnowledgeEntry) -> str:
     """Corpus text shared by all three retrievers (title carries a lot of signal)."""
-    return f"{entry.title} {entry.category} {entry.content}"
+    return f"{entry.title} {' '.join(entry.aliases)} {entry.content}"
 
 
 class _TfidfEngine:
@@ -69,7 +71,7 @@ class _TfidfEngine:
     def ready(self) -> bool:
         return self._vectorizer is not None
 
-    def search(self, query: str, top_k: int) -> list[tuple[int, float]]:
+    def search(self, query: str, top_k: int, allowed_ids=None) -> list[tuple[int, float]]:
         if not self.ready or top_k <= 0:
             return []
         q_vec = self._vectorizer.transform([query])
@@ -79,6 +81,8 @@ class _TfidfEngine:
         for idx in order:
             if scores[idx] < 0.01:   # scores are sorted desc -> nothing further clears the bar
                 break
+            if allowed_ids is not None and self._ids[idx] not in allowed_ids:
+                continue
             out.append((self._ids[idx], float(scores[idx])))
             if len(out) >= top_k:
                 break
@@ -104,7 +108,7 @@ class _Bm25Engine:
     def ready(self) -> bool:
         return self._bm25 is not None
 
-    def search(self, query: str, top_k: int) -> list[tuple[int, float]]:
+    def search(self, query: str, top_k: int, allowed_ids=None) -> list[tuple[int, float]]:
         if not self.ready or top_k <= 0:
             return []
         tokens = tokenize(query)
@@ -116,6 +120,8 @@ class _Bm25Engine:
         for idx in order:
             if scores[idx] <= 0:
                 break
+            if allowed_ids is not None and self._ids[idx] not in allowed_ids:
+                continue
             out.append((self._ids[idx], float(scores[idx])))
             if len(out) >= top_k:
                 break
@@ -198,30 +204,8 @@ class HybridRetriever:
 
     # ── loading ────────────────────────────────────────────────────────────
     def _load(self, path: str | Path) -> None:
-        path = Path(path)
-        try:
-            with open(path, "r", encoding="utf-8") as f:
-                raw = json.load(f)
-        except FileNotFoundError as exc:
-            raise KnowledgeBaseError(f"知识库文件不存在: {path}") from exc
-        except json.JSONDecodeError as exc:
-            raise KnowledgeBaseError(f"知识库文件 JSON 格式错误: {path} ({exc})") from exc
-
-        if not isinstance(raw, list):
-            raise KnowledgeBaseError(f"知识库文件格式错误，期望 JSON 数组: {path}")
-
-        entries: list[KnowledgeEntry] = []
-        for item in raw:
-            try:
-                entries.append(KnowledgeEntry(
-                    id=item["id"],
-                    title=item["title"],
-                    category=item.get("category", ""),
-                    content=item["content"],
-                ))
-            except (KeyError, TypeError) as exc:
-                raise KnowledgeBaseError(f"知识库条目缺少必要字段 (id/title/content): {item!r}") from exc
-
+        entries = load_corpus(path)
+        self.corpus_sha256 = corpus_hash(path)
         self._entries_ordered = entries
         self._entries_by_id = {e.id: e for e in entries}
 
@@ -246,7 +230,8 @@ class HybridRetriever:
     def query(self, question: str, top_k: int = 3) -> list[dict]:
         return self.search(question, top_k)["results"]
 
-    def search(self, question: str, top_k: int = 3) -> dict:
+    def search(self, question: str, top_k: int = 3, *, mode=None, category=None,
+               kind=None, source_type=None, offset=0, browse=False) -> dict:
         """Return up to `top_k` fused hits for `question`.
 
         Empty questions or an empty knowledge base return empty results rather than
@@ -255,25 +240,44 @@ class HybridRetriever:
         """
         started = perf_counter()
         meta = {"active_retrievers": [], "unavailable_retrievers": [],
-                "corpus_size": len(self._entries_ordered), "elapsed_ms": 0.0}
+                "corpus_size": len(self._entries_ordered), "elapsed_ms": 0.0,
+                "total": 0, "offset": offset, "corpus_sha256": self.corpus_sha256}
+        allowed_ids = {e.id for e in self._entries_ordered
+                       if (not category or e.category == category)
+                       and (not kind or e.kind == kind)
+                       and (not source_type or e.source_type == source_type)}
+        if browse and not question.strip():
+            entries = [e for e in self._entries_ordered if e.id in allowed_ids]
+            meta.update(total=len(entries))
+            return {"results": [dict(id=e.id, title=e.title, category=e.category,
+                                      content=e.content, **e.metadata()) for e in entries[offset:offset+top_k]], "meta":meta}
         if not question or not question.strip() or not self._entries_ordered:
             return {"results": [], "meta": meta}
 
-        top_k = max(1, min(top_k, MAX_TOP_K))
-        candidate_k = max(top_k * 4, 10)
+        top_k = max(1, min(top_k, 50 if browse else MAX_TOP_K))
+        candidate_k = len(allowed_ids) if browse else max(top_k * 4, 10)
+        if mode not in (None, 'bm25', 'tfidf', 'lexical_rrf'):
+            raise ValueError('unsupported retrieval mode')
+        engines = self._engines if mode is None else ({'bm25','tfidf'} if mode == 'lexical_rrf' else {mode})
+        # Character n-grams alone can turn arbitrary English gibberish into hits.
+        # Require an indexed keyword for lexical-only requests, never for FAISS.
+        if 'faiss' not in engines and self._bm25._bm25 and not any(
+                t in self._bm25._bm25.idf for t in tokenize(question)):
+            meta['active_retrievers'] = [name for name in ('tfidf','bm25') if name in engines]
+            return {'results':[], 'meta':meta}
 
         ranked_lists: dict[str, list[tuple[int, float]]] = {}
-        if self._tfidf.ready and "tfidf" in self._engines:
-            ranked_lists["tfidf"] = self._tfidf.search(question, candidate_k)
-        if self._bm25.ready and "bm25" in self._engines:
-            ranked_lists["bm25"] = self._bm25.search(question, candidate_k)
-        if self._faiss.ready:
+        if self._tfidf.ready and "tfidf" in engines:
+            ranked_lists["tfidf"] = self._tfidf.search(question, candidate_k, allowed_ids)
+        if self._bm25.ready and "bm25" in engines:
+            ranked_lists["bm25"] = self._bm25.search(question, candidate_k, allowed_ids)
+        if self._faiss.ready and 'faiss' in engines:
             try:
-                ranked_lists["faiss"] = self._faiss.search(question, candidate_k)
+                ranked_lists["faiss"] = [r for r in self._faiss.search(question, candidate_k) if r[0] in allowed_ids]
             except RuntimeError:
                 logger.warning("FAISS query failed; using lexical retrieval for this request")
                 meta["unavailable_retrievers"].append("faiss")
-        elif "faiss" in self._engines:
+        elif "faiss" in engines:
             meta["unavailable_retrievers"].append("faiss")
 
         if not ranked_lists:
@@ -283,7 +287,7 @@ class HybridRetriever:
         active = list(ranked_lists)
 
         results: list[dict] = []
-        for hit in fused_hits[:top_k]:
+        for hit in fused_hits[offset:offset+top_k]:
             entry = self._entries_by_id.get(hit.doc_id)
             if entry is None:
                 continue
@@ -299,9 +303,24 @@ class HybridRetriever:
                 fused_score=round(hit.fused_score, 6),
                 retrieval_details=detail,
             )
-            results.append(result.to_dict())
-        meta.update(active_retrievers=active, elapsed_ms=round((perf_counter() - started) * 1000, 3))
+            results.append({**result.to_dict(), **entry.metadata()})
+        meta.update(active_retrievers=active, total=len(fused_hits), elapsed_ms=round((perf_counter() - started) * 1000, 3))
         return {"results": results, "meta": meta}
+
+    def statistics(self):
+        entries = self._entries_ordered
+        sources = {s['id']: {**s, 'entries':0} for e in entries for s in e.sources}
+        for e in entries:
+            for source in e.sources:
+                sources[source['id']]['entries'] += 1
+        return {"total": len(entries), "guides": sum(e.kind=='guide' for e in entries),
+                "catalog": sum(e.kind=='catalog' for e in entries),
+                "sources": list(sources.values()), "source_count": len(sources),
+                "categories": dict(Counter(e.category for e in entries)),
+                "source_types": dict(Counter(e.source_type for e in entries)),
+                "review_due": sum(e.metadata()['review_due'] for e in entries),
+                "reviewed_at": max((e.reviewed_at for e in entries if e.reviewed_at),default=None),
+                "active_retrievers": self.active_retrievers, "corpus_sha256": self.corpus_sha256}
 
     def format_context(self, entries: list[dict]) -> str:
         """Format retrieved entries into a context block for the prompt. Unchanged
@@ -310,7 +329,9 @@ class HybridRetriever:
             return "（未找到相关知识库内容）"
         parts = []
         for i, e in enumerate(entries, 1):
-            parts.append(f"[知识 {i}] {e['title']}\n{e['content']}")
+            provenance = f"来源类型：{e.get('source_type','unknown')}；证据状态：{e.get('evidence_status','unverified')}；核验日期：{e.get('reviewed_at') or '未知'}；待复核：{e.get('review_due',True)}"
+            links = '\n'.join(s['url'] for s in e.get('sources', []))
+            parts.append(f"[知识 {i}] {e['title']}\n{provenance}\n{e['content']}\n{links}")
         return "\n\n".join(parts)
 
 

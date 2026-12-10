@@ -19,6 +19,9 @@ class Item(Base):
     souvenir: Mapped[bool] = mapped_column(Boolean, default=False)
     category: Mapped[str | None] = mapped_column(String)
     icon_url: Mapped[str | None] = mapped_column(String, nullable=True)
+    catalog_id: Mapped[str | None] = mapped_column(String, unique=True)
+    market_hash_name: Mapped[str | None] = mapped_column(String, index=True)
+    catalog_active: Mapped[bool] = mapped_column(Boolean, default=True, server_default='1')
     created_at: Mapped[datetime] = mapped_column(DateTime, default=func.now())
 
     price_snapshots: Mapped[list] = relationship("PriceSnapshot", back_populates="item")

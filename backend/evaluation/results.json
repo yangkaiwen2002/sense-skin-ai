@@ -1,38 +1,38 @@
 {
-  "dataset_version": "1.0",
-  "dataset_sha256": "8e9c0503048309cb85fd1f93384588989238644c4870afccded8cee6fb9568d2",
-  "corpus_sha256": "a5d8bd97ba3f2531201e4635e8fc21f4a4ce9cbc96b0f1edee62d6d37e81a2ba",
+  "dataset_version": "2.0",
+  "dataset_sha256": "14c376861fdfd134ff492bce17a61f098713ff3d14e124249711dbb58ca51370",
+  "corpus_sha256": "aff61083d0e392e85377217e223dd2198ca9d987207e526579170d042b09b6fe",
   "top_k": 3,
-  "corpus_size": 32,
-  "limitations": "24 author-labeled smoke queries over 32 static entries; not a held-out benchmark, human relevance study, or verification of market facts. Labels cover selected relevant entries, not exhaustive relevance. English queries deliberately test cross-language limitations. Latency excludes model loading and is machine-dependent. No weights tuned on these queries.",
+  "corpus_size": 19180,
+  "limitations": "Author-labeled lexical regression set on 19180 entries. Retains 24 old questions, adds rule-topic queries and exact bilingual catalog names. Not held out, not exhaustive relevance, not fact accuracy. Corpus and labels changed; v1 and v2 metrics are not directly comparable.",
   "modes": {
     "tfidf": {
       "summary": {
-        "count": 24,
-        "hit_rate": 0.9167,
-        "recall": 0.8125,
-        "mrr": 0.8125,
-        "ndcg": 0.7629
+        "count": 102,
+        "hit_rate": 0.9412,
+        "recall": 0.9167,
+        "mrr": 0.8971,
+        "ndcg": 0.8931
       },
       "by_language": {
         "en": {
-          "count": 12,
-          "hit_rate": 0.8333,
-          "recall": 0.7083,
-          "mrr": 0.6806,
-          "ndcg": 0.632
+          "count": 51,
+          "hit_rate": 0.9412,
+          "recall": 0.9118,
+          "mrr": 0.8922,
+          "ndcg": 0.8863
         },
         "zh": {
-          "count": 12,
-          "hit_rate": 1.0,
-          "recall": 0.9167,
-          "mrr": 0.9444,
-          "ndcg": 0.8939
+          "count": 51,
+          "hit_rate": 0.9412,
+          "recall": 0.9216,
+          "mrr": 0.902,
+          "ndcg": 0.8999
         }
       },
       "latency_ms": {
-        "p50": 0.316,
-        "p95": 0.46
+        "p50": 23.855,
+        "p95": 25.044
       },
       "cases": [
         {
@@ -44,8 +44,8 @@
           ],
           "retrieved_ids": [
             2,
-            27,
-            14
+            205120643111748,
+            254149884012748
           ],
           "metrics": {
             "hit_rate": 1.0,
@@ -53,7 +53,7 @@
             "mrr": 1.0,
             "ndcg": 1.0
           },
-          "latency_ms": 0.566,
+          "latency_ms": 32.98,
           "active_retrievers": [
             "tfidf"
           ]
@@ -67,8 +67,8 @@
           ],
           "retrieved_ids": [
             2,
-            1,
-            18
+            171027178943792,
+            15501230189175
           ],
           "metrics": {
             "hit_rate": 1.0,
@@ -76,7 +76,7 @@
             "mrr": 1.0,
             "ndcg": 1.0
           },
-          "latency_ms": 0.393,
+          "latency_ms": 24.707,
           "active_retrievers": [
             "tfidf"
           ]
@@ -89,17 +89,17 @@
             3
           ],
           "retrieved_ids": [
+            131691235387424,
             3,
-            11,
-            23
+            43
           ],
           "metrics": {
             "hit_rate": 1.0,
             "recall": 1.0,
-            "mrr": 1.0,
-            "ndcg": 1.0
+            "mrr": 0.5,
+            "ndcg": 0.6309297535714575
           },
-          "latency_ms": 0.33,
+          "latency_ms": 24.641,
           "active_retrievers": [
             "tfidf"
           ]
@@ -113,8 +113,8 @@
           ],
           "retrieved_ids": [
             3,
-            11,
-            2
+            31312443858474,
+            218824401893228
           ],
           "metrics": {
             "hit_rate": 1.0,
@@ -122,7 +122,7 @@
             "mrr": 1.0,
             "ndcg": 1.0
           },
-          "latency_ms": 0.332,
+          "latency_ms": 24.846,
           "active_retrievers": [
             "tfidf"
           ]
@@ -135,17 +135,17 @@
             4
           ],
           "retrieved_ids": [
-            4,
-            27,
-            22
+            205971659802876,
+            232659163377992,
+            216830306969073
           ],
           "metrics": {
-            "hit_rate": 1.0,
-            "recall": 1.0,
-            "mrr": 1.0,
-            "ndcg": 1.0
+            "hit_rate": 0.0,
+            "recall": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
           },
-          "latency_ms": 0.296,
+          "latency_ms": 23.636,
           "active_retrievers": [
             "tfidf"
           ]
@@ -158,9 +158,9 @@
             4
           ],
           "retrieved_ids": [
-            12,
-            13,
-            25
+            83717073415343,
+            276069358890006,
+            10907510735253
           ],
           "metrics": {
             "hit_rate": 0.0,
@@ -168,7 +168,7 @@
             "mrr": 0.0,
             "ndcg": 0.0
           },
-          "latency_ms": 0.316,
+          "latency_ms": 24.201,
           "active_retrievers": [
             "tfidf"
           ]
@@ -184,6 +184,427 @@
           "retrieved_ids": [
             5,
             17,
+            216830306969073
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 23.409,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "en-04",
+          "language": "en",
+          "query": "What deposit is required to rent on YouPin?",
+          "relevant_ids": [
+            5,
+            17
+          ],
+          "retrieved_ids": [
+            171027178943792,
+            17,
+            5
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 0.5,
+            "ndcg": 0.6934264036172708
+          },
+          "latency_ms": 24.546,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "zh-05",
+          "language": "zh",
+          "query": "Major 赛事怎样影响贴纸市场？",
+          "relevant_ids": [
+            7,
+            9
+          ],
+          "retrieved_ids": [
+            7,
+            52,
+            3775029098046
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 0.5,
+            "mrr": 1.0,
+            "ndcg": 0.6131471927654584
+          },
+          "latency_ms": 24.103,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "en-05",
+          "language": "en",
+          "query": "How do Major tournaments affect sticker demand?",
+          "relevant_ids": [
+            7,
+            9
+          ],
+          "retrieved_ids": [
+            7,
+            177787508880450,
+            221116480232100
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 0.5,
+            "mrr": 1.0,
+            "ndcg": 0.6131471927654584
+          },
+          "latency_ms": 24.575,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "zh-06",
+          "language": "zh",
+          "query": "龙狙为何稀缺且价格波动大？",
+          "relevant_ids": [
+            10
+          ],
+          "retrieved_ids": [
+            10,
+            24,
+            60
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 23.518,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "en-06",
+          "language": "en",
+          "query": "Why is AWP Dragon Lore scarce and volatile?",
+          "relevant_ids": [
+            10
+          ],
+          "retrieved_ids": [
+            10,
+            14808559373384,
+            150984574546680
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 24.446,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "zh-07",
+          "language": "zh",
+          "query": "AK-47 红线是否容易卖出？",
+          "relevant_ids": [
+            11,
+            25
+          ],
+          "retrieved_ids": [
+            61971621630939,
+            11,
+            17347221535527
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 0.5,
+            "mrr": 0.5,
+            "ndcg": 0.38685280723454163
+          },
+          "latency_ms": 24.045,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "en-07",
+          "language": "en",
+          "query": "Is AK-47 Redline easy to resell?",
+          "relevant_ids": [
+            11,
+            25
+          ],
+          "retrieved_ids": [
+            102751628204978,
+            11,
+            61971621630939
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 0.5,
+            "mrr": 0.5,
+            "ndcg": 0.38685280723454163
+          },
+          "latency_ms": 24.321,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "zh-08",
+          "language": "zh",
+          "query": "M4A4 嚎叫为什么绝版？",
+          "relevant_ids": [
+            12
+          ],
+          "retrieved_ids": [
+            208482013905148,
+            272235218393043,
+            140845983733284
+          ],
+          "metrics": {
+            "hit_rate": 0.0,
+            "recall": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "latency_ms": 23.531,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "en-08",
+          "language": "en",
+          "query": "Why was M4A4 Howl removed from drops?",
+          "relevant_ids": [
+            12
+          ],
+          "retrieved_ids": [
+            113928894377418,
+            12,
+            208482013905148
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 0.5,
+            "ndcg": 0.6309297535714575
+          },
+          "latency_ms": 24.563,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "zh-09",
+          "language": "zh",
+          "query": "Steam 和 BUFF 的价格为什么不同？",
+          "relevant_ids": [
+            16
+          ],
+          "retrieved_ids": [
+            113983553827795,
+            16,
+            15
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 0.5,
+            "ndcg": 0.6309297535714575
+          },
+          "latency_ms": 24.324,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "en-09",
+          "language": "en",
+          "query": "Why are Steam Market prices different from BUFF?",
+          "relevant_ids": [
+            16
+          ],
+          "retrieved_ids": [
+            16,
+            58,
+            113983553827795
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 24.492,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "zh-10",
+          "language": "zh",
+          "query": "游戏更新和武器削弱怎样影响皮肤？",
+          "relevant_ids": [
+            19
+          ],
+          "retrieved_ids": [
+            19,
+            35006155539162,
+            102486711144695
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 23.712,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "en-10",
+          "language": "en",
+          "query": "How do weapon nerfs and game patches affect skins?",
+          "relevant_ids": [
+            19
+          ],
+          "retrieved_ids": [
+            19,
+            213094104553032,
+            42995638333145
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 24.445,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "zh-11",
+          "language": "zh",
+          "query": "如何判断一款皮肤流动性好不好？",
+          "relevant_ids": [
+            25
+          ],
+          "retrieved_ids": [
+            25,
+            11,
+            3
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 23.739,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "en-11",
+          "language": "en",
+          "query": "How can I assess liquidity and bid-ask spreads?",
+          "relevant_ids": [
+            25
+          ],
+          "retrieved_ids": [
+            25,
+            6481863664742,
+            237734382249627
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 24.31,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "zh-12",
+          "language": "zh",
+          "query": "贴纸刮掉之后能取下来再卖吗？",
+          "relevant_ids": [
+            32,
+            9
+          ],
+          "retrieved_ids": [
+            32,
+            9,
+            204825026475555
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 24.036,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "en-12",
+          "language": "en",
+          "query": "Can I recover and resell a sticker after scraping it?",
+          "relevant_ids": [
+            32,
+            9
+          ],
+          "retrieved_ids": [
+            32,
+            35877809476415,
+            66629176876786
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 0.5,
+            "mrr": 1.0,
+            "ndcg": 0.6131471927654584
+          },
+          "latency_ms": 24.51,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "rules-zh-33",
+          "language": "zh",
+          "query": "Steam 交易保护的七天窗口",
+          "relevant_ids": [
+            33
+          ],
+          "retrieved_ids": [
+            33,
+            35,
             6
           ],
           "metrics": {
@@ -192,211 +613,482 @@
             "mrr": 1.0,
             "ndcg": 1.0
           },
-          "latency_ms": 0.294,
+          "latency_ms": 24.407,
           "active_retrievers": [
             "tfidf"
           ]
         },
         {
-          "id": "en-04",
+          "id": "rules-en-33",
           "language": "en",
-          "query": "What deposit is required to rent on YouPin?",
+          "query": "trade protection seven days 7 day cooldown",
           "relevant_ids": [
-            5,
-            17
+            33
           ],
           "retrieved_ids": [
-            17,
-            23,
-            2
-          ],
-          "metrics": {
-            "hit_rate": 1.0,
-            "recall": 0.5,
-            "mrr": 1.0,
-            "ndcg": 0.6131471927654584
-          },
-          "latency_ms": 0.313,
-          "active_retrievers": [
-            "tfidf"
-          ]
-        },
-        {
-          "id": "zh-05",
-          "language": "zh",
-          "query": "Major 赛事怎样影响贴纸市场？",
-          "relevant_ids": [
-            7,
-            9
-          ],
-          "retrieved_ids": [
-            7,
-            8,
-            22
-          ],
-          "metrics": {
-            "hit_rate": 1.0,
-            "recall": 0.5,
-            "mrr": 1.0,
-            "ndcg": 0.6131471927654584
-          },
-          "latency_ms": 0.297,
-          "active_retrievers": [
-            "tfidf"
-          ]
-        },
-        {
-          "id": "en-05",
-          "language": "en",
-          "query": "How do Major tournaments affect sticker demand?",
-          "relevant_ids": [
-            7,
-            9
-          ],
-          "retrieved_ids": [
-            7,
-            8,
-            9
+            33,
+            94903630768164,
+            160086443268279
           ],
           "metrics": {
             "hit_rate": 1.0,
             "recall": 1.0,
             "mrr": 1.0,
-            "ndcg": 0.9197207891481876
+            "ndcg": 1.0
           },
-          "latency_ms": 0.333,
+          "latency_ms": 25.44,
           "active_retrievers": [
             "tfidf"
           ]
         },
         {
-          "id": "zh-06",
+          "id": "rules-zh-34",
           "language": "zh",
-          "query": "龙狙为何稀缺且价格波动大？",
+          "query": "撤回交易会发生什么",
           "relevant_ids": [
-            10
+            34
           ],
           "retrieved_ids": [
-            18,
-            24,
-            10
+            34,
+            131691235387424,
+            33
           ],
           "metrics": {
             "hit_rate": 1.0,
             "recall": 1.0,
-            "mrr": 0.3333333333333333,
-            "ndcg": 0.5
-          },
-          "latency_ms": 0.298,
-          "active_retrievers": [
-            "tfidf"
-          ]
-        },
-        {
-          "id": "en-06",
-          "language": "en",
-          "query": "Why is AWP Dragon Lore scarce and volatile?",
-          "relevant_ids": [
-            10
-          ],
-          "retrieved_ids": [
-            24,
-            10,
-            2
-          ],
-          "metrics": {
-            "hit_rate": 1.0,
-            "recall": 1.0,
-            "mrr": 0.5,
-            "ndcg": 0.6309297535714575
-          },
-          "latency_ms": 0.307,
-          "active_retrievers": [
-            "tfidf"
-          ]
-        },
-        {
-          "id": "zh-07",
-          "language": "zh",
-          "query": "AK-47 红线是否容易卖出？",
-          "relevant_ids": [
-            11,
-            25
-          ],
-          "retrieved_ids": [
-            11,
-            3,
-            23
-          ],
-          "metrics": {
-            "hit_rate": 1.0,
-            "recall": 0.5,
             "mrr": 1.0,
-            "ndcg": 0.6131471927654584
+            "ndcg": 1.0
           },
-          "latency_ms": 0.294,
+          "latency_ms": 23.598,
           "active_retrievers": [
             "tfidf"
           ]
         },
         {
-          "id": "en-07",
+          "id": "rules-en-34",
           "language": "en",
-          "query": "Is AK-47 Redline easy to resell?",
+          "query": "reverse trade reversal thirty days 30 days",
           "relevant_ids": [
-            11,
-            25
+            34
           ],
           "retrieved_ids": [
-            11,
-            23,
+            34,
+            33,
+            128139747450347
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 23.947,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "rules-zh-35",
+          "language": "zh",
+          "query": "交易保护与传统交易暂挂不同",
+          "relevant_ids": [
+            35
+          ],
+          "retrieved_ids": [
+            35,
+            33,
+            6
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 23.024,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "rules-en-35",
+          "language": "en",
+          "query": "trade hold escrow protection immediately delivered",
+          "relevant_ids": [
+            35
+          ],
+          "retrieved_ids": [
+            35,
+            11597138482073,
+            199089112756315
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 23.755,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "rules-zh-36",
+          "language": "zh",
+          "query": "Steam 市场费用与确认页",
+          "relevant_ids": [
+            36
+          ],
+          "retrieved_ids": [
+            36,
+            38,
+            16
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 24.039,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "rules-en-36",
+          "language": "en",
+          "query": "Steam fee 5% 10% buyer seller net proceeds",
+          "relevant_ids": [
+            36
+          ],
+          "retrieved_ids": [
+            36,
+            87034707250768,
+            89808676169338
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 23.909,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "rules-zh-37",
+          "language": "zh",
+          "query": "Steam 求购单的最高支出与余额",
+          "relevant_ids": [
+            37
+          ],
+          "retrieved_ids": [
+            37,
+            54,
+            16
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 23.818,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "rules-en-37",
+          "language": "en",
+          "query": "buy orders wallet balance maximum price",
+          "relevant_ids": [
+            37
+          ],
+          "retrieved_ids": [
+            37,
+            137230458221396,
+            50244756480735
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 23.633,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "rules-zh-38",
+          "language": "zh",
+          "query": "Steam 市场成交与退款边界",
+          "relevant_ids": [
+            38
+          ],
+          "retrieved_ids": [
+            38,
+            16,
+            36
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 23.729,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "rules-en-38",
+          "language": "en",
+          "query": "market purchase final refund reversal",
+          "relevant_ids": [
+            38
+          ],
+          "retrieved_ids": [
+            38,
+            192961331506454,
+            70787094712411
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 23.793,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "rules-zh-39",
+          "language": "zh",
+          "query": "市场不可交易：先查看账户与物品限制",
+          "relevant_ids": [
+            39
+          ],
+          "retrieved_ids": [
+            39,
+            28,
+            38
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 22.857,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "rules-en-39",
+          "language": "en",
+          "query": "cannot trade market restrictions guard account",
+          "relevant_ids": [
+            39
+          ],
+          "retrieved_ids": [
+            39,
+            100057231857886,
+            118035641783675
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 24.062,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "rules-zh-40",
+          "language": "zh",
+          "query": "Valve 官方箱子租赁的成本与期限",
+          "relevant_ids": [
+            40
+          ],
+          "retrieved_ids": [
+            40,
+            95143541461045,
+            198992292086832
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 23.55,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "rules-en-40",
+          "language": "en",
+          "query": "official weapon rentals case key Open to Rent seven days",
+          "relevant_ids": [
+            40
+          ],
+          "retrieved_ids": [
+            40,
+            159099640426844,
+            26937719192592
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 23.912,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "rules-zh-41",
+          "language": "zh",
+          "query": "官方租用武器能否改名、贴纸或拥有 StatTrak",
+          "relevant_ids": [
+            41
+          ],
+          "retrieved_ids": [
+            41,
+            89070412987615,
+            57
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 23.631,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "rules-en-41",
+          "language": "en",
+          "query": "rented weapons stickers name tags StatTrak inventory",
+          "relevant_ids": [
+            41
+          ],
+          "retrieved_ids": [
+            41,
+            87665245274460,
+            177440245859292
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 23.799,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "rules-zh-42",
+          "language": "zh",
+          "query": "汰换合约：旧 FAQ 与更新冲突",
+          "relevant_ids": [
+            42
+          ],
+          "retrieved_ids": [
+            42,
+            44,
+            194510854664346
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 23.09,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "rules-en-42",
+          "language": "en",
+          "query": "trade up contracts Covert five red skins outdated FAQ",
+          "relevant_ids": [
+            42
+          ],
+          "retrieved_ids": [
+            42,
+            43,
+            44
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 23.712,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "rules-zh-43",
+          "language": "zh",
+          "query": "五件隐秘级合约：普通版与 StatTrak",
+          "relevant_ids": [
+            43
+          ],
+          "retrieved_ids": [
+            43,
+            42,
             3
           ],
           "metrics": {
             "hit_rate": 1.0,
-            "recall": 0.5,
-            "mrr": 1.0,
-            "ndcg": 0.6131471927654584
-          },
-          "latency_ms": 0.472,
-          "active_retrievers": [
-            "tfidf"
-          ]
-        },
-        {
-          "id": "zh-08",
-          "language": "zh",
-          "query": "M4A4 嚎叫为什么绝版？",
-          "relevant_ids": [
-            12
-          ],
-          "retrieved_ids": [
-            12,
-            1,
-            31
-          ],
-          "metrics": {
-            "hit_rate": 1.0,
             "recall": 1.0,
             "mrr": 1.0,
             "ndcg": 1.0
           },
-          "latency_ms": 0.339,
+          "latency_ms": 23.539,
           "active_retrievers": [
             "tfidf"
           ]
         },
         {
-          "id": "en-08",
+          "id": "rules-en-43",
           "language": "en",
-          "query": "Why was M4A4 Howl removed from drops?",
+          "query": "five covert trade up StatTrak knife gloves contract",
           "relevant_ids": [
-            12
+            43
           ],
           "retrieved_ids": [
-            12,
-            31,
-            1
+            43,
+            42,
+            27931152459875
           ],
           "metrics": {
             "hit_rate": 1.0,
@@ -404,22 +1096,22 @@
             "mrr": 1.0,
             "ndcg": 1.0
           },
-          "latency_ms": 0.333,
+          "latency_ms": 23.868,
           "active_retrievers": [
             "tfidf"
           ]
         },
         {
-          "id": "zh-09",
+          "id": "rules-zh-44",
           "language": "zh",
-          "query": "Steam 和 BUFF 的价格为什么不同？",
+          "query": "传统十件汰换：版本与收藏品限制",
           "relevant_ids": [
-            16
+            44
           ],
           "retrieved_ids": [
-            16,
-            22,
-            21
+            44,
+            39,
+            120184352039055
           ],
           "metrics": {
             "hit_rate": 1.0,
@@ -427,22 +1119,22 @@
             "mrr": 1.0,
             "ndcg": 1.0
           },
-          "latency_ms": 0.327,
+          "latency_ms": 23.245,
           "active_retrievers": [
             "tfidf"
           ]
         },
         {
-          "id": "en-09",
+          "id": "rules-en-44",
           "language": "en",
-          "query": "Why are Steam Market prices different from BUFF?",
+          "query": "ten skins trade up same rarity collection",
           "relevant_ids": [
-            16
+            44
           ],
           "retrieved_ids": [
-            16,
-            22,
-            8
+            44,
+            42,
+            143021751667444
           ],
           "metrics": {
             "hit_rate": 1.0,
@@ -450,22 +1142,22 @@
             "mrr": 1.0,
             "ndcg": 1.0
           },
-          "latency_ms": 0.32,
+          "latency_ms": 23.778,
           "active_retrievers": [
             "tfidf"
           ]
         },
         {
-          "id": "zh-10",
+          "id": "rules-zh-45",
           "language": "zh",
-          "query": "游戏更新和武器削弱怎样影响皮肤？",
+          "query": "挂件如何拆卸并重新使用",
           "relevant_ids": [
-            19
+            45
           ],
           "retrieved_ids": [
-            19,
-            18,
-            28
+            45,
+            223694577462809,
+            111927288612126
           ],
           "metrics": {
             "hit_rate": 1.0,
@@ -473,45 +1165,22 @@
             "mrr": 1.0,
             "ndcg": 1.0
           },
-          "latency_ms": 0.306,
+          "latency_ms": 22.963,
           "active_retrievers": [
             "tfidf"
           ]
         },
         {
-          "id": "en-10",
+          "id": "rules-en-45",
           "language": "en",
-          "query": "How do weapon nerfs and game patches affect skins?",
+          "query": "charm detach keychain detachment return inventory",
           "relevant_ids": [
-            19
+            45
           ],
           "retrieved_ids": [
-            12,
-            2,
-            8
-          ],
-          "metrics": {
-            "hit_rate": 0.0,
-            "recall": 0.0,
-            "mrr": 0.0,
-            "ndcg": 0.0
-          },
-          "latency_ms": 0.316,
-          "active_retrievers": [
-            "tfidf"
-          ]
-        },
-        {
-          "id": "zh-11",
-          "language": "zh",
-          "query": "如何判断一款皮肤流动性好不好？",
-          "relevant_ids": [
-            25
-          ],
-          "retrieved_ids": [
-            25,
-            27,
-            31
+            45,
+            223694577462809,
+            46
           ],
           "metrics": {
             "hit_rate": 1.0,
@@ -519,45 +1188,297 @@
             "mrr": 1.0,
             "ndcg": 1.0
           },
-          "latency_ms": 0.301,
+          "latency_ms": 23.758,
           "active_retrievers": [
             "tfidf"
           ]
         },
         {
-          "id": "en-11",
-          "language": "en",
-          "query": "How can I assess liquidity and bid-ask spreads?",
+          "id": "rules-zh-46",
+          "language": "zh",
+          "query": "挂件拆卸次数从哪里来",
           "relevant_ids": [
-            25
+            46
           ],
           "retrieved_ids": [
-            12,
-            1,
-            25
+            46,
+            223694577462809,
+            45
           ],
           "metrics": {
             "hit_rate": 1.0,
             "recall": 1.0,
-            "mrr": 0.3333333333333333,
-            "ndcg": 0.5
+            "mrr": 1.0,
+            "ndcg": 1.0
           },
-          "latency_ms": 0.309,
+          "latency_ms": 22.789,
           "active_retrievers": [
             "tfidf"
           ]
         },
         {
-          "id": "zh-12",
-          "language": "zh",
-          "query": "贴纸刮掉之后能取下来再卖吗？",
+          "id": "rules-en-46",
+          "language": "en",
+          "query": "charm detachment charges armory care package",
           "relevant_ids": [
-            32,
-            9
+            46
           ],
           "retrieved_ids": [
-            9,
-            32,
+            46,
+            223694577462809,
+            45
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 23.619,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "rules-zh-47",
+          "language": "zh",
+          "query": "布章移除后不会返回库存",
+          "relevant_ids": [
+            47
+          ],
+          "retrieved_ids": [
+            47,
+            45,
+            47738007400659
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 22.943,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "rules-en-47",
+          "language": "en",
+          "query": "agent patch remove reposition inventory",
+          "relevant_ids": [
+            47
+          ],
+          "retrieved_ids": [
+            47,
+            47738007400659,
+            205164849429762
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 23.608,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "rules-zh-48",
+          "language": "zh",
+          "query": "存储组件容量与使用限制",
+          "relevant_ids": [
+            48
+          ],
+          "retrieved_ids": [
+            48,
+            48453988660377,
+            33
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 24.078,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "rules-en-48",
+          "language": "en",
+          "query": "Storage Unit 1000 inventory hidden trade",
+          "relevant_ids": [
+            48
+          ],
+          "retrieved_ids": [
+            48,
+            48453988660377,
+            59763929807362
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 24.046,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "rules-zh-49",
+          "language": "zh",
+          "query": "涂鸦解封与使用次数",
+          "relevant_ids": [
+            49
+          ],
+          "retrieved_ids": [
+            49,
+            28,
+            234819973141042
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 23.358,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "rules-en-49",
+          "language": "en",
+          "query": "graffiti 50 charges unseal sealed",
+          "relevant_ids": [
+            49
+          ],
+          "retrieved_ids": [
+            49,
+            153538822105022,
+            103641440818650
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 23.829,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "rules-zh-50",
+          "language": "zh",
+          "query": "名称标签的永久性",
+          "relevant_ids": [
+            50
+          ],
+          "retrieved_ids": [
+            50,
+            133697272885134,
+            41
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 23.617,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "rules-en-50",
+          "language": "en",
+          "query": "Name Tag rename remove position",
+          "relevant_ids": [
+            50
+          ],
+          "retrieved_ids": [
+            50,
+            133697272885134,
+            207436350615556
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 23.737,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "rules-zh-51",
+          "language": "zh",
+          "query": "StatTrak 计数交换工具的条件",
+          "relevant_ids": [
+            51
+          ],
+          "retrieved_ids": [
+            51,
+            3,
+            89070412987615
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 23.614,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "rules-en-51",
+          "language": "en",
+          "query": "StatTrak Swap Tool kills transfer same weapon",
+          "relevant_ids": [
+            51
+          ],
+          "retrieved_ids": [
+            51,
+            89070412987615,
+            135220444923048
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 24.077,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "rules-zh-52",
+          "language": "zh",
+          "query": "Major 观赛通行证与纪念包",
+          "relevant_ids": [
+            52
+          ],
+          "retrieved_ids": [
+            52,
+            3775029098046,
             7
           ],
           "metrics": {
@@ -566,31 +1487,904 @@
             "mrr": 1.0,
             "ndcg": 1.0
           },
-          "latency_ms": 0.289,
+          "latency_ms": 23.551,
           "active_retrievers": [
             "tfidf"
           ]
         },
         {
-          "id": "en-12",
+          "id": "rules-en-52",
           "language": "en",
-          "query": "Can I recover and resell a sticker after scraping it?",
+          "query": "Viewer Pass souvenir package watching drops Major",
           "relevant_ids": [
-            32,
-            9
+            52
           ],
           "retrieved_ids": [
-            1,
-            28,
-            32
+            52,
+            243297827389400,
+            190938232099871
           ],
           "metrics": {
             "hit_rate": 1.0,
-            "recall": 0.5,
-            "mrr": 0.3333333333333333,
-            "ndcg": 0.3065735963827292
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
           },
-          "latency_ms": 0.317,
+          "latency_ms": 23.881,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "rules-zh-53",
+          "language": "zh",
+          "query": "Pick’Em 是否需要购买战队印花",
+          "relevant_ids": [
+            53
+          ],
+          "retrieved_ids": [
+            53,
+            86500482645837,
+            15313878159273
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 23.489,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "rules-en-53",
+          "language": "en",
+          "query": "PickEm team stickers Viewer Pass",
+          "relevant_ids": [
+            53
+          ],
+          "retrieved_ids": [
+            190938232099871,
+            206555994596404,
+            166019477678334
+          ],
+          "metrics": {
+            "hit_rate": 0.0,
+            "recall": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "latency_ms": 23.939,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "rules-zh-54",
+          "language": "zh",
+          "query": "交易报价不支持直接转移钱包余额",
+          "relevant_ids": [
+            54
+          ],
+          "retrieved_ids": [
+            54,
+            55,
+            33
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 22.885,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "rules-en-54",
+          "language": "en",
+          "query": "wallet credit trade scam money gift card",
+          "relevant_ids": [
+            54
+          ],
+          "retrieved_ids": [
+            54,
+            280859249490136,
+            109055778098700
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 23.524,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "rules-zh-55",
+          "language": "zh",
+          "query": "核对交易对象和物品",
+          "relevant_ids": [
+            55
+          ],
+          "retrieved_ids": [
+            55,
+            111159911347959,
+            34
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 22.857,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "rules-en-55",
+          "language": "en",
+          "query": "trade scam impersonation middleman empty offer",
+          "relevant_ids": [
+            55
+          ],
+          "retrieved_ids": [
+            55,
+            63831733716851,
+            29879909225408
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 23.798,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "rules-zh-56",
+          "language": "zh",
+          "query": "Float 数值与显示精度",
+          "relevant_ids": [
+            56
+          ],
+          "retrieved_ids": [
+            56,
+            23,
+            112858236437840
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 23.633,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "rules-en-56",
+          "language": "en",
+          "query": "float precision duplicate floats IEEE 754",
+          "relevant_ids": [
+            56
+          ],
+          "retrieved_ids": [
+            56,
+            261719231533086,
+            23
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 23.995,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "catalog-zh-0",
+          "language": "zh",
+          "query": "印花 | dupreeh（全息）| 2022年里约热内卢锦标赛",
+          "relevant_ids": [
+            141211190168693
+          ],
+          "retrieved_ids": [
+            141211190168693,
+            40783934971839,
+            249583566971371
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 23.623,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "catalog-en-0",
+          "language": "en",
+          "query": "Sticker | dupreeh (Holo) | Rio 2022",
+          "relevant_ids": [
+            141211190168693
+          ],
+          "retrieved_ids": [
+            249583566971371,
+            141211190168693,
+            40783934971839
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 0.5,
+            "ndcg": 0.6309297535714575
+          },
+          "latency_ms": 23.939,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "catalog-zh-1",
+          "language": "zh",
+          "query": "穿肠刀",
+          "relevant_ids": [
+            171706101676818
+          ],
+          "retrieved_ids": [
+            171706101676818,
+            111404662734434,
+            235222824614530
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 22.772,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "catalog-en-1",
+          "language": "en",
+          "query": "Gut Knife",
+          "relevant_ids": [
+            171706101676818
+          ],
+          "retrieved_ids": [
+            171706101676818,
+            111404662734434,
+            235222824614530
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 23.469,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "catalog-zh-2",
+          "language": "zh",
+          "query": "宠物鸡 | Polish (Orange White Blue)",
+          "relevant_ids": [
+            178053337731453
+          ],
+          "retrieved_ids": [
+            178053337731453,
+            41934255098624,
+            230474522675398
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 23.703,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "catalog-en-2",
+          "language": "en",
+          "query": "Pet Chicken | Polish (Orange White Blue)",
+          "relevant_ids": [
+            178053337731453
+          ],
+          "retrieved_ids": [
+            178053337731453,
+            41934255098624,
+            230474522675398
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 23.628,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "catalog-zh-3",
+          "language": "zh",
+          "query": "2017年克拉科夫锦标赛古堡激战纪念包",
+          "relevant_ids": [
+            145393459122846
+          ],
+          "retrieved_ids": [
+            220328266544069,
+            47164139731370,
+            60037022634286
+          ],
+          "metrics": {
+            "hit_rate": 0.0,
+            "recall": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "latency_ms": 23.843,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "catalog-en-3",
+          "language": "en",
+          "query": "Krakow 2017 Cobblestone Souvenir Package",
+          "relevant_ids": [
+            145393459122846
+          ],
+          "retrieved_ids": [
+            145393459122846,
+            248634740330573,
+            279729675641574
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 23.647,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "catalog-zh-4",
+          "language": "zh",
+          "query": "StatTrak™ 数据互换器",
+          "relevant_ids": [
+            89070412987615
+          ],
+          "retrieved_ids": [
+            89070412987615,
+            78763369195592,
+            167399814074874
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 23.838,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "catalog-en-4",
+          "language": "en",
+          "query": "StatTrak™ Swap Tool",
+          "relevant_ids": [
+            89070412987615
+          ],
+          "retrieved_ids": [
+            89070412987615,
+            51,
+            78763369195592
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 23.531,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "catalog-zh-5",
+          "language": "zh",
+          "query": "布章 | 爱莉克斯",
+          "relevant_ids": [
+            107878344430414
+          ],
+          "retrieved_ids": [
+            107878344430414,
+            194176671822860,
+            99605050910642
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 24.039,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "catalog-en-5",
+          "language": "en",
+          "query": "Patch | Alyx",
+          "relevant_ids": [
+            107878344430414
+          ],
+          "retrieved_ids": [
+            107878344430414,
+            234921899259258,
+            192443365588545
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 23.953,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "catalog-zh-6",
+          "language": "zh",
+          "query": "挂件 | 大聪明",
+          "relevant_ids": [
+            119468580680655
+          ],
+          "retrieved_ids": [
+            119468580680655,
+            108624827007922,
+            108755176840968
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 23.557,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "catalog-en-6",
+          "language": "en",
+          "query": "Charm | Big Brain",
+          "relevant_ids": [
+            119468580680655
+          ],
+          "retrieved_ids": [
+            119468580680655,
+            144461822278505,
+            247298303651320
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 29.092,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "catalog-zh-7",
+          "language": "zh",
+          "query": "准备就绪的列赞 | 军刀",
+          "relevant_ids": [
+            94749772768821
+          ],
+          "retrieved_ids": [
+            94749772768821,
+            235981018541100,
+            154430316156220
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 30.497,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "catalog-en-7",
+          "language": "en",
+          "query": "Rezan The Ready | Sabre",
+          "relevant_ids": [
+            94749772768821
+          ],
+          "retrieved_ids": [
+            94749772768821,
+            235981018541100,
+            106751682505790
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 25.606,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "catalog-zh-8",
+          "language": "zh",
+          "query": "凤凰收藏品",
+          "relevant_ids": [
+            130135253013363
+          ],
+          "retrieved_ids": [
+            130135253013363,
+            42076020248661,
+            98359363567336
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 24.212,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "catalog-en-8",
+          "language": "en",
+          "query": "The Phoenix Collection",
+          "relevant_ids": [
+            130135253013363
+          ],
+          "retrieved_ids": [
+            153494730072085,
+            42076020248661,
+            227024236629767
+          ],
+          "metrics": {
+            "hit_rate": 0.0,
+            "recall": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "latency_ms": 24.247,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "catalog-zh-9",
+          "language": "zh",
+          "query": "咆哮胸章",
+          "relevant_ids": [
+            134590907584309
+          ],
+          "retrieved_ids": [
+            134590907584309,
+            156906397747015,
+            213094104553032
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 23.914,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "catalog-en-9",
+          "language": "en",
+          "query": "Howl Pin",
+          "relevant_ids": [
+            134590907584309
+          ],
+          "retrieved_ids": [
+            134590907584309,
+            156906397747015,
+            213094104553032
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 24.465,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "catalog-zh-10",
+          "language": "zh",
+          "query": "封装的涂鸦 | 担心 (纯紫)",
+          "relevant_ids": [
+            141126215767693
+          ],
+          "retrieved_ids": [
+            141126215767693,
+            83347866681198,
+            151129936729027
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 24.235,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "catalog-en-10",
+          "language": "en",
+          "query": "Sealed Graffiti | Worry (Violent Violet)",
+          "relevant_ids": [
+            141126215767693
+          ],
+          "retrieved_ids": [
+            141126215767693,
+            237950300186539,
+            226191218079329
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 25.054,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "catalog-zh-11",
+          "language": "zh",
+          "query": "P250 | 葡萄酒",
+          "relevant_ids": [
+            139537531265866
+          ],
+          "retrieved_ids": [
+            142043141387620,
+            139537531265866,
+            49890635638538
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 0.5,
+            "ndcg": 0.6309297535714575
+          },
+          "latency_ms": 24.542,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "catalog-en-11",
+          "language": "en",
+          "query": "P250 | Vino Primo",
+          "relevant_ids": [
+            139537531265866
+          ],
+          "retrieved_ids": [
+            139537531265866,
+            142043141387620,
+            126651987446499
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 24.329,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "catalog-zh-12",
+          "language": "zh",
+          "query": "挂件（纪念品） | 2025年奥斯汀锦标赛高光时刻 | 超级奶爸四杀救世",
+          "relevant_ids": [
+            145489412933960
+          ],
+          "retrieved_ids": [
+            145489412933960,
+            111769633592534,
+            89666519132015
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 24.137,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "catalog-en-12",
+          "language": "en",
+          "query": "Souvenir Charm | Austin 2025 Highlight | Quad Kill And A Clutch",
+          "relevant_ids": [
+            145489412933960
+          ],
+          "retrieved_ids": [
+            89666519132015,
+            145489412933960,
+            165679883150206
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 0.5,
+            "ndcg": 0.6309297535714575
+          },
+          "latency_ms": 24.424,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "catalog-zh-13",
+          "language": "zh",
+          "query": "画廊武器箱钥匙",
+          "relevant_ids": [
+            150282245480544
+          ],
+          "retrieved_ids": [
+            150282245480544,
+            84173085653176,
+            249795128221581
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 23.474,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "catalog-en-13",
+          "language": "en",
+          "query": "Gallery Case Key",
+          "relevant_ids": [
+            150282245480544
+          ],
+          "retrieved_ids": [
+            150282245480544,
+            84173085653176,
+            274837576919268
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 24.135,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "catalog-zh-14",
+          "language": "zh",
+          "query": "音乐盒 | Midnight Riders - 圣诞之欲",
+          "relevant_ids": [
+            138257852624612
+          ],
+          "retrieved_ids": [
+            138257852624612,
+            41146863475860,
+            2985119971478
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 24.297,
+          "active_retrievers": [
+            "tfidf"
+          ]
+        },
+        {
+          "id": "catalog-en-14",
+          "language": "en",
+          "query": "Music Kit | Midnight Riders, All I Want for Christmas",
+          "relevant_ids": [
+            138257852624612
+          ],
+          "retrieved_ids": [
+            138257852624612,
+            41146863475860,
+            2985119971478
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 24.449,
           "active_retrievers": [
             "tfidf"
           ]
@@ -599,31 +2393,31 @@
     },
     "bm25": {
       "summary": {
-        "count": 24,
-        "hit_rate": 0.8333,
-        "recall": 0.7292,
-        "mrr": 0.7361,
-        "ndcg": 0.6829
+        "count": 102,
+        "hit_rate": 0.9706,
+        "recall": 0.9559,
+        "mrr": 0.9461,
+        "ndcg": 0.9403
       },
       "by_language": {
         "en": {
-          "count": 12,
-          "hit_rate": 0.6667,
-          "recall": 0.5417,
-          "mrr": 0.5833,
-          "ndcg": 0.5203
+          "count": 51,
+          "hit_rate": 0.9804,
+          "recall": 0.9608,
+          "mrr": 0.9706,
+          "ndcg": 0.9564
         },
         "zh": {
-          "count": 12,
-          "hit_rate": 1.0,
-          "recall": 0.9167,
-          "mrr": 0.8889,
-          "ndcg": 0.8455
+          "count": 51,
+          "hit_rate": 0.9608,
+          "recall": 0.951,
+          "mrr": 0.9216,
+          "ndcg": 0.9243
         }
       },
       "latency_ms": {
-        "p50": 0.048,
-        "p95": 0.066
+        "p50": 10.264,
+        "p95": 19.559
       },
       "cases": [
         {
@@ -635,8 +2429,8 @@
           ],
           "retrieved_ids": [
             2,
-            14,
-            27
+            131691235387424,
+            254149884012748
           ],
           "metrics": {
             "hit_rate": 1.0,
@@ -644,7 +2438,7 @@
             "mrr": 1.0,
             "ndcg": 1.0
           },
-          "latency_ms": 0.111,
+          "latency_ms": 19.211,
           "active_retrievers": [
             "bm25"
           ]
@@ -657,7 +2451,9 @@
             2
           ],
           "retrieved_ids": [
-            2
+            2,
+            140003989003673,
+            114021072424408
           ],
           "metrics": {
             "hit_rate": 1.0,
@@ -665,7 +2461,7 @@
             "mrr": 1.0,
             "ndcg": 1.0
           },
-          "latency_ms": 0.048,
+          "latency_ms": 7.485,
           "active_retrievers": [
             "bm25"
           ]
@@ -678,17 +2474,17 @@
             3
           ],
           "retrieved_ids": [
+            131691235387424,
             3,
-            24,
-            23
+            43
           ],
           "metrics": {
             "hit_rate": 1.0,
             "recall": 1.0,
-            "mrr": 1.0,
-            "ndcg": 1.0
+            "mrr": 0.5,
+            "ndcg": 0.6309297535714575
           },
-          "latency_ms": 0.048,
+          "latency_ms": 13.061,
           "active_retrievers": [
             "bm25"
           ]
@@ -702,8 +2498,8 @@
           ],
           "retrieved_ids": [
             3,
-            11,
-            21
+            271093820693963,
+            205120643111748
           ],
           "metrics": {
             "hit_rate": 1.0,
@@ -711,7 +2507,7 @@
             "mrr": 1.0,
             "ndcg": 1.0
           },
-          "latency_ms": 0.052,
+          "latency_ms": 9.207,
           "active_retrievers": [
             "bm25"
           ]
@@ -724,16 +2520,17 @@
             4
           ],
           "retrieved_ids": [
-            4,
-            22
+            205971659802876,
+            232659163377992,
+            133733813721853
           ],
           "metrics": {
-            "hit_rate": 1.0,
-            "recall": 1.0,
-            "mrr": 1.0,
-            "ndcg": 1.0
+            "hit_rate": 0.0,
+            "recall": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
           },
-          "latency_ms": 0.06,
+          "latency_ms": 17.473,
           "active_retrievers": [
             "bm25"
           ]
@@ -746,15 +2543,17 @@
             4
           ],
           "retrieved_ids": [
-            13
+            10907510735253,
+            4,
+            16
           ],
           "metrics": {
-            "hit_rate": 0.0,
-            "recall": 0.0,
-            "mrr": 0.0,
-            "ndcg": 0.0
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 0.5,
+            "ndcg": 0.6309297535714575
           },
-          "latency_ms": 0.045,
+          "latency_ms": 8.394,
           "active_retrievers": [
             "bm25"
           ]
@@ -769,16 +2568,16 @@
           ],
           "retrieved_ids": [
             5,
-            6,
-            17
+            17,
+            4
           ],
           "metrics": {
             "hit_rate": 1.0,
             "recall": 1.0,
             "mrr": 1.0,
-            "ndcg": 0.9197207891481876
+            "ndcg": 1.0
           },
-          "latency_ms": 0.054,
+          "latency_ms": 17.423,
           "active_retrievers": [
             "bm25"
           ]
@@ -793,16 +2592,16 @@
           ],
           "retrieved_ids": [
             17,
-            6,
-            4
+            4,
+            5
           ],
           "metrics": {
             "hit_rate": 1.0,
-            "recall": 0.5,
+            "recall": 1.0,
             "mrr": 1.0,
-            "ndcg": 0.6131471927654584
+            "ndcg": 0.9197207891481876
           },
-          "latency_ms": 0.044,
+          "latency_ms": 6.934,
           "active_retrievers": [
             "bm25"
           ]
@@ -817,16 +2616,16 @@
           ],
           "retrieved_ids": [
             7,
-            8,
-            24
+            9,
+            39
           ],
           "metrics": {
             "hit_rate": 1.0,
-            "recall": 0.5,
+            "recall": 1.0,
             "mrr": 1.0,
-            "ndcg": 0.6131471927654584
+            "ndcg": 1.0
           },
-          "latency_ms": 0.057,
+          "latency_ms": 14.907,
           "active_retrievers": [
             "bm25"
           ]
@@ -840,17 +2639,17 @@
             9
           ],
           "retrieved_ids": [
-            28,
             7,
-            8
+            9,
+            3775029098046
           ],
           "metrics": {
             "hit_rate": 1.0,
-            "recall": 0.5,
-            "mrr": 0.5,
-            "ndcg": 0.38685280723454163
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
           },
-          "latency_ms": 0.04,
+          "latency_ms": 8.272,
           "active_retrievers": [
             "bm25"
           ]
@@ -863,17 +2662,17 @@
             10
           ],
           "retrieved_ids": [
-            18,
-            24,
-            10
+            10,
+            60,
+            24
           ],
           "metrics": {
             "hit_rate": 1.0,
             "recall": 1.0,
-            "mrr": 0.3333333333333333,
-            "ndcg": 0.5
+            "mrr": 1.0,
+            "ndcg": 1.0
           },
-          "latency_ms": 0.058,
+          "latency_ms": 16.074,
           "active_retrievers": [
             "bm25"
           ]
@@ -886,17 +2685,17 @@
             10
           ],
           "retrieved_ids": [
-            24,
             10,
-            2
+            150984574546680,
+            14808559373384
           ],
           "metrics": {
             "hit_rate": 1.0,
             "recall": 1.0,
-            "mrr": 0.5,
-            "ndcg": 0.6309297535714575
+            "mrr": 1.0,
+            "ndcg": 1.0
           },
-          "latency_ms": 0.041,
+          "latency_ms": 7.63,
           "active_retrievers": [
             "bm25"
           ]
@@ -911,8 +2710,8 @@
           ],
           "retrieved_ids": [
             11,
-            3,
-            23
+            102751628204978,
+            275035127635292
           ],
           "metrics": {
             "hit_rate": 1.0,
@@ -920,7 +2719,7 @@
             "mrr": 1.0,
             "ndcg": 0.6131471927654584
           },
-          "latency_ms": 0.047,
+          "latency_ms": 11.981,
           "active_retrievers": [
             "bm25"
           ]
@@ -935,8 +2734,8 @@
           ],
           "retrieved_ids": [
             11,
-            3,
-            23
+            102751628204978,
+            61111598773976
           ],
           "metrics": {
             "hit_rate": 1.0,
@@ -944,7 +2743,7 @@
             "mrr": 1.0,
             "ndcg": 0.6131471927654584
           },
-          "latency_ms": 0.039,
+          "latency_ms": 6.218,
           "active_retrievers": [
             "bm25"
           ]
@@ -957,17 +2756,17 @@
             12
           ],
           "retrieved_ids": [
+            131691235387424,
             12,
-            1,
-            24
+            208482013905148
           ],
           "metrics": {
             "hit_rate": 1.0,
             "recall": 1.0,
-            "mrr": 1.0,
-            "ndcg": 1.0
+            "mrr": 0.5,
+            "ndcg": 0.6309297535714575
           },
-          "latency_ms": 0.038,
+          "latency_ms": 10.523,
           "active_retrievers": [
             "bm25"
           ]
@@ -981,8 +2780,8 @@
           ],
           "retrieved_ids": [
             12,
-            31,
-            1
+            113928894377418,
+            213094104553032
           ],
           "metrics": {
             "hit_rate": 1.0,
@@ -990,7 +2789,7 @@
             "mrr": 1.0,
             "ndcg": 1.0
           },
-          "latency_ms": 0.038,
+          "latency_ms": 9.321,
           "active_retrievers": [
             "bm25"
           ]
@@ -1003,17 +2802,17 @@
             16
           ],
           "retrieved_ids": [
-            14,
-            24,
-            16
+            131691235387424,
+            16,
+            15
           ],
           "metrics": {
             "hit_rate": 1.0,
             "recall": 1.0,
-            "mrr": 0.3333333333333333,
-            "ndcg": 0.5
+            "mrr": 0.5,
+            "ndcg": 0.6309297535714575
           },
-          "latency_ms": 0.056,
+          "latency_ms": 13.709,
           "active_retrievers": [
             "bm25"
           ]
@@ -1027,8 +2826,8 @@
           ],
           "retrieved_ids": [
             16,
-            22,
-            25
+            15,
+            38
           ],
           "metrics": {
             "hit_rate": 1.0,
@@ -1036,7 +2835,7 @@
             "mrr": 1.0,
             "ndcg": 1.0
           },
-          "latency_ms": 0.044,
+          "latency_ms": 8.744,
           "active_retrievers": [
             "bm25"
           ]
@@ -1050,8 +2849,8 @@
           ],
           "retrieved_ids": [
             19,
-            18,
-            28
+            42,
+            7
           ],
           "metrics": {
             "hit_rate": 1.0,
@@ -1059,7 +2858,7 @@
             "mrr": 1.0,
             "ndcg": 1.0
           },
-          "latency_ms": 0.066,
+          "latency_ms": 20.426,
           "active_retrievers": [
             "bm25"
           ]
@@ -1072,17 +2871,17 @@
             19
           ],
           "retrieved_ids": [
-            11,
-            10,
-            12
+            19,
+            263873365812169,
+            102486711144695
           ],
           "metrics": {
-            "hit_rate": 0.0,
-            "recall": 0.0,
-            "mrr": 0.0,
-            "ndcg": 0.0
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
           },
-          "latency_ms": 0.048,
+          "latency_ms": 8.736,
           "active_retrievers": [
             "bm25"
           ]
@@ -1095,17 +2894,17 @@
             25
           ],
           "retrieved_ids": [
+            3,
             25,
-            27,
-            14
+            11
           ],
           "metrics": {
             "hit_rate": 1.0,
             "recall": 1.0,
-            "mrr": 1.0,
-            "ndcg": 1.0
+            "mrr": 0.5,
+            "ndcg": 0.6309297535714575
           },
-          "latency_ms": 0.065,
+          "latency_ms": 18.158,
           "active_retrievers": [
             "bm25"
           ]
@@ -1117,14 +2916,18 @@
           "relevant_ids": [
             25
           ],
-          "retrieved_ids": [],
+          "retrieved_ids": [
+            25,
+            31,
+            15
+          ],
           "metrics": {
-            "hit_rate": 0.0,
-            "recall": 0.0,
-            "mrr": 0.0,
-            "ndcg": 0.0
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
           },
-          "latency_ms": 0.041,
+          "latency_ms": 7.375,
           "active_retrievers": [
             "bm25"
           ]
@@ -1138,9 +2941,9 @@
             9
           ],
           "retrieved_ids": [
-            9,
             32,
-            7
+            9,
+            41
           ],
           "metrics": {
             "hit_rate": 1.0,
@@ -1148,7 +2951,7 @@
             "mrr": 1.0,
             "ndcg": 1.0
           },
-          "latency_ms": 0.059,
+          "latency_ms": 17.788,
           "active_retrievers": [
             "bm25"
           ]
@@ -1162,7 +2965,1274 @@
             9
           ],
           "retrieved_ids": [
+            32,
+            11,
+            25
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 0.5,
+            "mrr": 1.0,
+            "ndcg": 0.6131471927654584
+          },
+          "latency_ms": 6.866,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-zh-33",
+          "language": "zh",
+          "query": "Steam 交易保护的七天窗口",
+          "relevant_ids": [
+            33
+          ],
+          "retrieved_ids": [
+            33,
+            35,
+            38
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 13.112,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-en-33",
+          "language": "en",
+          "query": "trade protection seven days 7 day cooldown",
+          "relevant_ids": [
+            33
+          ],
+          "retrieved_ids": [
+            33,
+            34,
+            35
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 10.295,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-zh-34",
+          "language": "zh",
+          "query": "撤回交易会发生什么",
+          "relevant_ids": [
+            34
+          ],
+          "retrieved_ids": [
+            34,
+            33,
+            38
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 12.173,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-en-34",
+          "language": "en",
+          "query": "reverse trade reversal thirty days 30 days",
+          "relevant_ids": [
+            34
+          ],
+          "retrieved_ids": [
+            34,
+            33,
+            40
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 10.16,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-zh-35",
+          "language": "zh",
+          "query": "交易保护与传统交易暂挂不同",
+          "relevant_ids": [
+            35
+          ],
+          "retrieved_ids": [
+            35,
+            33,
+            6
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 17.005,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-en-35",
+          "language": "en",
+          "query": "trade hold escrow protection immediately delivered",
+          "relevant_ids": [
+            35
+          ],
+          "retrieved_ids": [
+            35,
+            33,
+            160086443268279
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 8.985,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-zh-36",
+          "language": "zh",
+          "query": "Steam 市场费用与确认页",
+          "relevant_ids": [
+            36
+          ],
+          "retrieved_ids": [
+            36,
+            16,
+            38
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 11.484,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-en-36",
+          "language": "en",
+          "query": "Steam fee 5% 10% buyer seller net proceeds",
+          "relevant_ids": [
+            36
+          ],
+          "retrieved_ids": [
+            36,
+            110192466932149,
+            280417499197348
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 12.892,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-zh-37",
+          "language": "zh",
+          "query": "Steam 求购单的最高支出与余额",
+          "relevant_ids": [
+            37
+          ],
+          "retrieved_ids": [
+            37,
+            54,
+            15
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 17.134,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-en-37",
+          "language": "en",
+          "query": "buy orders wallet balance maximum price",
+          "relevant_ids": [
+            37
+          ],
+          "retrieved_ids": [
+            37,
+            16,
+            82060463987736
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 9.709,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-zh-38",
+          "language": "zh",
+          "query": "Steam 市场成交与退款边界",
+          "relevant_ids": [
+            38
+          ],
+          "retrieved_ids": [
+            38,
+            58,
+            16
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 14.586,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-en-38",
+          "language": "en",
+          "query": "market purchase final refund reversal",
+          "relevant_ids": [
+            38
+          ],
+          "retrieved_ids": [
+            38,
+            46182377198334,
+            70
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 8.764,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-zh-39",
+          "language": "zh",
+          "query": "市场不可交易：先查看账户与物品限制",
+          "relevant_ids": [
+            39
+          ],
+          "retrieved_ids": [
+            39,
+            28,
+            34
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 22.071,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-en-39",
+          "language": "en",
+          "query": "cannot trade market restrictions guard account",
+          "relevant_ids": [
+            39
+          ],
+          "retrieved_ids": [
+            39,
+            113518305801610,
+            122846457930380
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 10.293,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-zh-40",
+          "language": "zh",
+          "query": "Valve 官方箱子租赁的成本与期限",
+          "relevant_ids": [
+            40
+          ],
+          "retrieved_ids": [
+            40,
+            4,
+            41
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 18.848,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-en-40",
+          "language": "en",
+          "query": "official weapon rentals case key Open to Rent seven days",
+          "relevant_ids": [
+            40
+          ],
+          "retrieved_ids": [
+            40,
+            199060019396741,
+            90855713921821
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 13.519,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-zh-41",
+          "language": "zh",
+          "query": "官方租用武器能否改名、贴纸或拥有 StatTrak",
+          "relevant_ids": [
+            41
+          ],
+          "retrieved_ids": [
+            41,
+            40,
+            57
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 20.841,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-en-41",
+          "language": "en",
+          "query": "rented weapons stickers name tags StatTrak inventory",
+          "relevant_ids": [
+            41
+          ],
+          "retrieved_ids": [
+            41,
+            133697272885134,
+            70
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 12.391,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-zh-42",
+          "language": "zh",
+          "query": "汰换合约：旧 FAQ 与更新冲突",
+          "relevant_ids": [
+            42
+          ],
+          "retrieved_ids": [
+            42,
+            44,
+            43
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 15.294,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-en-42",
+          "language": "en",
+          "query": "trade up contracts Covert five red skins outdated FAQ",
+          "relevant_ids": [
+            42
+          ],
+          "retrieved_ids": [
+            42,
+            44,
+            43
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 14.552,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-zh-43",
+          "language": "zh",
+          "query": "五件隐秘级合约：普通版与 StatTrak",
+          "relevant_ids": [
+            43
+          ],
+          "retrieved_ids": [
+            43,
+            42,
+            3
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 15.635,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-en-43",
+          "language": "en",
+          "query": "five covert trade up StatTrak knife gloves contract",
+          "relevant_ids": [
+            43
+          ],
+          "retrieved_ids": [
+            43,
+            42,
+            44
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 12.319,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-zh-44",
+          "language": "zh",
+          "query": "传统十件汰换：版本与收藏品限制",
+          "relevant_ids": [
+            44
+          ],
+          "retrieved_ids": [
+            44,
+            39,
+            120184352039055
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 17.284,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-en-44",
+          "language": "en",
+          "query": "ten skins trade up same rarity collection",
+          "relevant_ids": [
+            44
+          ],
+          "retrieved_ids": [
+            44,
+            42,
+            234169905746635
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 11.128,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-zh-45",
+          "language": "zh",
+          "query": "挂件如何拆卸并重新使用",
+          "relevant_ids": [
+            45
+          ],
+          "retrieved_ids": [
+            45,
+            223694577462809,
+            46
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 14.812,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-en-45",
+          "language": "en",
+          "query": "charm detach keychain detachment return inventory",
+          "relevant_ids": [
+            45
+          ],
+          "retrieved_ids": [
+            45,
+            46,
+            15002694845671
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 9.167,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-zh-46",
+          "language": "zh",
+          "query": "挂件拆卸次数从哪里来",
+          "relevant_ids": [
+            46
+          ],
+          "retrieved_ids": [
+            46,
+            223694577462809,
+            45
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 13.17,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-en-46",
+          "language": "en",
+          "query": "charm detachment charges armory care package",
+          "relevant_ids": [
+            46
+          ],
+          "retrieved_ids": [
+            46,
+            45,
+            23257146440308
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 8.976,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-zh-47",
+          "language": "zh",
+          "query": "布章移除后不会返回库存",
+          "relevant_ids": [
+            47
+          ],
+          "retrieved_ids": [
+            47,
+            45,
+            9
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 14.208,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-en-47",
+          "language": "en",
+          "query": "agent patch remove reposition inventory",
+          "relevant_ids": [
+            47
+          ],
+          "retrieved_ids": [
+            47,
+            216830306969073,
+            68482420985707
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 7.44,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-zh-48",
+          "language": "zh",
+          "query": "存储组件容量与使用限制",
+          "relevant_ids": [
+            48
+          ],
+          "retrieved_ids": [
+            48,
+            48453988660377,
+            33
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 14.078,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-en-48",
+          "language": "en",
+          "query": "Storage Unit 1000 inventory hidden trade",
+          "relevant_ids": [
+            48
+          ],
+          "retrieved_ids": [
+            48,
+            48453988660377,
+            199183874483020
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 10.055,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-zh-49",
+          "language": "zh",
+          "query": "涂鸦解封与使用次数",
+          "relevant_ids": [
+            49
+          ],
+          "retrieved_ids": [
+            49,
+            28,
+            46
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 11.476,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-en-49",
+          "language": "en",
+          "query": "graffiti 50 charges unseal sealed",
+          "relevant_ids": [
+            49
+          ],
+          "retrieved_ids": [
+            49,
+            46,
+            139975861974732
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 8.13,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-zh-50",
+          "language": "zh",
+          "query": "名称标签的永久性",
+          "relevant_ids": [
+            50
+          ],
+          "retrieved_ids": [
+            50,
+            133697272885134,
+            41
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 11.146,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-en-50",
+          "language": "en",
+          "query": "Name Tag rename remove position",
+          "relevant_ids": [
+            50
+          ],
+          "retrieved_ids": [
+            50,
+            133697272885134,
+            95473942464629
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 7.229,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-zh-51",
+          "language": "zh",
+          "query": "StatTrak 计数交换工具的条件",
+          "relevant_ids": [
+            51
+          ],
+          "retrieved_ids": [
+            51,
+            5,
+            3
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 13.665,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-en-51",
+          "language": "en",
+          "query": "StatTrak Swap Tool kills transfer same weapon",
+          "relevant_ids": [
+            51
+          ],
+          "retrieved_ids": [
+            51,
+            89070412987615,
+            151983054202403
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 10.146,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-zh-52",
+          "language": "zh",
+          "query": "Major 观赛通行证与纪念包",
+          "relevant_ids": [
+            52
+          ],
+          "retrieved_ids": [
+            52,
+            53,
+            213419125357094
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 13.047,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-en-52",
+          "language": "en",
+          "query": "Viewer Pass souvenir package watching drops Major",
+          "relevant_ids": [
+            52
+          ],
+          "retrieved_ids": [
+            52,
+            213419125357094,
+            49191333581985
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 10.879,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-zh-53",
+          "language": "zh",
+          "query": "Pick’Em 是否需要购买战队印花",
+          "relevant_ids": [
+            53
+          ],
+          "retrieved_ids": [
+            53,
+            125508328134685,
+            194854813667938
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 16.532,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-en-53",
+          "language": "en",
+          "query": "PickEm team stickers Viewer Pass",
+          "relevant_ids": [
+            53
+          ],
+          "retrieved_ids": [
+            53,
+            206555994596404,
+            190938232099871
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 8.138,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-zh-54",
+          "language": "zh",
+          "query": "交易报价不支持直接转移钱包余额",
+          "relevant_ids": [
+            54
+          ],
+          "retrieved_ids": [
+            54,
+            16,
+            39
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 19.376,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-en-54",
+          "language": "en",
+          "query": "wallet credit trade scam money gift card",
+          "relevant_ids": [
+            54
+          ],
+          "retrieved_ids": [
+            54,
+            55,
+            280859249490136
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 11.174,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-zh-55",
+          "language": "zh",
+          "query": "核对交易对象和物品",
+          "relevant_ids": [
+            55
+          ],
+          "retrieved_ids": [
+            55,
+            39,
             28
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 11.305,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-en-55",
+          "language": "en",
+          "query": "trade scam impersonation middleman empty offer",
+          "relevant_ids": [
+            55
+          ],
+          "retrieved_ids": [
+            55,
+            54,
+            35
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 8.847,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-zh-56",
+          "language": "zh",
+          "query": "Float 数值与显示精度",
+          "relevant_ids": [
+            56
+          ],
+          "retrieved_ids": [
+            56,
+            23,
+            41
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 10.234,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-en-56",
+          "language": "en",
+          "query": "float precision duplicate floats IEEE 754",
+          "relevant_ids": [
+            56
+          ],
+          "retrieved_ids": [
+            56,
+            261719231533086,
+            23
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 9.18,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-zh-0",
+          "language": "zh",
+          "query": "印花 | dupreeh（全息）| 2022年里约热内卢锦标赛",
+          "relevant_ids": [
+            141211190168693
+          ],
+          "retrieved_ids": [
+            141211190168693,
+            249583566971371,
+            40783934971839
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 19.569,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-en-0",
+          "language": "en",
+          "query": "Sticker | dupreeh (Holo) | Rio 2022",
+          "relevant_ids": [
+            141211190168693
+          ],
+          "retrieved_ids": [
+            141211190168693,
+            249583566971371,
+            40783934971839
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 8.765,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-zh-1",
+          "language": "zh",
+          "query": "穿肠刀",
+          "relevant_ids": [
+            171706101676818
+          ],
+          "retrieved_ids": [
+            171706101676818,
+            111404662734434,
+            235222824614530
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 3.87,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-en-1",
+          "language": "en",
+          "query": "Gut Knife",
+          "relevant_ids": [
+            171706101676818
+          ],
+          "retrieved_ids": [
+            171706101676818,
+            111404662734434,
+            235222824614530
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 3.778,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-zh-2",
+          "language": "zh",
+          "query": "宠物鸡 | Polish (Orange White Blue)",
+          "relevant_ids": [
+            178053337731453
+          ],
+          "retrieved_ids": [
+            178053337731453,
+            252614763246231,
+            72989878911720
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 9.266,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-en-2",
+          "language": "en",
+          "query": "Pet Chicken | Polish (Orange White Blue)",
+          "relevant_ids": [
+            178053337731453
+          ],
+          "retrieved_ids": [
+            178053337731453,
+            72989878911720,
+            252614763246231
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 9.983,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-zh-3",
+          "language": "zh",
+          "query": "2017年克拉科夫锦标赛古堡激战纪念包",
+          "relevant_ids": [
+            145393459122846
+          ],
+          "retrieved_ids": [
+            220328266544069,
+            74781332831716,
+            164712989383081
           ],
           "metrics": {
             "hit_rate": 0.0,
@@ -1170,7 +4240,536 @@
             "mrr": 0.0,
             "ndcg": 0.0
           },
-          "latency_ms": 0.048,
+          "latency_ms": 22.407,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-en-3",
+          "language": "en",
+          "query": "Krakow 2017 Cobblestone Souvenir Package",
+          "relevant_ids": [
+            145393459122846
+          ],
+          "retrieved_ids": [
+            145393459122846,
+            248634740330573,
+            147508128385117
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 8.172,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-zh-4",
+          "language": "zh",
+          "query": "StatTrak™ 数据互换器",
+          "relevant_ids": [
+            89070412987615
+          ],
+          "retrieved_ids": [
+            89070412987615,
+            223076195617973,
+            152130686397735
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 7.97,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-en-4",
+          "language": "en",
+          "query": "StatTrak™ Swap Tool",
+          "relevant_ids": [
+            89070412987615
+          ],
+          "retrieved_ids": [
+            89070412987615,
+            51,
+            223076195617973
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 5.01,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-zh-5",
+          "language": "zh",
+          "query": "布章 | 爱莉克斯",
+          "relevant_ids": [
+            107878344430414
+          ],
+          "retrieved_ids": [
+            107878344430414,
+            180427705575471,
+            194176671822860
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 6.653,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-en-5",
+          "language": "en",
+          "query": "Patch | Alyx",
+          "relevant_ids": [
+            107878344430414
+          ],
+          "retrieved_ids": [
+            107878344430414,
+            180427705575471,
+            194176671822860
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 3.639,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-zh-6",
+          "language": "zh",
+          "query": "挂件 | 大聪明",
+          "relevant_ids": [
+            119468580680655
+          ],
+          "retrieved_ids": [
+            119468580680655,
+            109778162386663,
+            270510646227965
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 5.116,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-en-6",
+          "language": "en",
+          "query": "Charm | Big Brain",
+          "relevant_ids": [
+            119468580680655
+          ],
+          "retrieved_ids": [
+            119468580680655,
+            108624827007922,
+            172551114188897
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 4.985,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-zh-7",
+          "language": "zh",
+          "query": "准备就绪的列赞 | 军刀",
+          "relevant_ids": [
+            94749772768821
+          ],
+          "retrieved_ids": [
+            94749772768821,
+            154430316156220,
+            235981018541100
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 10.933,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-en-7",
+          "language": "en",
+          "query": "Rezan The Ready | Sabre",
+          "relevant_ids": [
+            94749772768821
+          ],
+          "retrieved_ids": [
+            94749772768821,
+            235981018541100,
+            122198146257156
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 4.777,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-zh-8",
+          "language": "zh",
+          "query": "凤凰收藏品",
+          "relevant_ids": [
+            130135253013363
+          ],
+          "retrieved_ids": [
+            130135253013363,
+            102751628204978,
+            267768271008056
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 6.545,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-en-8",
+          "language": "en",
+          "query": "The Phoenix Collection",
+          "relevant_ids": [
+            130135253013363
+          ],
+          "retrieved_ids": [
+            120827752811713,
+            66800488932336,
+            226619895748465
+          ],
+          "metrics": {
+            "hit_rate": 0.0,
+            "recall": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "latency_ms": 3.829,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-zh-9",
+          "language": "zh",
+          "query": "咆哮胸章",
+          "relevant_ids": [
+            134590907584309
+          ],
+          "retrieved_ids": [
+            134590907584309,
+            156906397747015,
+            195440211582596
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 5.184,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-en-9",
+          "language": "en",
+          "query": "Howl Pin",
+          "relevant_ids": [
+            134590907584309
+          ],
+          "retrieved_ids": [
+            134590907584309,
+            156906397747015,
+            213094104553032
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 4.211,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-zh-10",
+          "language": "zh",
+          "query": "封装的涂鸦 | 担心 (纯紫)",
+          "relevant_ids": [
+            141126215767693
+          ],
+          "retrieved_ids": [
+            141126215767693,
+            244066625867555,
+            172148014494699
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 9.186,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-en-10",
+          "language": "en",
+          "query": "Sealed Graffiti | Worry (Violent Violet)",
+          "relevant_ids": [
+            141126215767693
+          ],
+          "retrieved_ids": [
+            141126215767693,
+            15086821041311,
+            147642341171333
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 7.66,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-zh-11",
+          "language": "zh",
+          "query": "P250 | 葡萄酒",
+          "relevant_ids": [
+            139537531265866
+          ],
+          "retrieved_ids": [
+            139537531265866,
+            109805476628029,
+            95981080173161
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 5.059,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-en-11",
+          "language": "en",
+          "query": "P250 | Vino Primo",
+          "relevant_ids": [
+            139537531265866
+          ],
+          "retrieved_ids": [
+            139537531265866,
+            3152129970964,
+            142043141387620
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 4.868,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-zh-12",
+          "language": "zh",
+          "query": "挂件（纪念品） | 2025年奥斯汀锦标赛高光时刻 | 超级奶爸四杀救世",
+          "relevant_ids": [
+            145489412933960
+          ],
+          "retrieved_ids": [
+            145489412933960,
+            274585519284811,
+            217537674398897
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 29.9,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-en-12",
+          "language": "en",
+          "query": "Souvenir Charm | Austin 2025 Highlight | Quad Kill And A Clutch",
+          "relevant_ids": [
+            145489412933960
+          ],
+          "retrieved_ids": [
+            145489412933960,
+            89666519132015,
+            165679883150206
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 12.975,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-zh-13",
+          "language": "zh",
+          "query": "画廊武器箱钥匙",
+          "relevant_ids": [
+            150282245480544
+          ],
+          "retrieved_ids": [
+            150282245480544,
+            23157097880666,
+            128459430391680
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 9.366,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-en-13",
+          "language": "en",
+          "query": "Gallery Case Key",
+          "relevant_ids": [
+            150282245480544
+          ],
+          "retrieved_ids": [
+            150282245480544,
+            128459430391680,
+            249795128221581
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 4.866,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-zh-14",
+          "language": "zh",
+          "query": "音乐盒 | Midnight Riders - 圣诞之欲",
+          "relevant_ids": [
+            138257852624612
+          ],
+          "retrieved_ids": [
+            138257852624612,
+            41146863475860,
+            142316704080658
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 9.9,
+          "active_retrievers": [
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-en-14",
+          "language": "en",
+          "query": "Music Kit | Midnight Riders, All I Want for Christmas",
+          "relevant_ids": [
+            138257852624612
+          ],
+          "retrieved_ids": [
+            138257852624612,
+            41146863475860,
+            105390971546519
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 10.632,
           "active_retrievers": [
             "bm25"
           ]
@@ -1179,31 +4778,31 @@
     },
     "lexical_rrf": {
       "summary": {
-        "count": 24,
-        "hit_rate": 0.9167,
-        "recall": 0.7917,
-        "mrr": 0.8125,
-        "ndcg": 0.7468
+        "count": 102,
+        "hit_rate": 0.9608,
+        "recall": 0.9461,
+        "mrr": 0.9444,
+        "ndcg": 0.9365
       },
       "by_language": {
         "en": {
-          "count": 12,
-          "hit_rate": 0.8333,
-          "recall": 0.6667,
-          "mrr": 0.6806,
-          "ndcg": 0.6064
+          "count": 51,
+          "hit_rate": 0.9804,
+          "recall": 0.9608,
+          "mrr": 0.9575,
+          "ndcg": 0.9466
         },
         "zh": {
-          "count": 12,
-          "hit_rate": 1.0,
-          "recall": 0.9167,
-          "mrr": 0.9444,
-          "ndcg": 0.8872
+          "count": 51,
+          "hit_rate": 0.9412,
+          "recall": 0.9314,
+          "mrr": 0.9314,
+          "ndcg": 0.9264
         }
       },
       "latency_ms": {
-        "p50": 0.361,
-        "p95": 0.395
+        "p50": 35.874,
+        "p95": 47.287
       },
       "cases": [
         {
@@ -1215,8 +4814,8 @@
           ],
           "retrieved_ids": [
             2,
-            14,
-            27
+            254149884012748,
+            205120643111748
           ],
           "metrics": {
             "hit_rate": 1.0,
@@ -1224,7 +4823,7 @@
             "mrr": 1.0,
             "ndcg": 1.0
           },
-          "latency_ms": 0.471,
+          "latency_ms": 45.531,
           "active_retrievers": [
             "tfidf",
             "bm25"
@@ -1239,8 +4838,8 @@
           ],
           "retrieved_ids": [
             2,
-            1,
-            18
+            140003989003673,
+            15501230189175
           ],
           "metrics": {
             "hit_rate": 1.0,
@@ -1248,7 +4847,7 @@
             "mrr": 1.0,
             "ndcg": 1.0
           },
-          "latency_ms": 0.398,
+          "latency_ms": 32.193,
           "active_retrievers": [
             "tfidf",
             "bm25"
@@ -1262,17 +4861,17 @@
             3
           ],
           "retrieved_ids": [
+            131691235387424,
             3,
-            24,
-            23
+            43
           ],
           "metrics": {
             "hit_rate": 1.0,
             "recall": 1.0,
-            "mrr": 1.0,
-            "ndcg": 1.0
+            "mrr": 0.5,
+            "ndcg": 0.6309297535714575
           },
-          "latency_ms": 0.358,
+          "latency_ms": 37.264,
           "active_retrievers": [
             "tfidf",
             "bm25"
@@ -1287,8 +4886,8 @@
           ],
           "retrieved_ids": [
             3,
-            11,
-            21
+            271093820693963,
+            205120643111748
           ],
           "metrics": {
             "hit_rate": 1.0,
@@ -1296,7 +4895,7 @@
             "mrr": 1.0,
             "ndcg": 1.0
           },
-          "latency_ms": 0.38,
+          "latency_ms": 32.591,
           "active_retrievers": [
             "tfidf",
             "bm25"
@@ -1310,17 +4909,17 @@
             4
           ],
           "retrieved_ids": [
-            4,
-            22,
-            27
+            205971659802876,
+            232659163377992,
+            133733813721853
           ],
           "metrics": {
-            "hit_rate": 1.0,
-            "recall": 1.0,
-            "mrr": 1.0,
-            "ndcg": 1.0
+            "hit_rate": 0.0,
+            "recall": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
           },
-          "latency_ms": 0.353,
+          "latency_ms": 42.731,
           "active_retrievers": [
             "tfidf",
             "bm25"
@@ -1334,17 +4933,17 @@
             4
           ],
           "retrieved_ids": [
-            13,
-            12,
-            25
+            10907510735253,
+            276069358890006,
+            4
           ],
           "metrics": {
-            "hit_rate": 0.0,
-            "recall": 0.0,
-            "mrr": 0.0,
-            "ndcg": 0.0
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 0.3333333333333333,
+            "ndcg": 0.5
           },
-          "latency_ms": 0.364,
+          "latency_ms": 32.2,
           "active_retrievers": [
             "tfidf",
             "bm25"
@@ -1360,16 +4959,16 @@
           ],
           "retrieved_ids": [
             5,
-            6,
-            17
+            17,
+            4
           ],
           "metrics": {
             "hit_rate": 1.0,
             "recall": 1.0,
             "mrr": 1.0,
-            "ndcg": 0.9197207891481876
+            "ndcg": 1.0
           },
-          "latency_ms": 0.355,
+          "latency_ms": 42.068,
           "active_retrievers": [
             "tfidf",
             "bm25"
@@ -1385,16 +4984,16 @@
           ],
           "retrieved_ids": [
             17,
-            6,
+            5,
             4
           ],
           "metrics": {
             "hit_rate": 1.0,
-            "recall": 0.5,
+            "recall": 1.0,
             "mrr": 1.0,
-            "ndcg": 0.6131471927654584
+            "ndcg": 1.0
           },
-          "latency_ms": 0.352,
+          "latency_ms": 30.632,
           "active_retrievers": [
             "tfidf",
             "bm25"
@@ -1410,16 +5009,16 @@
           ],
           "retrieved_ids": [
             7,
-            8,
-            18
+            9,
+            52
           ],
           "metrics": {
             "hit_rate": 1.0,
-            "recall": 0.5,
+            "recall": 1.0,
             "mrr": 1.0,
-            "ndcg": 0.6131471927654584
+            "ndcg": 1.0
           },
-          "latency_ms": 0.356,
+          "latency_ms": 42.299,
           "active_retrievers": [
             "tfidf",
             "bm25"
@@ -1435,16 +5034,16 @@
           ],
           "retrieved_ids": [
             7,
-            28,
-            8
+            52,
+            9
           ],
           "metrics": {
             "hit_rate": 1.0,
-            "recall": 0.5,
+            "recall": 1.0,
             "mrr": 1.0,
-            "ndcg": 0.6131471927654584
+            "ndcg": 0.9197207891481876
           },
-          "latency_ms": 0.359,
+          "latency_ms": 34.367,
           "active_retrievers": [
             "tfidf",
             "bm25"
@@ -1458,17 +5057,17 @@
             10
           ],
           "retrieved_ids": [
-            18,
-            24,
-            10
+            10,
+            60,
+            24
           ],
           "metrics": {
             "hit_rate": 1.0,
             "recall": 1.0,
-            "mrr": 0.3333333333333333,
-            "ndcg": 0.5
+            "mrr": 1.0,
+            "ndcg": 1.0
           },
-          "latency_ms": 0.365,
+          "latency_ms": 41.285,
           "active_retrievers": [
             "tfidf",
             "bm25"
@@ -1482,17 +5081,17 @@
             10
           ],
           "retrieved_ids": [
-            24,
             10,
-            2
+            150984574546680,
+            14808559373384
           ],
           "metrics": {
             "hit_rate": 1.0,
             "recall": 1.0,
-            "mrr": 0.5,
-            "ndcg": 0.6309297535714575
+            "mrr": 1.0,
+            "ndcg": 1.0
           },
-          "latency_ms": 0.36,
+          "latency_ms": 32.261,
           "active_retrievers": [
             "tfidf",
             "bm25"
@@ -1508,8 +5107,8 @@
           ],
           "retrieved_ids": [
             11,
-            3,
-            23
+            102751628204978,
+            61971621630939
           ],
           "metrics": {
             "hit_rate": 1.0,
@@ -1517,7 +5116,7 @@
             "mrr": 1.0,
             "ndcg": 0.6131471927654584
           },
-          "latency_ms": 0.355,
+          "latency_ms": 37.139,
           "active_retrievers": [
             "tfidf",
             "bm25"
@@ -1533,8 +5132,8 @@
           ],
           "retrieved_ids": [
             11,
-            3,
-            23
+            102751628204978,
+            275035127635292
           ],
           "metrics": {
             "hit_rate": 1.0,
@@ -1542,7 +5141,7 @@
             "mrr": 1.0,
             "ndcg": 0.6131471927654584
           },
-          "latency_ms": 0.362,
+          "latency_ms": 30.573,
           "active_retrievers": [
             "tfidf",
             "bm25"
@@ -1556,17 +5155,17 @@
             12
           ],
           "retrieved_ids": [
-            12,
-            1,
-            24
+            208482013905148,
+            272235218393043,
+            113928894377418
           ],
           "metrics": {
-            "hit_rate": 1.0,
-            "recall": 1.0,
-            "mrr": 1.0,
-            "ndcg": 1.0
+            "hit_rate": 0.0,
+            "recall": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
           },
-          "latency_ms": 0.346,
+          "latency_ms": 35.049,
           "active_retrievers": [
             "tfidf",
             "bm25"
@@ -1581,8 +5180,8 @@
           ],
           "retrieved_ids": [
             12,
-            31,
-            1
+            113928894377418,
+            213094104553032
           ],
           "metrics": {
             "hit_rate": 1.0,
@@ -1590,7 +5189,7 @@
             "mrr": 1.0,
             "ndcg": 1.0
           },
-          "latency_ms": 0.359,
+          "latency_ms": 33.455,
           "active_retrievers": [
             "tfidf",
             "bm25"
@@ -1605,8 +5204,8 @@
           ],
           "retrieved_ids": [
             16,
-            22,
-            14
+            131691235387424,
+            15
           ],
           "metrics": {
             "hit_rate": 1.0,
@@ -1614,7 +5213,7 @@
             "mrr": 1.0,
             "ndcg": 1.0
           },
-          "latency_ms": 0.36,
+          "latency_ms": 39.941,
           "active_retrievers": [
             "tfidf",
             "bm25"
@@ -1629,8 +5228,8 @@
           ],
           "retrieved_ids": [
             16,
-            22,
-            25
+            15,
+            113983553827795
           ],
           "metrics": {
             "hit_rate": 1.0,
@@ -1638,7 +5237,7 @@
             "mrr": 1.0,
             "ndcg": 1.0
           },
-          "latency_ms": 0.358,
+          "latency_ms": 35.003,
           "active_retrievers": [
             "tfidf",
             "bm25"
@@ -1653,8 +5252,8 @@
           ],
           "retrieved_ids": [
             19,
-            18,
-            28
+            42,
+            102486711144695
           ],
           "metrics": {
             "hit_rate": 1.0,
@@ -1662,7 +5261,7 @@
             "mrr": 1.0,
             "ndcg": 1.0
           },
-          "latency_ms": 0.37,
+          "latency_ms": 47.973,
           "active_retrievers": [
             "tfidf",
             "bm25"
@@ -1676,17 +5275,17 @@
             19
           ],
           "retrieved_ids": [
-            12,
-            10,
-            11
+            19,
+            124784600089661,
+            263873365812169
           ],
           "metrics": {
-            "hit_rate": 0.0,
-            "recall": 0.0,
-            "mrr": 0.0,
-            "ndcg": 0.0
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
           },
-          "latency_ms": 0.369,
+          "latency_ms": 34.794,
           "active_retrievers": [
             "tfidf",
             "bm25"
@@ -1701,8 +5300,8 @@
           ],
           "retrieved_ids": [
             25,
-            27,
-            31
+            3,
+            11
           ],
           "metrics": {
             "hit_rate": 1.0,
@@ -1710,7 +5309,7 @@
             "mrr": 1.0,
             "ndcg": 1.0
           },
-          "latency_ms": 0.367,
+          "latency_ms": 44.958,
           "active_retrievers": [
             "tfidf",
             "bm25"
@@ -1724,17 +5323,17 @@
             25
           ],
           "retrieved_ids": [
-            12,
-            1,
-            25
+            25,
+            31,
+            15
           ],
           "metrics": {
             "hit_rate": 1.0,
             "recall": 1.0,
-            "mrr": 0.3333333333333333,
-            "ndcg": 0.5
+            "mrr": 1.0,
+            "ndcg": 1.0
           },
-          "latency_ms": 0.363,
+          "latency_ms": 32.368,
           "active_retrievers": [
             "tfidf",
             "bm25"
@@ -1749,9 +5348,9 @@
             9
           ],
           "retrieved_ids": [
-            9,
             32,
-            7
+            9,
+            41
           ],
           "metrics": {
             "hit_rate": 1.0,
@@ -1759,7 +5358,7 @@
             "mrr": 1.0,
             "ndcg": 1.0
           },
-          "latency_ms": 0.362,
+          "latency_ms": 44.174,
           "active_retrievers": [
             "tfidf",
             "bm25"
@@ -1774,17 +5373,1889 @@
             9
           ],
           "retrieved_ids": [
-            28,
-            1,
-            32
+            32,
+            11,
+            25
           ],
           "metrics": {
             "hit_rate": 1.0,
             "recall": 0.5,
-            "mrr": 0.3333333333333333,
-            "ndcg": 0.3065735963827292
+            "mrr": 1.0,
+            "ndcg": 0.6131471927654584
           },
-          "latency_ms": 0.365,
+          "latency_ms": 31.269,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-zh-33",
+          "language": "zh",
+          "query": "Steam 交易保护的七天窗口",
+          "relevant_ids": [
+            33
+          ],
+          "retrieved_ids": [
+            33,
+            35,
+            38
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 39.142,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-en-33",
+          "language": "en",
+          "query": "trade protection seven days 7 day cooldown",
+          "relevant_ids": [
+            33
+          ],
+          "retrieved_ids": [
+            33,
+            34,
+            160086443268279
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 36.868,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-zh-34",
+          "language": "zh",
+          "query": "撤回交易会发生什么",
+          "relevant_ids": [
+            34
+          ],
+          "retrieved_ids": [
+            34,
+            33,
+            131691235387424
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 38.796,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-en-34",
+          "language": "en",
+          "query": "reverse trade reversal thirty days 30 days",
+          "relevant_ids": [
+            34
+          ],
+          "retrieved_ids": [
+            34,
+            33,
+            19047943692576
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 35.519,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-zh-35",
+          "language": "zh",
+          "query": "交易保护与传统交易暂挂不同",
+          "relevant_ids": [
+            35
+          ],
+          "retrieved_ids": [
+            35,
+            33,
+            6
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 42.54,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-en-35",
+          "language": "en",
+          "query": "trade hold escrow protection immediately delivered",
+          "relevant_ids": [
+            35
+          ],
+          "retrieved_ids": [
+            35,
+            102779687178142,
+            33
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 34.483,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-zh-36",
+          "language": "zh",
+          "query": "Steam 市场费用与确认页",
+          "relevant_ids": [
+            36
+          ],
+          "retrieved_ids": [
+            36,
+            16,
+            38
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 38.53,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-en-36",
+          "language": "en",
+          "query": "Steam fee 5% 10% buyer seller net proceeds",
+          "relevant_ids": [
+            36
+          ],
+          "retrieved_ids": [
+            36,
+            110192466932149,
+            280417499197348
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 36.467,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-zh-37",
+          "language": "zh",
+          "query": "Steam 求购单的最高支出与余额",
+          "relevant_ids": [
+            37
+          ],
+          "retrieved_ids": [
+            37,
+            54,
+            16
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 41.232,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-en-37",
+          "language": "en",
+          "query": "buy orders wallet balance maximum price",
+          "relevant_ids": [
+            37
+          ],
+          "retrieved_ids": [
+            37,
+            137230458221396,
+            16
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 33.944,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-zh-38",
+          "language": "zh",
+          "query": "Steam 市场成交与退款边界",
+          "relevant_ids": [
+            38
+          ],
+          "retrieved_ids": [
+            38,
+            16,
+            58
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 39.396,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-en-38",
+          "language": "en",
+          "query": "market purchase final refund reversal",
+          "relevant_ids": [
+            38
+          ],
+          "retrieved_ids": [
+            38,
+            34,
+            46182377198334
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 33.425,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-zh-39",
+          "language": "zh",
+          "query": "市场不可交易：先查看账户与物品限制",
+          "relevant_ids": [
+            39
+          ],
+          "retrieved_ids": [
+            39,
+            28,
+            38
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 44.363,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-en-39",
+          "language": "en",
+          "query": "cannot trade market restrictions guard account",
+          "relevant_ids": [
+            39
+          ],
+          "retrieved_ids": [
+            39,
+            113518305801610,
+            122846457930380
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 34.318,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-zh-40",
+          "language": "zh",
+          "query": "Valve 官方箱子租赁的成本与期限",
+          "relevant_ids": [
+            40
+          ],
+          "retrieved_ids": [
+            40,
+            95143541461045,
+            41
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 43.58,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-en-40",
+          "language": "en",
+          "query": "official weapon rentals case key Open to Rent seven days",
+          "relevant_ids": [
+            40
+          ],
+          "retrieved_ids": [
+            40,
+            41313128899125,
+            77120999929651
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 41.965,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-zh-41",
+          "language": "zh",
+          "query": "官方租用武器能否改名、贴纸或拥有 StatTrak",
+          "relevant_ids": [
+            41
+          ],
+          "retrieved_ids": [
+            41,
+            57,
+            51
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 52.319,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-en-41",
+          "language": "en",
+          "query": "rented weapons stickers name tags StatTrak inventory",
+          "relevant_ids": [
+            41
+          ],
+          "retrieved_ids": [
+            41,
+            133697272885134,
+            47
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 39.267,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-zh-42",
+          "language": "zh",
+          "query": "汰换合约：旧 FAQ 与更新冲突",
+          "relevant_ids": [
+            42
+          ],
+          "retrieved_ids": [
+            42,
+            44,
+            43
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 39.484,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-en-42",
+          "language": "en",
+          "query": "trade up contracts Covert five red skins outdated FAQ",
+          "relevant_ids": [
+            42
+          ],
+          "retrieved_ids": [
+            42,
+            44,
+            43
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 39.721,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-zh-43",
+          "language": "zh",
+          "query": "五件隐秘级合约：普通版与 StatTrak",
+          "relevant_ids": [
+            43
+          ],
+          "retrieved_ids": [
+            43,
+            42,
+            3
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 41.254,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-en-43",
+          "language": "en",
+          "query": "five covert trade up StatTrak knife gloves contract",
+          "relevant_ids": [
+            43
+          ],
+          "retrieved_ids": [
+            43,
+            42,
+            44
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 38.251,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-zh-44",
+          "language": "zh",
+          "query": "传统十件汰换：版本与收藏品限制",
+          "relevant_ids": [
+            44
+          ],
+          "retrieved_ids": [
+            44,
+            39,
+            120184352039055
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 44.037,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-en-44",
+          "language": "en",
+          "query": "ten skins trade up same rarity collection",
+          "relevant_ids": [
+            44
+          ],
+          "retrieved_ids": [
+            44,
+            42,
+            149130779908583
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 35.727,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-zh-45",
+          "language": "zh",
+          "query": "挂件如何拆卸并重新使用",
+          "relevant_ids": [
+            45
+          ],
+          "retrieved_ids": [
+            45,
+            223694577462809,
+            46
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 39.621,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-en-45",
+          "language": "en",
+          "query": "charm detach keychain detachment return inventory",
+          "relevant_ids": [
+            45
+          ],
+          "retrieved_ids": [
+            45,
+            46,
+            15002694845671
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 33.711,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-zh-46",
+          "language": "zh",
+          "query": "挂件拆卸次数从哪里来",
+          "relevant_ids": [
+            46
+          ],
+          "retrieved_ids": [
+            46,
+            223694577462809,
+            45
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 37.576,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-en-46",
+          "language": "en",
+          "query": "charm detachment charges armory care package",
+          "relevant_ids": [
+            46
+          ],
+          "retrieved_ids": [
+            46,
+            45,
+            280859249490136
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 34.368,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-zh-47",
+          "language": "zh",
+          "query": "布章移除后不会返回库存",
+          "relevant_ids": [
+            47
+          ],
+          "retrieved_ids": [
+            47,
+            45,
+            9
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 39.522,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-en-47",
+          "language": "en",
+          "query": "agent patch remove reposition inventory",
+          "relevant_ids": [
+            47
+          ],
+          "retrieved_ids": [
+            47,
+            45,
+            50
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 31.666,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-zh-48",
+          "language": "zh",
+          "query": "存储组件容量与使用限制",
+          "relevant_ids": [
+            48
+          ],
+          "retrieved_ids": [
+            48,
+            48453988660377,
+            33
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 38.714,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-en-48",
+          "language": "en",
+          "query": "Storage Unit 1000 inventory hidden trade",
+          "relevant_ids": [
+            48
+          ],
+          "retrieved_ids": [
+            48,
+            48453988660377,
+            199183874483020
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 34.549,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-zh-49",
+          "language": "zh",
+          "query": "涂鸦解封与使用次数",
+          "relevant_ids": [
+            49
+          ],
+          "retrieved_ids": [
+            49,
+            28,
+            46
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 34.588,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-en-49",
+          "language": "en",
+          "query": "graffiti 50 charges unseal sealed",
+          "relevant_ids": [
+            49
+          ],
+          "retrieved_ids": [
+            49,
+            46,
+            139975861974732
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 32.529,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-zh-50",
+          "language": "zh",
+          "query": "名称标签的永久性",
+          "relevant_ids": [
+            50
+          ],
+          "retrieved_ids": [
+            50,
+            133697272885134,
+            41
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 36.695,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-en-50",
+          "language": "en",
+          "query": "Name Tag rename remove position",
+          "relevant_ids": [
+            50
+          ],
+          "retrieved_ids": [
+            50,
+            133697272885134,
+            207436350615556
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 31.372,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-zh-51",
+          "language": "zh",
+          "query": "StatTrak 计数交换工具的条件",
+          "relevant_ids": [
+            51
+          ],
+          "retrieved_ids": [
+            51,
+            3,
+            5
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 38.592,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-en-51",
+          "language": "en",
+          "query": "StatTrak Swap Tool kills transfer same weapon",
+          "relevant_ids": [
+            51
+          ],
+          "retrieved_ids": [
+            51,
+            89070412987615,
+            135220444923048
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 35.766,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-zh-52",
+          "language": "zh",
+          "query": "Major 观赛通行证与纪念包",
+          "relevant_ids": [
+            52
+          ],
+          "retrieved_ids": [
+            52,
+            53,
+            213419125357094
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 41.854,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-en-52",
+          "language": "en",
+          "query": "Viewer Pass souvenir package watching drops Major",
+          "relevant_ids": [
+            52
+          ],
+          "retrieved_ids": [
+            52,
+            49191333581985,
+            213419125357094
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 37.369,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-zh-53",
+          "language": "zh",
+          "query": "Pick’Em 是否需要购买战队印花",
+          "relevant_ids": [
+            53
+          ],
+          "retrieved_ids": [
+            53,
+            86500482645837,
+            173341673685519
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 43.79,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-en-53",
+          "language": "en",
+          "query": "PickEm team stickers Viewer Pass",
+          "relevant_ids": [
+            53
+          ],
+          "retrieved_ids": [
+            206555994596404,
+            53,
+            190938232099871
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 0.5,
+            "ndcg": 0.6309297535714575
+          },
+          "latency_ms": 36.298,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-zh-54",
+          "language": "zh",
+          "query": "交易报价不支持直接转移钱包余额",
+          "relevant_ids": [
+            54
+          ],
+          "retrieved_ids": [
+            54,
+            16,
+            55
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 50.156,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-en-54",
+          "language": "en",
+          "query": "wallet credit trade scam money gift card",
+          "relevant_ids": [
+            54
+          ],
+          "retrieved_ids": [
+            54,
+            280859249490136,
+            109055778098700
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 37.621,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-zh-55",
+          "language": "zh",
+          "query": "核对交易对象和物品",
+          "relevant_ids": [
+            55
+          ],
+          "retrieved_ids": [
+            55,
+            28,
+            34
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 37.603,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-en-55",
+          "language": "en",
+          "query": "trade scam impersonation middleman empty offer",
+          "relevant_ids": [
+            55
+          ],
+          "retrieved_ids": [
+            55,
+            54,
+            35
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 35.79,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-zh-56",
+          "language": "zh",
+          "query": "Float 数值与显示精度",
+          "relevant_ids": [
+            56
+          ],
+          "retrieved_ids": [
+            56,
+            23,
+            41
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 35.765,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "rules-en-56",
+          "language": "en",
+          "query": "float precision duplicate floats IEEE 754",
+          "relevant_ids": [
+            56
+          ],
+          "retrieved_ids": [
+            56,
+            261719231533086,
+            23
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 34.782,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-zh-0",
+          "language": "zh",
+          "query": "印花 | dupreeh（全息）| 2022年里约热内卢锦标赛",
+          "relevant_ids": [
+            141211190168693
+          ],
+          "retrieved_ids": [
+            141211190168693,
+            249583566971371,
+            40783934971839
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 47.379,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-en-0",
+          "language": "en",
+          "query": "Sticker | dupreeh (Holo) | Rio 2022",
+          "relevant_ids": [
+            141211190168693
+          ],
+          "retrieved_ids": [
+            141211190168693,
+            249583566971371,
+            40783934971839
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 33.999,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-zh-1",
+          "language": "zh",
+          "query": "穿肠刀",
+          "relevant_ids": [
+            171706101676818
+          ],
+          "retrieved_ids": [
+            171706101676818,
+            111404662734434,
+            235222824614530
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 27.134,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-en-1",
+          "language": "en",
+          "query": "Gut Knife",
+          "relevant_ids": [
+            171706101676818
+          ],
+          "retrieved_ids": [
+            171706101676818,
+            111404662734434,
+            235222824614530
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 28.072,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-zh-2",
+          "language": "zh",
+          "query": "宠物鸡 | Polish (Orange White Blue)",
+          "relevant_ids": [
+            178053337731453
+          ],
+          "retrieved_ids": [
+            178053337731453,
+            252614763246231,
+            72989878911720
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 35.859,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-en-2",
+          "language": "en",
+          "query": "Pet Chicken | Polish (Orange White Blue)",
+          "relevant_ids": [
+            178053337731453
+          ],
+          "retrieved_ids": [
+            178053337731453,
+            72989878911720,
+            230474522675398
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 35.509,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-zh-3",
+          "language": "zh",
+          "query": "2017年克拉科夫锦标赛古堡激战纪念包",
+          "relevant_ids": [
+            145393459122846
+          ],
+          "retrieved_ids": [
+            220328266544069,
+            164712989383081,
+            60037022634286
+          ],
+          "metrics": {
+            "hit_rate": 0.0,
+            "recall": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "latency_ms": 49.814,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-en-3",
+          "language": "en",
+          "query": "Krakow 2017 Cobblestone Souvenir Package",
+          "relevant_ids": [
+            145393459122846
+          ],
+          "retrieved_ids": [
+            145393459122846,
+            248634740330573,
+            147508128385117
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 33.549,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-zh-4",
+          "language": "zh",
+          "query": "StatTrak™ 数据互换器",
+          "relevant_ids": [
+            89070412987615
+          ],
+          "retrieved_ids": [
+            89070412987615,
+            78763369195592,
+            227207616214821
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 32.878,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-en-4",
+          "language": "en",
+          "query": "StatTrak™ Swap Tool",
+          "relevant_ids": [
+            89070412987615
+          ],
+          "retrieved_ids": [
+            89070412987615,
+            51,
+            227207616214821
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 29.556,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-zh-5",
+          "language": "zh",
+          "query": "布章 | 爱莉克斯",
+          "relevant_ids": [
+            107878344430414
+          ],
+          "retrieved_ids": [
+            107878344430414,
+            194176671822860,
+            99605050910642
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 30.938,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-en-5",
+          "language": "en",
+          "query": "Patch | Alyx",
+          "relevant_ids": [
+            107878344430414
+          ],
+          "retrieved_ids": [
+            107878344430414,
+            180427705575471,
+            194176671822860
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 27.65,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-zh-6",
+          "language": "zh",
+          "query": "挂件 | 大聪明",
+          "relevant_ids": [
+            119468580680655
+          ],
+          "retrieved_ids": [
+            119468580680655,
+            232634291958605,
+            13704692856861
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 29.826,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-en-6",
+          "language": "en",
+          "query": "Charm | Big Brain",
+          "relevant_ids": [
+            119468580680655
+          ],
+          "retrieved_ids": [
+            119468580680655,
+            108624827007922,
+            172551114188897
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 29.228,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-zh-7",
+          "language": "zh",
+          "query": "准备就绪的列赞 | 军刀",
+          "relevant_ids": [
+            94749772768821
+          ],
+          "retrieved_ids": [
+            94749772768821,
+            154430316156220,
+            235981018541100
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 36.658,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-en-7",
+          "language": "en",
+          "query": "Rezan The Ready | Sabre",
+          "relevant_ids": [
+            94749772768821
+          ],
+          "retrieved_ids": [
+            94749772768821,
+            235981018541100,
+            122198146257156
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 28.837,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-zh-8",
+          "language": "zh",
+          "query": "凤凰收藏品",
+          "relevant_ids": [
+            130135253013363
+          ],
+          "retrieved_ids": [
+            130135253013363,
+            73912257005043,
+            102751628204978
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 30.069,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-en-8",
+          "language": "en",
+          "query": "The Phoenix Collection",
+          "relevant_ids": [
+            130135253013363
+          ],
+          "retrieved_ids": [
+            66800488932336,
+            120827752811713,
+            42076020248661
+          ],
+          "metrics": {
+            "hit_rate": 0.0,
+            "recall": 0.0,
+            "mrr": 0.0,
+            "ndcg": 0.0
+          },
+          "latency_ms": 27.665,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-zh-9",
+          "language": "zh",
+          "query": "咆哮胸章",
+          "relevant_ids": [
+            134590907584309
+          ],
+          "retrieved_ids": [
+            134590907584309,
+            156906397747015,
+            213094104553032
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 28.47,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-en-9",
+          "language": "en",
+          "query": "Howl Pin",
+          "relevant_ids": [
+            134590907584309
+          ],
+          "retrieved_ids": [
+            134590907584309,
+            156906397747015,
+            213094104553032
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 27.554,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-zh-10",
+          "language": "zh",
+          "query": "封装的涂鸦 | 担心 (纯紫)",
+          "relevant_ids": [
+            141126215767693
+          ],
+          "retrieved_ids": [
+            141126215767693,
+            151129936729027,
+            83347866681198
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 36.736,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-en-10",
+          "language": "en",
+          "query": "Sealed Graffiti | Worry (Violent Violet)",
+          "relevant_ids": [
+            141126215767693
+          ],
+          "retrieved_ids": [
+            141126215767693,
+            226191218079329,
+            15086821041311
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 34.664,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-zh-11",
+          "language": "zh",
+          "query": "P250 | 葡萄酒",
+          "relevant_ids": [
+            139537531265866
+          ],
+          "retrieved_ids": [
+            139537531265866,
+            109805476628029,
+            95981080173161
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 30.766,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-en-11",
+          "language": "en",
+          "query": "P250 | Vino Primo",
+          "relevant_ids": [
+            139537531265866
+          ],
+          "retrieved_ids": [
+            139537531265866,
+            142043141387620,
+            49890635638538
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 30.377,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-zh-12",
+          "language": "zh",
+          "query": "挂件（纪念品） | 2025年奥斯汀锦标赛高光时刻 | 超级奶爸四杀救世",
+          "relevant_ids": [
+            145489412933960
+          ],
+          "retrieved_ids": [
+            145489412933960,
+            217537674398897,
+            89666519132015
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 65.561,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-en-12",
+          "language": "en",
+          "query": "Souvenir Charm | Austin 2025 Highlight | Quad Kill And A Clutch",
+          "relevant_ids": [
+            145489412933960
+          ],
+          "retrieved_ids": [
+            145489412933960,
+            89666519132015,
+            165679883150206
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 42.011,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-zh-13",
+          "language": "zh",
+          "query": "画廊武器箱钥匙",
+          "relevant_ids": [
+            150282245480544
+          ],
+          "retrieved_ids": [
+            150282245480544,
+            84173085653176,
+            209803692657599
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 35.889,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-en-13",
+          "language": "en",
+          "query": "Gallery Case Key",
+          "relevant_ids": [
+            150282245480544
+          ],
+          "retrieved_ids": [
+            150282245480544,
+            249795128221581,
+            84173085653176
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 31.478,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-zh-14",
+          "language": "zh",
+          "query": "音乐盒 | Midnight Riders - 圣诞之欲",
+          "relevant_ids": [
+            138257852624612
+          ],
+          "retrieved_ids": [
+            138257852624612,
+            41146863475860,
+            142316704080658
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 37.546,
+          "active_retrievers": [
+            "tfidf",
+            "bm25"
+          ]
+        },
+        {
+          "id": "catalog-en-14",
+          "language": "en",
+          "query": "Music Kit | Midnight Riders, All I Want for Christmas",
+          "relevant_ids": [
+            138257852624612
+          ],
+          "retrieved_ids": [
+            138257852624612,
+            41146863475860,
+            275697079172093
+          ],
+          "metrics": {
+            "hit_rate": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0,
+            "ndcg": 1.0
+          },
+          "latency_ms": 37.966,
           "active_retrievers": [
             "tfidf",
             "bm25"

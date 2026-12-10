@@ -10,7 +10,8 @@ def test_tokenize_empty_string_returns_empty_list():
 
 
 def test_tokenize_english_words_and_numbers_lowercased():
-    assert tokenize("AK-47 skin investment") == ["ak", "47", "skin", "investment"]
+    assert tokenize("AK-47 skin investment") == ["ak47", "skin", "investment"]
+    assert tokenize("AK47 skin investment") == tokenize("AK-47 skin investment")
 
 
 def test_tokenize_chinese_produces_overlapping_bigrams():

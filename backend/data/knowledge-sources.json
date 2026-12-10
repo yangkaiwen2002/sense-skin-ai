@@ -1,0 +1,170 @@
+[
+  {
+    "id": "steam-market",
+    "title": "Steam Community Market FAQ",
+    "url": "https://help.steampowered.com/en/faqs/view/61f0-72b7-9a18-c70b",
+    "publisher": "Valve / Steam Support",
+    "source_type": "official",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "id": "trade-protection",
+    "title": "Trade Protected Items",
+    "url": "https://help.steampowered.com/en/faqs/view/365f-4bee-2ae2-7bdd",
+    "publisher": "Valve / Steam Support",
+    "source_type": "official",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "id": "trade-restrictions",
+    "title": "Trading and Market Restrictions",
+    "url": "https://help.steampowered.com/en/faqs/view/451E-96B3-D194-50FC",
+    "publisher": "Valve / Steam Support",
+    "source_type": "official",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "id": "stickers",
+    "title": "CS2 - Stickers",
+    "url": "https://help.steampowered.com/en/faqs/view/3A24-96AB-AE41-1039",
+    "publisher": "Valve / Steam Support",
+    "source_type": "official",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "id": "valve-rental",
+    "title": "CS2 - Weapon rentals",
+    "url": "https://help.steampowered.com/en/faqs/view/53CC-95C7-37F8-DDBC",
+    "publisher": "Valve / Steam Support",
+    "source_type": "official",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "id": "trade-up-faq",
+    "title": "CS2 - Trade Up Contracts（与后续更新有冲突）",
+    "url": "https://help.steampowered.com/en/faqs/view/0151-608B-BCAA-D7D5",
+    "publisher": "Valve / Steam Support",
+    "source_type": "official",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "id": "trade-up-update",
+    "title": "2025-10-22 官方更新 · CONTRACTS",
+    "url": "https://store.steampowered.com/news/posts/?enddate=1761174455&feed=steam_community_announcements",
+    "publisher": "Valve / Steam Support",
+    "source_type": "official",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "id": "charms",
+    "title": "CS2 - Charms",
+    "url": "https://help.steampowered.com/en/faqs/view/5C99-9A2E-5179-F1B4",
+    "publisher": "Valve / Steam Support",
+    "source_type": "official",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "id": "patches",
+    "title": "CS2 - Patches",
+    "url": "https://help.steampowered.com/en/faqs/view/31E5-9B08-89C3-FBF3",
+    "publisher": "Valve / Steam Support",
+    "source_type": "official",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "id": "storage",
+    "title": "CS2 - Storage Units",
+    "url": "https://help.steampowered.com/en/faqs/view/52CE-419B-6C8D-2E50",
+    "publisher": "Valve / Steam Support",
+    "source_type": "official",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "id": "graffiti",
+    "title": "CS2 - Graffiti",
+    "url": "https://help.steampowered.com/en/faqs/view/24B9-AB5C-4C72-9309",
+    "publisher": "Valve / Steam Support",
+    "source_type": "official",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "id": "name-tags",
+    "title": "CS2 - Name Tags",
+    "url": "https://help.steampowered.com/en/faqs/view/5F9C-37F6-508D-2C69",
+    "publisher": "Valve / Steam Support",
+    "source_type": "official",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "id": "stattrak-swap",
+    "title": "CS2 - StatTrak Swap Tool",
+    "url": "https://help.steampowered.com/en/faqs/view/39E7-D702-2F49-AE2E",
+    "publisher": "Valve / Steam Support",
+    "source_type": "official",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "id": "viewer-pass",
+    "title": "CS2 - Viewer Passes",
+    "url": "https://help.steampowered.com/en/faqs/view/066B-75FA-1C85-C8DD",
+    "publisher": "Valve / Steam Support",
+    "source_type": "official",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "id": "trading-practices",
+    "title": "Recommended Trading Practices",
+    "url": "https://help.steampowered.com/en/faqs/view/18A5-167F-C27B-64A0",
+    "publisher": "Valve / Steam Support",
+    "source_type": "official",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "id": "finishes",
+    "title": "Valve Workshop Finishes",
+    "url": "https://www.counter-strike.net/workshop/workshopfinishes/",
+    "publisher": "Valve / Steam Support",
+    "source_type": "official",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "id": "csfloat-wear",
+    "title": "CSFloat Wear Filter Guide",
+    "url": "https://csfloat.com/guides/wear-filter",
+    "publisher": "CSFloat",
+    "source_type": "platform",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "id": "csfloat-floats",
+    "title": "A Technical Look at How CS:GO Float Values Work (2020)",
+    "url": "https://blog.csfloat.com/how-csgo-float-values-work/",
+    "publisher": "CSFloat",
+    "source_type": "platform",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "id": "igxe-protection",
+    "title": "IGXE 租赁月卡关于 Steam 交易保护期补偿公告",
+    "url": "https://www.igxe.cn/article/828.html",
+    "publisher": "IGXE",
+    "source_type": "platform",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "id": "steam-api",
+    "title": "ISteamEconomy 接口文档",
+    "url": "https://partner.steamgames.com/doc/webapi/ISteamEconomy?l=schinese",
+    "publisher": "Valve / Steamworks",
+    "source_type": "official",
+    "checked_at": "2026-12-10"
+  },
+  {
+    "id": "senseskin-method",
+    "title": "SenseSkin 研究方法与数据边界",
+    "url": "https://github.com/yangkaiwen2002/sense-skin-ai/blob/main/docs/engineering-evidence.md",
+    "publisher": "SenseSkin · 原创方法说明",
+    "source_type": "editorial",
+    "checked_at": "2026-12-10"
+  }
+]
