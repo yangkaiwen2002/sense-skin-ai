@@ -5,8 +5,9 @@ from app.schemas.comparison import ComparisonResult, PlatformComparison
 from app.services.analytics_service import get_item_overview
 
 
-def get_comparison(db: Session, item_id: int) -> ComparisonResult | None:
-    overview = get_item_overview(db, item_id)
+def get_comparison(db: Session, item_id: int, *, overview=None) -> ComparisonResult | None:
+    if overview is None:
+        overview = get_item_overview(db, item_id)
     if overview is None:
         return None
     rental = {p.id: p.supports_rental for p in db.query(Platform).all()}

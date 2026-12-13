@@ -194,7 +194,13 @@ def score_item(
         PriceSnapshot.item_id == item_id,
         PriceSnapshot.platform_id == reference.platform_id,
     ).all()
-    metrics = summarize_snapshots(snaps)
+    return score_metrics(item, summarize_snapshots(snaps), event_map)
+
+
+def score_metrics(item, metrics, event_map=None):
+    """Score only the selected source. One live day cannot establish value or trend."""
+    if metrics and metrics["price_kind"] == "observed" and metrics["observed_days_30d"] < 2:
+        return None
     if not metrics or metrics["current_price"] is None or metrics["is_stale"]:
         return None
     cur = metrics["current_price"]

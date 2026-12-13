@@ -58,8 +58,15 @@ def validate_report(raw, sources):
     if errors:
         raise ValueError("；".join(errors))
     market = [s for s in sources if s["kind"] == "market"]
-    if market and all(all(p.get("price_kind") == "demo" for p in s.get("data", {}).get("overview", {}).get("platforms", [])) for s in market):
-        report.conclusion = "仅供演示"  # deterministic data policy overrides the model
+    platforms = [s.get("data", {}).get("overview", {}).get("platforms", []) for s in market]
+    if market and not all(platforms):
+        report.conclusion = "数据不足"
+    elif market and all(p.get("price_kind") == "demo" for group in platforms for p in group):
+        report.conclusion = "仅供演示"
+    elif market and report.conclusion == "仅供演示" and all(
+            any(p.get("price_kind") == "observed" and not p.get("is_stale") and p.get("current_price")
+                for p in group) for group in platforms) and not any(s["kind"] == "rental" for s in sources):
+        report.conclusion = "报价待核验"
     return report
 
 
@@ -98,7 +105,7 @@ class EvidenceSelection(BaseModel):
     model_config = ConfigDict(extra="forbid")
     evidence_id: str
     observation: str = Field(min_length=3, max_length=220,
-        description="中文解释本条证据；数字只能来自所选引文，不得自行计算或使用其他条目的数字。")
+        description="用简短中文说明这条证据的意义或局限。数值和编号由程序展示，请勿重复。")
 
 
 
@@ -120,7 +127,7 @@ def evidence_catalog(sources):
             quote = fragment.strip()[:500]
             if len(quote) < 8: continue
             catalog.append({"evidence_id": f"E{len(catalog)+1}", "source_id": source["id"],
-                "kind": source["kind"], "quote": quote})
+                "kind": source["kind"], "title": source.get("title", ""), "quote": quote})
     return catalog[:40]
 
 
@@ -129,10 +136,19 @@ async def structured_answer(question, sources, history):
     if not evidence: raise ValueError("本轮没有足够的可引用证据")
     index = {e["evidence_id"]: e for e in evidence}
     schema = ReportDraft.model_json_schema()
-    schema["$defs"]["EvidenceSelection"]["properties"]["evidence_id"]["enum"] = list(index)
-    messages = [{"role":"system", "content":SYSTEM + "\n你负责选择相关证据并解释，不自行计算或编造数字。findings.evidence_id 只选择证据目录中直接回答问题的条目，observation 为中文解释，其中的数字必须出现在该 evidence_id 的 quote 中。由程序自动附上原文。不要用完所有来源；租买问题优先使用 rental，知识库是未核验的静态背景，不能用其价格代替工具结果。"},
+    properties = schema["$defs"]["EvidenceSelection"]["properties"]
+    properties["evidence_id"]["enum"] = list(index)
+    # Source IDs are resolved server-side. Sending both S2 and E2 made small
+    # models mistake a citation index for a venue, a price or a day count.
+    choices = [{k: row[k] for k in ("evidence_id", "title", "kind", "quote")} for row in evidence]
+    messages = [{"role":"system", "content": SYSTEM +
+        "\n从证据目录选择最能回答问题的条目。每条 observation 只写一句简短的中文解释，"
+        "说明这条证据能支持什么结论或有哪些局限。原文和数字会自动展示，避免重复原文、编号和金额。"
+        "例如，只有挂牌信息时可写「挂牌价无法证明实际成交价」。"
+        "用 title 区分不同商品，比较商品时为每个商品选取自己的证据。"
+        "不要合并不同条目的事实或计算收益。租买问题优先用租赁工具，静态知识不能证明当前价格。"},
         *[{**m,"content":m["content"][:1000]} for m in history[-4:]],
-        {"role":"user", "content":json.dumps({"question":question,"evidence":evidence},ensure_ascii=False)}]
+        {"role":"user", "content":json.dumps({"question":question,"evidence":choices},ensure_ascii=False)}]
     calls = []
     for attempt in range(2):
         message, usage = await chat(messages, schema=schema)

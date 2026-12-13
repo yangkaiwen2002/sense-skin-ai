@@ -37,8 +37,9 @@ describe("quantified market data", () => {
       unknown: 1,
       missing: 2,
     });
-    expect(data.median).toBe(150);
-    expect(data.buckets.map((b) => b.count)).toEqual([2, 1, 1, 1]);
+    expect(data.median).toBe(1);
+    expect(data.sample).toBe(1);
+    expect(data.buckets.map((b) => b.count)).toEqual([1, 0, 0, 0]);
     expect(catalogMetrics([], now).median).toBeNull();
   });
   it("computes the even median and rejects future timestamps", () => {

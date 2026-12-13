@@ -25,6 +25,7 @@ if status['data_mode'] != 'mock' or status['model']['provider'] != 'ollama' or s
 
 cases = [
     ('market', [1], '请核对 AK-47 红线的各平台报价，说明这些数据能否用于交易。'),
+    ('compare', [1,3], '比较这些饰品的真实挂牌价、7 日变化和流动性。标明平台、时间和缺失的证据。'),
     ('knowledge', [], '如何理解饰品流动性，应该核对哪些数据？'),
     ('rental', [1], '我想使用红线7天，预算1000元，比较租金、购买本金和押金缺口。'),
 ]
@@ -47,6 +48,9 @@ for mode, ids, question in cases:
     validation = ((result or {}).get('artifact') or {}).get('validation') or {}
     passed = bool(result and result['status'] == 'completed' and validation.get('validated')
                   and validation.get('tool_calls', 0) > 0)
+    if mode == 'compare' and passed:
+        market_ids = {s['data']['overview']['item_id'] for s in result['sources'] if s['kind'] == 'market'}
+        passed = market_ids == set(ids)
     if args.require_generated:
         passed = passed and result['answer_mode'] == 'generated'
     results.append({'mode': mode, 'passed': passed, 'session_id': session['id'],

@@ -20,10 +20,12 @@ import {
   BookOpen,
   ArrowUpRight,
 } from "@phosphor-icons/react";
-import { BASE_URL, getItemOverview } from "../services/api";
+import { BASE_URL, getItemBatch } from "../services/api";
 import { consumeSSE } from "../utils/sse";
 import StructuredReport from "../components/StructuredReport";
+import ResearchQuotes from "../components/ResearchQuotes";
 import ResearchMetrics from "../components/ResearchMetrics";
+import SkinImage from "../components/SkinImage";
 import SearchBar from "../components/SearchBar";
 import QuoteSource from "../components/QuoteSource";
 import Button from "../components/ui/Button";
@@ -118,7 +120,9 @@ function Source({ source, runId }) {
         ) : (
           <p>{source.summary}</p>
         )}
-        {source.kind === "knowledge" && <KnowledgeProvenance data={source.data || {}} />}
+        {source.kind === "knowledge" && (
+          <KnowledgeProvenance data={source.data || {}} />
+        )}
         {source.data?.fetched_at && (
           <p className="muted-copy">
             采集于{" "}
@@ -133,7 +137,11 @@ function Source({ source, runId }) {
             target={url.startsWith("https:") ? "_blank" : undefined}
             rel="noreferrer"
           >
-            {source.kind === "news" ? "查看官方原文" : source.kind === "knowledge" ? "查看来源原文" : "查看完整数据"}{" "}
+            {source.kind === "news"
+              ? "查看官方原文"
+              : source.kind === "knowledge"
+                ? "查看来源原文"
+                : "查看完整数据"}{" "}
             <ArrowUpRight size={14} />
           </a>
         )}
@@ -186,13 +194,14 @@ function Run({ run, onRetry, busy }) {
                 : "证据工作流"}
           </span>
         </div>
-        <ResearchMetrics run={run} />
+        <ResearchQuotes runId={run.id} sources={run.sources} />
         <details className="research-trace" open={run.status === "running"}>
           <summary>
             {run.status === "running" ? "正在执行研究" : "查看执行过程"} ·{" "}
             {run.steps?.length || 0} 个步骤
             <CaretDown size={13} />
           </summary>
+          <ResearchMetrics run={run} />
           <ol>
             {run.steps?.map((step) => (
               <li key={step.id} className={`step-${step.status}`}>
@@ -242,13 +251,25 @@ function Run({ run, onRetry, busy }) {
           </p>
         )}
         {run.artifact?.validation?.validated && (
-          <div className="report-validation">
+          <div
+            className={
+              run.answer_mode === "grounded_extract"
+                ? "report-validation is-extract"
+                : "report-validation"
+            }
+          >
             <CheckCircle size={17} />
-            <span>结构、引文与数字校验通过</span>
+            <span>
+              {run.answer_mode === "grounded_extract"
+                ? "保留的引文与数字已核验"
+                : "结构、引文与数字校验通过"}
+            </span>
             <small>
-              {run.artifact.validation.repair_attempts
-                ? "修复后通过"
-                : "首次通过"}
+              {run.answer_mode === "grounded_extract"
+                ? "已移除未通过的解释"
+                : run.artifact.validation.repair_attempts
+                  ? "修复后通过"
+                  : "首次通过"}
             </small>
           </div>
         )}
@@ -316,7 +337,16 @@ export default function Research() {
   const { sessionId } = useParams(),
     [params] = useSearchParams(),
     navigate = useNavigate();
-  const initialItem = params.get("item");
+  const initialItem = [
+    ...new Set(
+      params
+        .getAll("item")
+        .map(Number)
+        .filter((n) => Number.isSafeInteger(n) && n > 0),
+    ),
+  ]
+    .slice(0, 3)
+    .join(",");
   const initialQuestion = params.get("q") || "";
   const [sessions, setSessions] = useState([]),
     [session, setSession] = useState(null),
@@ -326,6 +356,7 @@ export default function Research() {
     [question, setQuestion] = useState("");
   const [mode, setMode] = useState("market"),
     [refresh, setRefresh] = useState(true),
+    [collectBuff, setCollectBuff] = useState(false),
     [days, setDays] = useState(7),
     [budget, setBudget] = useState(1000);
   const [busy, setBusy] = useState(false),
@@ -345,6 +376,7 @@ export default function Research() {
     const p = run?.parameters || {};
     setMode(p.mode || "market");
     setRefresh(p.refresh ?? true);
+    setCollectBuff(false);
     setDays(p.days ?? 7);
     setBudget(p.budget ?? 1000);
   }
@@ -391,10 +423,13 @@ export default function Research() {
       setQuestion(initialQuestion);
       setLoading(Boolean(initialItem));
       if (initialItem)
-        getItemOverview(initialItem).then((item) => {
+        getItemBatch(initialItem.split(",").map(Number)).then((items) => {
           if (requestVersion !== version.current) return;
-          if (item) setSelected([{ ...item, id: item.item_id }]);
-          else setError("预选饰品无法载入，请重新选择。");
+          const selected = items.filter(Boolean);
+          setSelected(selected);
+          if (selected.length > 1) setMode("compare");
+          if (selected.length !== items.length)
+            setError("部分预选饰品无法载入，请核对研究范围。");
           setLoading(false);
         });
       return;
@@ -402,7 +437,7 @@ export default function Research() {
     setLoading(true);
     api(`/sessions/${sessionId}`)
       .then(async (data) => {
-        const items = await Promise.all(data.item_ids.map(getItemOverview));
+        const items = await getItemBatch(data.item_ids);
         if (requestVersion !== version.current) return;
         setSession(data);
         setRuns(data.runs);
@@ -454,13 +489,14 @@ export default function Research() {
       setError("每次最多研究 3 件饰品。");
       return;
     }
+    setCollectBuff(false);
     setSelected((items) => [...items, item]);
     setError("");
   }
   async function retryRun(run) {
     const currentVersion = version.current;
     setLoading(true);
-    const items = await Promise.all(run.item_ids.map(getItemOverview));
+    const items = await getItemBatch(run.item_ids);
     if (currentVersion !== version.current) return;
     setLoading(false);
     if (items.some((item) => !item)) {
@@ -483,6 +519,7 @@ export default function Research() {
       ctrl = new AbortController();
     abort.current = ctrl;
     setBusy(true);
+    setCollectBuff(false);
     setError("");
     setNotice("");
     let current = session,
@@ -513,6 +550,11 @@ export default function Research() {
             item_ids: selected.map((i) => i.id),
             mode,
             refresh,
+            collect_buff:
+              service?.data_mode === "mock" &&
+              mode !== "knowledge" &&
+              selected.some((item) => item.buff_mapped) &&
+              collectBuff,
             days: Number(days),
             budget: Number(budget),
           }),
@@ -670,26 +712,53 @@ export default function Research() {
         {!runs.length && !loading && (
           <div className="research-welcome">
             <span className="eyebrow">ASK SENSESKIN</span>
-            <h1>你的问题，让证据来回答。</h1>
-            <p>选择饰品，说出目标。我们一起核对行情、比较方案、追踪来源。</p>
-            <div className="research-examples">
-              {EXAMPLES.map((example) => (
-                <button
-                  key={example.mode}
-                  disabled={running}
-                  onClick={() => {
-                    setMode(example.mode);
-                    setQuestion(example.title);
-                    input.current?.focus();
-                  }}
-                >
-                  <strong className="example-full">{example.title}</strong>
-                  <b className="example-short">{example.short}</b>
-                  <span>{example.sub}</span>
-                  <ArrowUpRight size={16} />
-                </button>
-              ))}
-            </div>
+            <h1>
+              {selected.length > 1
+                ? "对比 " + selected.length + " 件饰品"
+                : "饰品研究助手"}
+            </h1>
+            <p>
+              {selected.length
+                ? "已带入所选饰品，确认研究范围和问题后即可开始。"
+                : "选择饰品，核对报价与来源，或直接向知识库提问。"}
+            </p>
+            {selected.length > 0 && mode !== "knowledge" && (
+              <section className="research-preview" aria-label="研究前报价快照">
+                {selected.map((item) => (
+                  <Link to={"/item/" + item.id} key={item.id}>
+                    <SkinImage name={item.item_name} iconUrl={item.icon_url} />
+                    <div>
+                      <b>{item.item_name}</b>
+                      <QuoteSource quote={item} compact />
+                    </div>
+                    <div>
+                      <strong>{formatCNY(item.current_price)}</strong>
+                      <small>{item.platform || "尚未采集"}</small>
+                    </div>
+                  </Link>
+                ))}
+              </section>
+            )}
+            {!selected.length && (
+              <div className="research-examples">
+                {EXAMPLES.map((example) => (
+                  <button
+                    key={example.mode}
+                    disabled={running}
+                    onClick={() => {
+                      setMode(example.mode);
+                      setQuestion(example.title);
+                      input.current?.focus();
+                    }}
+                  >
+                    <strong className="example-full">{example.title}</strong>
+                    <b className="example-short">{example.short}</b>
+                    <span>{example.sub}</span>
+                    <ArrowUpRight size={16} />
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         )}
         {loading && (
@@ -754,11 +823,12 @@ export default function Research() {
                       <button
                         type="button"
                         aria-label={`移除研究范围：${item.item_name}`}
-                        onClick={() =>
+                        onClick={() => {
+                          setCollectBuff(false);
                           setSelected((old) =>
                             old.filter((i) => i.id !== item.id),
-                          )
-                        }
+                          );
+                        }}
                       >
                         <X size={12} />
                       </button>
@@ -826,17 +896,37 @@ export default function Research() {
             />
           </fieldset>
           <div className="research-composer-footer">
-            <label>
-              <input
-                type="checkbox"
-                checked={refresh}
-                onChange={(e) => setRefresh(e.target.checked)}
-                disabled={running}
-              />
-              {service?.data_mode === "mock"
-                ? "刷新 Mock 数据"
-                : "更新行情与公告"}
-            </label>
+            {service?.data_mode === "mock" &&
+            selected.length > 0 &&
+            mode !== "knowledge" ? (
+              <label title="仅在本次研究中采集所选饰品，10 分钟内复用已有真实快照">
+                <input
+                  type="checkbox"
+                  checked={collectBuff}
+                  disabled={
+                    running ||
+                    loading ||
+                    !selected.some((item) => item.buff_mapped)
+                  }
+                  onChange={(e) => setCollectBuff(e.target.checked)}
+                />
+                {selected.some((item) => item.buff_mapped)
+                  ? "研究前采集 BUFF 真实报价"
+                  : "所选饰品暂无 BUFF 映射"}
+              </label>
+            ) : (
+              <label>
+                <input
+                  type="checkbox"
+                  checked={refresh}
+                  onChange={(e) => setRefresh(e.target.checked)}
+                  disabled={running}
+                />
+                {service?.data_mode === "mock"
+                  ? "刷新演示数据"
+                  : "更新行情与公告"}
+              </label>
+            )}
             <span>{question.length}/2000</span>
             {busy ? (
               <Button onClick={() => abort.current?.abort()}>
@@ -866,8 +956,7 @@ export default function Research() {
       <aside className="research-connections">
         {service?.data_mode === "mock" && (
           <p className="notice">
-            当前业务数据为 Mock。Agent
-            的工具调用和报告校验实际执行，价格与事件不能用于交易。
+            工作区含演示数据。研究优先读取已采集的真实报价，事件和租赁数据仍为演示。
           </p>
         )}
         <h2>研究如何完成</h2>

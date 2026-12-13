@@ -156,3 +156,88 @@ def test_keyword_retrieval_filters_full_corpus_and_rejects_nonsense():
     page=retriever.search('',12,kind='guide',browse=True,offset=12)
     assert page['meta']['total']==70 and len(page['results'])==12
     assert retriever.statistics()['total']==19180
+
+
+def test_candidate_map_exact_names_unique_ids_and_coverage():
+    data = json.loads((catalog.DATA / 'buff-mappings.json').read_text())
+    names = [row['market_hash_name'] for row in catalog.catalog().values()]
+    ids = data['items']
+    assert len(set(ids.values())) == len(ids) == 15269
+    assert all(type(n) is int and n > 0 for n in ids.values())
+    assert set(ids).issubset(names)
+    assert sum(n in ids for n in names) == data['matched_specs'] == 17080
+    assert ids['AK-47 | Redline (Field-Tested)'] == 33960
+
+
+def test_batch_preserves_missing_positions_and_has_bounded_sql(db):
+    from sqlalchemy import event
+    from app.routers.items import batch, get_items, search
+    db.add_all([Item(id=i, item_name=f'饰品 {i}') for i in range(2, 501)])
+    db.get(Item, 1).item_name = 'AK-47 | 红线 (久经沙场)'
+    db.commit()
+    statements = []
+    event.listen(db.get_bind(), 'before_cursor_execute', lambda *args: statements.append(1))
+    assert len(get_items(500, db)) == 500
+    assert len(statements) <= 3
+    assert [i['id'] for i in search('红线 AK47', db)] == [1]
+    assert [i['id'] for i in catalog.market_page(db, q='AK47 Redline')['items']] == [1]
+    result = batch([2, 999, 1], db)
+    assert result[1] is None and result[0]['id'] == 2
+    assert result[2]['buff_mapped'] and result[2]['current_price'] is None
+
+
+def test_coverage_metrics_and_weekly_change_never_mix_samples(db):
+    from app.services.scoring import score_item
+    now = datetime.utcnow()
+    db.add_all([Item(id=i, item_name=f'name {i}') for i in range(2, 5)])
+    for i, price, days, kind, key in [(1, 100, 0, 'observed', 'a'), (1, 1, 7, 'observed', 'b'),
+                                      (2, 5, 0, 'demo', 'c'), (3, 22, 2, 'observed', 'd')]:
+        db.add(PriceSnapshot(item_id=i, listing_price=price, snapshot_time=now-timedelta(days=days),
+                             platform_id=1, price_kind=kind, source_item_id=key, source='test'))
+    db.commit()
+    page = catalog.market_page(db)
+    assert page['metrics']['counts'] == dict(observed=1, demo=1, stale=1, unknown=0, missing=1)
+    assert page['metrics']['median'] == 100 and page['metrics']['sample_kind'] == 'observed'
+    assert page['items'][0]['return_7d'] is None and score_item(db, 1) is None
+    assert catalog.market_page(db, source='demo')['metrics']['median'] == 5
+    assert catalog.market_page(db, source='fresh')['total'] == 1
+    assert catalog.market_page(db, source='stale')['items'][0]['id'] == 3
+    db.add(PriceSnapshot(item_id=1, platform_id=1, listing_price=80, snapshot_time=now-timedelta(days=7),
+                         source='test', source_item_id='a', price_kind='observed'))
+    db.commit()
+    assert catalog.market_page(db)['items'][0]['return_7d'] == .25
+    assert score_item(db, 1) is not None
+
+
+def test_empty_buff_response_is_not_a_success(db, monkeypatch):
+    monkeypatch.setattr(fetcher, 'fetch_buff_goods_info', lambda _: dict(
+        ok=True, name='AK-47 | Redline (Field-Tested)', sell_min_price=None, error=None))
+    response = asyncio.run(fetcher.refresh_item_prices(db, [1], live=True, providers=['BUFF']))
+    assert response['items'][0]['status'] == 'no_quote'
+    assert response['failed'] == 1 and response['fetched'] == 0
+    assert not db.query(PriceSnapshot).count()
+
+
+def test_scheduler_rotates_including_on_errors_and_wraps(db, monkeypatch):
+    db.add_all([Item(id=i, item_name=f'name {i}', market_hash_name=f'en{i}') for i in range(2, 9)])
+    db.commit()
+    calls = []
+    async def collect(db, ids):
+        calls.append(ids)
+        return {'status': 'error'}
+    monkeypatch.setattr(fetcher, 'refresh_item_prices', collect)
+    monkeypatch.setattr(fetcher, '_schedule_cursor', 0)
+    monkeypatch.setattr(fetcher.settings, 'DATA_MODE', 'live')
+    for _ in range(3):
+        asyncio.run(fetcher.refresh_scheduled_prices(db))
+    assert calls == [[1, 2, 3, 4, 5], [6, 7, 8], [1, 2, 3, 4, 5]]
+
+
+def test_pre_search_database_is_upgraded_once(db):
+    from app.schema_updates import ensure_catalog_schema
+    engine = db.get_bind()
+    with engine.begin() as conn:
+        conn.exec_driver_sql('ALTER TABLE items DROP COLUMN search_text')
+    ensure_catalog_schema(engine)
+    ensure_catalog_schema(engine)
+    assert catalog.market_page(db, q="redline AK47")["total"] == 1

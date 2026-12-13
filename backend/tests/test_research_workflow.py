@@ -205,6 +205,7 @@ def test_price_ingestion_scope_does_not_refresh_catalog(research, monkeypatch):
         return dict(price=120, volume=10, median=119)
     async def no_sleep(*args):
         pass
+    monkeypatch.setattr(price_fetcher, 'buff_mappings', lambda: {})  # Steam-only fixture
     monkeypatch.setattr(price_fetcher, '_fetch_one', fetch)
     monkeypatch.setattr(price_fetcher.asyncio, 'sleep', no_sleep)
     monkeypatch.setattr(settings, 'BUFF_COOKIE', '')
@@ -276,3 +277,23 @@ def test_anthropic_adapter_checks_sdk_stream_completion(research, monkeypatch, s
     else:
         with pytest.raises(RuntimeError):
             asyncio.run(collect())
+
+
+def test_research_real_buff_requires_explicit_selection_and_replay_is_read_only(research, monkeypatch):
+    client, _ = research
+    calls = []
+
+    async def refresh(db, ids, **options):
+        calls.append((ids, options))
+        return dict(status='success', message='测试采集')
+
+    monkeypatch.setattr(service, 'refresh_item_prices', refresh)
+    monkeypatch.setattr(settings, 'DATA_MODE', 'mock')
+    start(client, item_ids=[2], refresh=False)
+    assert not calls
+    sid, body, response = start(client, item_ids=[2], refresh=False, collect_buff=True)
+    run = events(response)[-1]['run']
+    assert run['parameters']['collect_buff'] is True
+    assert 'BUFF' in run['steps'][0]['label']
+    assert client.post(f'/api/research/sessions/{sid}/runs', json=body).status_code == 200
+    assert calls == [([2], {'live': True, 'providers': ['BUFF']})]

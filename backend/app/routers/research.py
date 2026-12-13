@@ -12,7 +12,7 @@ from app.limiter import limiter
 from app.models import Item, ResearchSession, ResearchRun
 from app.services.research_model import model_status
 from app.services.research_service import execute_run, serialize_run, utc, frame
-from data_sources.item_catalog import MARKET_NAMES
+from app.services.price_fetcher import buff_mappings
 
 router = APIRouter(prefix="/research", tags=["research"])
 
@@ -27,6 +27,7 @@ class StartRun(BaseModel):
     item_ids: list[PositiveInt] | None = Field(default=None, max_length=3)
     mode: Literal["market", "compare", "rental", "knowledge"] = "market"
     refresh: bool = True
+    collect_buff: bool = False
     days: int = Field(default=7, ge=1, le=365)
     budget: float = Field(default=1000, ge=0, le=1e9, allow_inf_nan=False)
 
@@ -54,9 +55,9 @@ def get_session(db, session_id):
 @router.get("/status")
 def status():
     return {"data_mode": settings.DATA_MODE, "model": model_status(), "sources": [
-        {"id": "steam", "label": "Steam 行情", "status": "demo" if settings.DATA_MODE == "mock" else "available", "detail": "Mock 模式未请求真实来源。" if settings.DATA_MODE == "mock" else f"按精确名称采集，已映射 {len(MARKET_NAMES)} 件目录饰品；可用性取决于来源响应。"},
+        {"id": "steam", "label": "Steam 行情", "status": "available", "detail": "按市场全名读取已存报价。可在详情页尝试采集，能否更新取决于社区市场响应。"},
         {"id": "news", "label": "CS2 事件", "status": "demo" if settings.DATA_MODE == "mock" else "available", "detail": "Mock 模式使用演示事件，不是真实官方公告。" if settings.DATA_MODE == "mock" else "Steam 官方新闻；公告影响仍待评估。"},
-        {"id": "buff", "label": "BUFF 行情", "status": "configured" if settings.BUFF_COOKIE and settings.BUFF_GOODS_IDS else "not_configured", "detail": "需要账户凭据与精确商品映射。"},
+        {"id": "buff", "label": "BUFF 行情", "status": "available", "detail": f"{len(buff_mappings()):,} 个候选市场名称。仅采集选中的规格，写入前核对正式名称。"},
         {"id": "rental", "label": "租赁报价", "status": "demo", "detail": "尚未接入真实租赁报价。"},
         {"id": "knowledge", "label": "研究知识库", "status": "available", "detail": "静态资料；检索结果中的历史价格不代表当前行情。"},
     ]}
@@ -114,8 +115,11 @@ def start_run(request: Request, session_id: UUID, req: StartRun, db: Session = D
     row.item_ids = ids
     if row.title == "新的饰品研究":
         row.title = question[:80]
+    parameters = req.model_dump(include={"mode", "refresh", "days", "budget"})
+    if req.collect_buff:
+        parameters["collect_buff"] = True
     run = ResearchRun(id=run_id, session_id=row.id, request_id=str(req.request_id),
-        question=question, item_ids=ids, parameters=req.model_dump(include={"mode", "refresh", "days", "budget"}),
+        question=question, item_ids=ids, parameters=parameters,
         status="running", steps=[], sources=[], answer="")
     db.add(run); db.commit()
     return StreamingResponse(execute_run(db.get_bind(), run.id, req.model_dump()), media_type="text/event-stream",

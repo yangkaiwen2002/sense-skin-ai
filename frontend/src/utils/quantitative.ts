@@ -28,8 +28,9 @@ export function quoteState(quote: Quote, now = Date.now()) {
 export function catalogMetrics(items: Quote[], now = Date.now()) {
   const counts = { observed: 0, demo: 0, stale: 0, unknown: 0, missing: 0 };
   for (const item of items) counts[quoteState(item, now)]++;
+  const sampleKind = counts.observed ? "observed" : "demo";
   const prices = items
-    .filter((q) => ["observed", "demo"].includes(quoteState(q, now)))
+    .filter((q) => quoteState(q, now) === sampleKind)
     .map((q) => q.current_price as number)
     .sort((a, b) => a - b);
   const middle = Math.floor(prices.length / 2);

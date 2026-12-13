@@ -152,6 +152,7 @@ def test_price_ingestion_uses_identity_not_id_and_does_not_invent_platforms(mark
         return {'price': 123, 'volume': 7, 'median': 120}
     async def no_sleep(seconds):
         pass
+    monkeypatch.setattr(price_fetcher, 'buff_mappings', lambda: {})  # Steam-only fixture
     monkeypatch.setattr(price_fetcher, '_fetch_one', fetch)
     monkeypatch.setattr(price_fetcher.asyncio, 'sleep', no_sleep)
     monkeypatch.setattr(price_fetcher.settings, 'BUFF_COOKIE', '')

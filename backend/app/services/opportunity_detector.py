@@ -17,7 +17,9 @@ from sqlalchemy.orm import Session
 from app.models.item import Item
 from app.models.platform import Platform
 from app.models.price_snapshot import PriceSnapshot
-from app.services.scoring import score_item
+from collections import defaultdict
+from app.services.scoring import score_metrics
+from app.services.market_data import summarize_snapshots, valid_price
 from app.services.event_ingestion import get_active_events
 from app.services.event_mapper import map_events_to_item
 from app.services.decision_engine import decide
@@ -25,11 +27,32 @@ from datetime import datetime, timedelta
 
 
 def _scorable_items(db):
-    # An expanded catalog is not an excuse for one scoring query per unquoted SKU.
-    quoted = db.query(PriceSnapshot.item_id).filter(
-        PriceSnapshot.snapshot_time >= datetime.utcnow()-timedelta(hours=24),
-        PriceSnapshot.snapshot_time <= datetime.utcnow()).distinct()
-    return db.query(Item).filter(Item.catalog_active.is_(True), Item.id.in_(quoted)).all()
+    """Read a month of snapshots for recently quoted items in one query."""
+    now = datetime.utcnow()
+    recent = db.query(PriceSnapshot.item_id).filter(
+        PriceSnapshot.snapshot_time.between(now - timedelta(hours=24), now)).distinct()
+    rows = db.query(Item, Platform.name, PriceSnapshot).select_from(PriceSnapshot).join(
+        Item, Item.id == PriceSnapshot.item_id).join(Platform, Platform.id == PriceSnapshot.platform_id).filter(
+        Item.catalog_active.is_(True), Item.id.in_(recent),
+        PriceSnapshot.snapshot_time.between(now - timedelta(days=30), now))
+    groups = defaultdict(lambda: defaultdict(list))
+    for item, platform, quote in rows:
+        groups[item][platform].append(quote)
+    for item, platforms in groups.items():
+        candidates = []
+        for name, history in platforms.items():
+            latest = max(history, key=lambda s: (s.snapshot_time, s.id))
+            if latest.currency == "CNY" and valid_price(latest.listing_price):
+                candidates.append((latest.price_kind != "observed", name != "BUFF", latest.platform_id, history))
+        if not candidates:
+            continue
+        preferred = min(c[0] for c in candidates)
+        eligible = [c for c in candidates if c[0] == preferred
+                    and max(row.snapshot_time for row in c[3]) >= now - timedelta(hours=24)]
+        if eligible:
+            metrics = summarize_snapshots(min(eligible)[3], now)
+            if metrics and metrics["price_kind"] in ("observed", "demo"):
+                yield item, metrics
 
 _REC_COLORS = {
     "BUY":   "#22c55e",
@@ -70,8 +93,6 @@ def detect_opportunities(db: Session, limit: int = 8) -> list[dict]:
     Score every item with full event context and return the top `limit` opportunities.
     Each result includes the decision engine recommendation and event summary.
     """
-    buff_plat = db.query(Platform).filter(Platform.name == "BUFF").first()
-    buff_id   = buff_plat.id if buff_plat else None
 
     # Load active events once — reused for all items (no repeated I/O)
     active_events = get_active_events(days=90)
@@ -79,12 +100,12 @@ def detect_opportunities(db: Session, limit: int = 8) -> list[dict]:
     items   = _scorable_items(db)
     results = []
 
-    for item in items:
+    for item, metrics in items:
         # Map events to item (pure Python, no DB call)
         event_map = map_events_to_item(item, active_events)
 
         # Score with event context
-        s = score_item(db, item.id, event_map=event_map)
+        s = score_metrics(item, metrics, event_map)
         if s is None:
             continue
 
@@ -108,7 +129,7 @@ def detect_opportunities(db: Session, limit: int = 8) -> list[dict]:
         if decision.recommendation == "AVOID":
             continue
 
-        price = _get_current_price(db, item.id, buff_id)
+        price = metrics["current_price"]
         tier_label, tier_color = _opportunity_tier(
             s.total, s.valuation_label, s.subscores.trend, decision.recommendation
         )
@@ -163,9 +184,6 @@ def get_market_summary(db: Session) -> dict:
     """
     Market-level summary stats. Loads events once and scores all items with full context.
     """
-    buff_plat = db.query(Platform).filter(Platform.name == "BUFF").first()
-    if not buff_plat:
-        return {}
 
     active_events = get_active_events(days=90)
     items = _scorable_items(db)
@@ -177,9 +195,9 @@ def get_market_summary(db: Session) -> dict:
     buy_signals  = 0
     watch_signals = 0
 
-    for item in items:
+    for item, metrics in items:
         event_map = map_events_to_item(item, active_events)
-        s = score_item(db, item.id, event_map=event_map)
+        s = score_metrics(item, metrics, event_map)
         if s is None:
             continue
         scores_list.append(s.total)
@@ -204,7 +222,10 @@ def get_market_summary(db: Session) -> dict:
     avg_score = round(sum(scores_list) / len(scores_list))
     total     = len(scores_list)
 
-    if trend_ups > trend_downs * 1.3:
+    if total < 2:
+        market_mood = "样本不足"
+        mood_color = "#64748b"
+    elif trend_ups > trend_downs * 1.3:
         market_mood = "偏多"
         mood_color  = "#22c55e"
     elif trend_downs > trend_ups * 1.3:

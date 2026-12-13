@@ -46,7 +46,7 @@ async def status(db: Session = Depends(get_db)):
 @limiter.limit("2/minute")
 async def run_evaluation(request: Request):
     cases = json.loads((BACKEND / "evaluation/queries.json").read_text())["queries"]
-    retriever = get_retriever()
+    retriever = await asyncio.to_thread(get_retriever)
     report = await asyncio.to_thread(evaluate, retriever, cases, 3)
     report.update(executed_at=datetime.utcnow().isoformat()+"Z", top_k=3,
                   note="小规模人工标注检索集；衡量检索排序，不衡量模型事实正确率。")

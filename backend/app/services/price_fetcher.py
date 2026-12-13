@@ -4,6 +4,7 @@ Never relabel fixtures, infer missing platforms, or backfill fabricated history.
 """
 import asyncio
 from datetime import datetime, timedelta
+from functools import lru_cache
 import json
 from pathlib import Path
 import re
@@ -21,11 +22,17 @@ _COOLDOWNS = {}
 _LAST_ATTEMPTS = {}
 _CACHE_MINUTES = 10
 _MAX_BATCH = 5
+_schedule_cursor = 0
 _MAPPING_PATH = Path(__file__).resolve().parents[2]/'data/buff-mappings.json'
 
 
+@lru_cache(maxsize=1)
+def _public_ids():
+    return json.loads(_MAPPING_PATH.read_text())['items']
+
+
 def buff_mappings():
-    return {**json.loads(_MAPPING_PATH.read_text())['items'], **settings.BUFF_GOODS_IDS}
+    return _public_ids() | settings.BUFF_GOODS_IDS if settings.BUFF_GOODS_IDS else _public_ids()
 
 
 def provider_status():
@@ -71,6 +78,24 @@ async def _fetch_one(client, item_id, hash_name):
         return {'error':'network_or_response_error'}
 
 
+async def refresh_scheduled_prices(db):
+    """Cycle through active catalog rows in bounded batches, including after errors."""
+    global _schedule_cursor
+    if settings.DATA_MODE != 'live':
+        return await refresh_all_prices(db)
+    eligible = db.query(Item.id).filter(Item.catalog_active.is_(True),
+                                        Item.market_hash_name.isnot(None)).order_by(Item.id)
+    rows = eligible.filter(Item.id > _schedule_cursor).limit(_MAX_BATCH).all()
+    if not rows:
+        rows = eligible.limit(_MAX_BATCH).all()
+    if not rows:
+        return {'status': 'error', 'message': '尚未导入市场目录'}
+    result = await refresh_item_prices(db, [row.id for row in rows])
+    if result['status'] != 'busy':
+        _schedule_cursor = rows[-1].id
+    return result
+
+
 async def refresh_all_prices(db):
     """Compatibility route, bounded to at most five mapped items per request."""
     return await refresh_item_prices(db, None)
@@ -102,6 +127,7 @@ async def _refresh(db, item_ids=None, *, live=False, providers=None):
     for name in selected:
         if name not in platforms:
             p=Platform(name=name,supports_rental=False);db.add(p);db.flush();platforms[name]=p
+    pending = []
     fetched=failed=skipped=cached=0
     details=[]
     mappings=buff_mappings()
@@ -131,10 +157,10 @@ async def _refresh(db, item_ids=None, *, live=False, providers=None):
                     skipped+=1;details.append({'id':item.id,'source':provider,'status':'unmapped_identity'});continue
                 if provider=='Steam':
                     result=await _fetch_one(client,item.id,name)
-                    error=(result or {}).get('error','fetch_failed')
+                    error=(result or {}).get('error') or 'fetch_failed'
                     price=(result or {}).get('price')
                     if valid_price(price):
-                        db.add(PriceSnapshot(item_id=item.id,platform_id=platforms[provider].id,
+                        pending.append(PriceSnapshot(item_id=item.id,platform_id=platforms[provider].id,
                             snapshot_time=datetime.utcnow(),listing_price=price,
                             volume_24h=result.get('volume'),currency='CNY',source='steam_market',
                             price_kind='observed',source_item_id=name))
@@ -143,11 +169,11 @@ async def _refresh(db, item_ids=None, *, live=False, providers=None):
                     try: result=await asyncio.to_thread(fetch_buff_goods_info,mappings[name])
                     except Exception: result={'ok':False,'error':'network_or_response_error'}
                     price=result.get('sell_min_price')
-                    error='identity_mismatch' if result.get('ok') and result.get('name')!=name else result.get('error','no_quote')
+                    error='identity_mismatch' if result.get('ok') and result.get('name')!=name else (result.get('error') or 'no_quote')
                     if result.get('ok') and result.get('name')==name and valid_price(price):
                         bid=result.get('buy_max_price');bid=bid if valid_price(bid) else None
                         depth=result.get('sell_num');depth=depth if type(depth) is int and depth>=0 else None
-                        db.add(PriceSnapshot(item_id=item.id,platform_id=platforms[provider].id,
+                        pending.append(PriceSnapshot(item_id=item.id,platform_id=platforms[provider].id,
                             snapshot_time=datetime.utcnow(),listing_price=price,buy_order_price=bid,
                             spread=round(price-bid,2) if bid is not None else None,liquidity_depth=depth,
                             currency='CNY',source='buff_market',price_kind='observed',source_item_id=str(mappings[name])))
@@ -161,9 +187,12 @@ async def _refresh(db, item_ids=None, *, live=False, providers=None):
                 _LAST_ATTEMPTS[provider]={'status':status,'checked_at':datetime.utcnow().isoformat()+'Z'}
                 details.append({'id':item.id,'source':provider,'status':status})
                 # Small bounded batches, no concurrent fan-out or retry storm.
-                if len(items)>1: await asyncio.sleep(3)
+                if item is not items[-1]: await asyncio.sleep(3)
+    # Defer inserts until all network I/O has finished, avoiding autoflush
+    # of the first quote (and the SQLite writer lock) during the next fetch.
+    db.add_all(pending)
     db.commit()
-    status='success' if (fetched or cached) and not failed else 'partial' if fetched or cached else 'error'
+    status='success' if (fetched or cached) and not (failed or skipped) else 'partial' if fetched or cached else 'error'
     return {'status':status,'fetched':fetched,'failed':failed,'skipped':skipped,'cached':cached,
             'items':details,'batch_limit':_MAX_BATCH,'data_mode':'live',
             'message':f'真实采集 {fetched} 条，复用缓存 {cached} 条，失败 {failed} 项，未映射或限流 {skipped} 项。历史不足时不补造曲线。'}

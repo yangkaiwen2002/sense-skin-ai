@@ -36,7 +36,7 @@ def chart_series(db, item, platform, days, kind):
             PriceSnapshot.currency=='CNY',PriceSnapshot.snapshot_time>=now-timedelta(days=days),
             PriceSnapshot.snapshot_time<=now).order_by(PriceSnapshot.snapshot_time,PriceSnapshot.id).all()
     source=rows[-1].source if rows else None
-    rows=[r for r in rows if r.source==source]
+    rows=[r for r in rows if r.source==source and r.source_item_id==rows[-1].source_item_id]
     # Daily last observation for long ranges, preserve invalid snapshots as gaps.
     if days>7:
         daily={}

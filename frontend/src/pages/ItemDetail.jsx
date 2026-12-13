@@ -3,7 +3,7 @@ import useWatchlist from "../hooks/useWatchlist";
 import ResearchBrief from "../components/ResearchBrief";
 import SkinImage from "../components/SkinImage";
 import { useState, useEffect } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate, useLocation } from "react-router-dom";
 import { CaretRight } from "@phosphor-icons/react";
 import PriceChart from "../components/PriceChart";
 import RiskBadge from "../components/RiskBadge";
@@ -79,6 +79,7 @@ function PlatformStrip({ platforms, bestPlatform }) {
 
 export default function ItemDetail() {
   const { itemId } = useParams();
+  const from = useLocation().state?.from;
   const navigate = useNavigate();
   const id = Number(itemId);
   const { ids: saved, toggle: toggleSaved, error: saveError } = useWatchlist();
@@ -146,6 +147,10 @@ export default function ItemDetail() {
 
   const platforms = overview.platforms || [];
   const best = platforms.find((p) => p.current_price > 0);
+  const sparse =
+    best?.price_kind === "observed" &&
+    !best.is_stale &&
+    best.observed_days_30d < 2;
   const scores = decision?.score_summary;
   const rc = RARITY_COLOR[overview.rarity] || "var(--accent)";
   const displayName = overview.item_name || overview.skin_name;
@@ -166,7 +171,7 @@ export default function ItemDetail() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 relative">
           <div className="py-3.5 flex items-center gap-1.5 text-xs">
             <button
-              onClick={() => navigate("/")}
+              onClick={() => navigate(from?.startsWith("/?") ? from : "/")}
               className="text-[var(--text-dim)] hover:text-[var(--text-secondary)] transition-colors"
             >
               市场
@@ -177,12 +182,12 @@ export default function ItemDetail() {
             </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-[30%_1fr] gap-0 items-center pb-5 sm:min-h-[280px]">
+          <div className="grid grid-cols-1 sm:grid-cols-[30%_1fr] gap-0 items-center pb-5 sm:min-h-[228px]">
             <div className="sm:pr-5 pb-2 sm:pb-4">
               <SkinImage
                 iconUrl={overview.icon_url}
                 name={overview.item_name}
-                className="detail-skin-art"
+                className="detail-skin-art detail-art-compact"
               />
               <p className="image-provenance">{overview.catalog?.image_note}</p>
             </div>
@@ -263,7 +268,7 @@ export default function ItemDetail() {
                     </div>
                   ) : (
                     <span className="text-xs text-[var(--text-dim)]">
-                      暂无数据
+                      {sparse ? "仅有 1 天采集记录" : "暂无数据"}
                     </span>
                   )}
                 </div>
@@ -302,7 +307,8 @@ export default function ItemDetail() {
                 )}
                 {best?.avg_30d && (
                   <div className="text-xs text-[var(--text-secondary)] font-tabular">
-                    30日均价 {formatCNY(best.avg_30d)}
+                    近 30 日均价 {formatCNY(best.avg_30d)} · 有效{" "}
+                    {best.observed_days_30d} 天
                   </div>
                 )}
                 {riskLabels.length > 0 && <RiskBadge labels={riskLabels} />}
@@ -345,7 +351,7 @@ export default function ItemDetail() {
         </p>
       )}
       {/* Platform strip */}
-      {platforms.length > 0 && (
+      {platforms.length > 1 && (
         <div className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4">
             <PlatformStrip
@@ -367,6 +373,10 @@ export default function ItemDetail() {
         <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_340px] gap-5 items-start">
           <div className="flex flex-col gap-5 min-w-0">
             <PriceChart
+              key={id}
+              initialPlatform={
+                best?.price_kind === "observed" ? best.platform : undefined
+              }
               itemId={id}
               quoteScope={overview.catalog?.quote_scope}
               onRefresh={() => {
@@ -450,6 +460,20 @@ export default function ItemDetail() {
               <h2 className="text-sm font-semibold mb-3">规则信号与依据</h2>
               {decision ? (
                 <DecisionPanel decision={decision} loading={decisionLoading} />
+              ) : sparse ? (
+                <div className="surface-card p-5">
+                  <h3 className="font-semibold">已取得报价，历史不足</h3>
+                  <p className="muted-copy mt-2">
+                    目前仅有 1 天真实报价，暂不判断估值和趋势。7
+                    日涨跌需要今天与 7 天前的同源记录。
+                  </p>
+                  <a
+                    href="#history"
+                    className="text-[var(--accent)] inline-block mt-3"
+                  >
+                    查看采集记录 →
+                  </a>
+                </div>
               ) : !platforms.some((p) => p.current_price > 0 && !p.is_stale) ? (
                 <EmptyState
                   title="暂无可用研究信号"

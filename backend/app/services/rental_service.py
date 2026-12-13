@@ -70,6 +70,10 @@ def rent_vs_buy(db: Session, item_id: int, req: RentVsBuyRequest) -> RentVsBuyRe
         "budget_unverified": "租金在预算内，但押金金额未知，无法确认总资金需求。",
         "insufficient_data": "缺少有效购买报价或可用租赁库存，无法给出建议。",
     }[recommendation]
+    if recommendation == "buy" and not rental:
+        explanation = "预算可覆盖购买本金。缺少有效租赁报价，无法判断租买哪种更省。"
+    if recommendation == "rent" and not quote:
+        explanation = "预算可覆盖已知租金。缺少有效购买报价，无法判断租买哪种更省。"
     explanation += " 租赁报价尚未接入实时来源，仅供演示比较。"
     explanation += f" 预算 ¥{req.budget:.2f}；转卖损耗按本次持有期的 {req.expected_resale_loss_pct:.1%} 情景计算，未包含平台手续费及未来价格变化。"
     if deposit:

@@ -163,17 +163,13 @@ export default function System() {
               </strong>
               <p>
                 {status.data_mode === "mock"
-                  ? "业务接口使用可重复的演示数据；Agent 调用真实本地模型。"
+                  ? "批量刷新默认读取演示数据。按件采集的真实报价会单独标注。"
                   : "真实采集适配器已启用，每条快照仍需检查来源与时间。"}
               </p>
               <dl>
                 <div>
                   <dt>行情 / 租赁</dt>
-                  <dd>
-                    {status.data_mode === "mock"
-                      ? "演示 / 演示"
-                      : "按快照标注 / 演示"}
-                  </dd>
+                  <dd>按快照标注 / 演示</dd>
                 </div>
                 <div>
                   <dt>使用范围</dt>
@@ -241,7 +237,10 @@ export default function System() {
             <h3>{p.id}</h3>
             <p>{p.detail}</p>
             {p.mapped_items !== undefined && (
-              <p>已映射 {p.mapped_items} 个商品规格</p>
+              <p>
+                已映射 {p.mapped_items.toLocaleString()}{" "}
+                个候选市场名称，实际报价需采集核验
+              </p>
             )}
             {p.last_attempt && (
               <p>
