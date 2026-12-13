@@ -4,6 +4,8 @@ CS2 饰品研究工作区：浏览行情、比较平台、计算租买成本，�
 
 **推荐运行方式：完整静态目录 + 按件真实采集 + 免费本地 Agent。** 保留 Mock 租金与示例事件，真实/演示/过期数据分别标注。项目定位为可验收的单用户本地产品，生产部署缺口见 [工程证据与边界](docs/engineering-evidence.md)。
 
+[最新验收与页面截图](docs/market-research-2026-12-13.md) · [真实报价覆盖与工程边界](docs/engineering-evidence.md)
+
 ## 快速启动
 
 要求 Python 3.12+、Node 22.12+，以及 [Ollama](https://ollama.com/download)。
@@ -23,7 +25,7 @@ make dev
 
 ## 用户流程
 
-- **饰品市场**：22,607 个规格、2,246 款基础皮肤；精确版本图片，服务端分页、全库筛选与量化统计。
+- **饰品市场**：22,607 个规格、2,246 款基础皮肤；中英文检索、网格与列表、按件采集、自选和跨页对比。内置 15,269 个 BUFF 候选市场名称，可匹配 17,080 个规格。真实报价需逐件核验。
 - **详情 / 平台对比 / 租买**：可拖动与键盘操作的 1日–1年价格图、逐件真实采集、采样点与来源说明；真实历史不足不补造，模拟走势须主动切换。
 - **AI 研究**：至多三件饰品，四类任务，模型选工具、受限执行、结构化报告、来源引用、一次修复、继续追问、停止和失败恢复。
 - **知识库**：19,180 条可检索资料（70 条规则/方法、19,110 条目录事实），36 个来源记录；BM25、字符 TF-IDF 与 RRF，按来源和类型筛选，无需向量模型。
@@ -58,7 +60,7 @@ flowchart LR
 
 | 参数 | 用途 |
 | --- | --- |
-| `DATA_MODE=mock` | 旧批量/研究刷新使用演示数据；详情页「采集真实报价」显式访问外部来源 |
+| `DATA_MODE=mock` | 工作区批量刷新读取演示数据。首页、详情页按件采集或研究时勾选 BUFF 会访问指定真实来源 |
 | `DATA_MODE=live` | 批量刷新使用 Steam / BUFF；每批最多 5 件，成功与否按来源响应判断 |
 | `AI_PROVIDER=ollama` | 免费本地 Agent |
 | `OLLAMA_URL` / `OLLAMA_MODEL` | 服务地址 / 模型名称，默认 qwen3:4b |
@@ -72,14 +74,14 @@ flowchart LR
 ```bash
 make check       # Python 测试 + TypeScript + Node 单测 + Vitest 交互测试 + Vite 构建
 make evaluate    # 102 题双语检索回归门禁
-make smoke       # 已启动 make dev 后：真实本地模型的行情/知识/租买验收
+make smoke       # 已启动 make dev 后：真实本地模型的行情/对比/知识/租买验收
 ```
 
 `make check` 固定 BLAS/OpenMP 为一个线程，避免部分 macOS 原生 FAISS 环境初始化阻塞。真实 embedding 烟测需显式开启，默认跳过；单测中的固定向量仅用于验证检索逻辑。
 
 GitHub Actions 同时验证后端、前端和检索基线。运行时 token、耗时与成功/失败计数来自实际返回与持久化记录，不填充营销数字。
 
-最新目录、行情 API、知识检索、真实模型与截图见 [2026-12-10 验收记录](docs/catalog-market-knowledge.md)。
+早期目录导入、行情 API 和知识检索记录见 [2026-12-10 验收记录](docs/catalog-market-knowledge.md)。
 此前版本结果保留在 [2026-11-27 验收记录](docs/validation-2026-11-27.md)。
 量化卡片、平台价差、租买成本与研究统计的计算口径及截图见 [量化界面验收](docs/quantitative-ui.md)。
 

@@ -113,7 +113,7 @@ export default function OpportunityPanel({ opportunities, loading }) {
 
   return (
     <div
-      className="flex gap-2.5 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-2 -mx-4 px-4 sm:mx-0 sm:px-0"
+      className="flex gap-2.5 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-2"
       style={{ maskImage: 'linear-gradient(90deg, black 92%, transparent)' }}
     >
       {loading

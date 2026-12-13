@@ -13,14 +13,14 @@ import app.models  # noqa: register all models
 
 from app.limiter import limiter
 from app.routers import items, analytics, compare, rental, reports, buff, chat, rag, scoring, research, workspace
-from app.services.price_fetcher import refresh_all_prices
+from app.services.price_fetcher import refresh_all_prices, refresh_scheduled_prices
 from app.services.news_ingestion import refresh_news, get_news
 from app.schema_updates import ensure_price_provenance, ensure_workspace_schema, ensure_catalog_schema
 
 async def _scheduled_refresh():
     db: Session = SessionLocal()
     try:
-        await refresh_all_prices(db)
+        await refresh_scheduled_prices(db)
         await refresh_news(db)
     finally:
         db.close()

@@ -13,8 +13,23 @@ async function request(path, options = {}) {
   }
 }
 
-export const getCatalog = (params) =>
-  request(`/items/catalog?${new URLSearchParams(params)}`);
+export const getCatalog = (params, signal) =>
+  request(`/items/catalog?${new URLSearchParams(params)}`, { signal });
+export async function getItemBatch(ids, signal) {
+  if (!ids.length) return [];
+  const params = new URLSearchParams(ids.map((id) => ["ids", String(id)]));
+  const data = await request(`/items/batch?${params}`, { signal });
+  return ids.map((id, index) => {
+    const row = data?.[index];
+    return row?.id === id
+      ? {
+          ...row,
+          item_id: id,
+          platforms: row.current_price == null ? [] : [row],
+        }
+      : null;
+  });
+}
 export const getItems = (limit = 50) => request(`/items?limit=${limit}`);
 export const searchItems = (q) =>
   request(`/items/search?q=${encodeURIComponent(q)}`);

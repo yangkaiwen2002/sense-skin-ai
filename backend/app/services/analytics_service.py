@@ -1,3 +1,4 @@
+from collections import defaultdict
 from datetime import datetime, timedelta
 from sqlalchemy.orm import Session
 
@@ -15,22 +16,14 @@ def get_item_overview(db: Session, item_id: int) -> ItemOverview | None:
     if not item:
         return None
 
-    platforms = db.query(Platform).all()
+    groups = defaultdict(list)
+    rows = db.query(Platform, PriceSnapshot).join(PriceSnapshot, PriceSnapshot.platform_id == Platform.id).filter(
+        PriceSnapshot.item_id == item_id, PriceSnapshot.snapshot_time <= datetime.utcnow(),
+        PriceSnapshot.currency == "CNY")
+    for platform, snapshot in rows:
+        groups[platform].append(snapshot)
     platform_analytics = []
-
-    for platform in platforms:
-        snapshots = (
-            db.query(PriceSnapshot)
-            .filter(
-                PriceSnapshot.item_id == item_id,
-                PriceSnapshot.platform_id == platform.id,
-            )
-            .order_by(PriceSnapshot.snapshot_time.asc())
-            .all()
-        )
-
-        if not snapshots:
-            continue
+    for platform, snapshots in groups.items():
 
         metrics = summarize_snapshots(snapshots)
         if metrics is None:
@@ -74,6 +67,7 @@ def get_price_history(
     query = db.query(PriceSnapshot).filter(
         PriceSnapshot.item_id == item_id,
         PriceSnapshot.snapshot_time >= since,
+        PriceSnapshot.currency == "CNY",
     )
 
     if platform_name:
@@ -94,7 +88,7 @@ def get_price_history(
 
     if snapshots:
         latest = snapshots[-1]
-        snapshots = [s for s in snapshots if s.price_kind == latest.price_kind and s.source == latest.source]
+        snapshots = [s for s in snapshots if s.price_kind == latest.price_kind and s.source == latest.source and s.source_item_id == latest.source_item_id]
     daily = {}
     for snapshot in snapshots:
         daily[snapshot.snapshot_time.date()] = snapshot

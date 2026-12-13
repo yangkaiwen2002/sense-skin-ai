@@ -37,30 +37,22 @@ const stamp = (value: string, full = true) =>
     day: "2-digit",
     ...(full ? { hour: "2-digit", minute: "2-digit", hour12: false } : {}),
   }).format(new Date(value));
-const outcomes: Record<string, string> = {
-  ok: "已采集",
-  cached: "使用10分钟内缓存",
-  unmapped_identity: "尚未映射此商品",
-  rate_limited: "来源限流，稍后再试",
-  authorization_required: "需要有效授权",
-  network_or_response_error: "连接或响应失败",
-  no_quote: "暂无有效报价",
-  identity_mismatch: "身份不一致，已拒绝入库",
-  fetch_failed: "采集失败",
-  upstream_unavailable: "来源暂不可用",
-  timeout: "连接超时",
-};
+import { collectionMessage } from "../utils/collection";
 export default function PriceChart({
   itemId,
+  initialPlatform,
   quoteScope,
   onRefresh,
 }: {
   itemId: number;
+  initialPlatform?: string;
   quoteScope?: string;
   onRefresh?: () => void;
 }) {
   const [days, setDays] = useState(30),
-    [platform, setPlatform] = useState("BUFF"),
+    [platform, setPlatform] = useState(
+      initialPlatform === "Steam" ? "Steam" : "BUFF",
+    ),
     [kind, setKind] = useState<"observed" | "demo">("observed");
   const [series, setSeries] = useState<Series | null>(null),
     [loading, setLoading] = useState(true),
@@ -150,6 +142,7 @@ export default function PriceChart({
             平台
             <select
               aria-label="走势图平台"
+              disabled={refreshing}
               value={platform}
               onChange={(e) => setPlatform(e.target.value)}
             >
@@ -201,7 +194,7 @@ export default function PriceChart({
           <p>{refresh.message}</p>
           {refresh.items?.map((r, i) => (
             <p key={i}>
-              {r.source}：{outcomes[r.status] || "来源暂不可用"}
+              {r.source}：{collectionMessage(r.status)}
             </p>
           ))}
         </div>
@@ -255,6 +248,16 @@ export default function PriceChart({
           >
             重试走势
           </button>
+        </div>
+      ) : chart.points.length === 1 ? (
+        <div className="single-quote">
+          <ChartLineUp size={24} />
+          <p>
+            当前区间只有一个有效价格。
+            {days > 7
+              ? "长周期每天保留最后一笔，可切换到 1 周查看日内采样。"
+              : "记录下一笔不同时间的报价后即可比较。"}
+          </p>
         </div>
       ) : !chart.points.length ? (
         <div className="chart-state">
@@ -345,24 +348,28 @@ export default function PriceChart({
             <span>{stamp(chart.start.time, false)}</span>
             <span>{stamp(chart.end!.time, false)}</span>
           </div>
-          <label className="chart-scrubber">
-            拖动图表查看价格，也可用左右方向键移动时间滑块
-            <input
-              aria-label="查看历史价格的时间滑块"
-              type="range"
-              min={0}
-              max={Math.max(0, chart.points.length - 1)}
-              value={active ?? chart.points.length - 1}
-              disabled={chart.points.length < 2}
-              aria-valuetext={
-                selected
-                  ? `${stamp(selected.time)} ${formatCNY(selected.price)}`
-                  : ""
-              }
-              onChange={(e) => setActive(Number(e.target.value))}
-            />
-          </label>
         </div>
+      )}
+      {!!chart.points.length && (
+        <label className="chart-scrubber">
+          {chart.points.length > 1
+            ? "拖动图表查看价格，也可用左右方向键移动时间滑块"
+            : "需要至少两个采样点才能拖动"}
+          <input
+            aria-label="查看历史价格的时间滑块"
+            type="range"
+            min={0}
+            max={Math.max(0, chart.points.length - 1)}
+            value={active ?? chart.points.length - 1}
+            disabled={chart.points.length < 2}
+            aria-valuetext={
+              selected
+                ? `${stamp(selected.time)} ${formatCNY(selected.price)}`
+                : ""
+            }
+            onChange={(e) => setActive(Number(e.target.value))}
+          />
+        </label>
       )}
       <div className="chart-ranges" role="group" aria-label="价格时间区间">
         {ranges.map(([n, label]) => (

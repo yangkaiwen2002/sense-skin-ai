@@ -155,3 +155,25 @@ def test_rental_evidence_budget_keeps_unknown_deposit_warning(research, monkeypa
     sources = events(response)[-1]['run']['sources']
     rental_quotes = [e['quote'] for e in agent.evidence_catalog(sources) if e['kind']=='rental']
     assert any('押金' in quote and '金额未知' in quote for quote in rental_quotes)
+
+
+def test_empty_market_sources_are_insufficient_not_demo():
+    source = {**SOURCES[0], "kind": "market", "title": "测试商品", "data": {"overview": {"platforms": []}}}
+    assert agent.validate_report(json.dumps(VALID), [source]).conclusion == "数据不足"
+    assert agent.evidence_catalog([source])[0]["title"] == "测试商品"
+
+
+@pytest.mark.anyio
+async def test_decoding_keeps_quantities_in_server_resolved_quote(monkeypatch):
+    async def constrained(messages, *, schema):
+        props = schema["$defs"]["EvidenceSelection"]["properties"]
+        assert "E1" in props["evidence_id"]["enum"]
+        entry = json.loads(messages[-1]["content"])["evidence"][0]
+        assert "source_id" not in entry and entry["evidence_id"] == "E1"
+        assert entry["quote"] in SOURCES[0]["summary"]
+        draft = {"conclusion": "知识说明", "next_action": "阅读来源全文",
+                 "findings": [{"evidence_id": "E1", "observation": "此处只有演示数据"}]}
+        return {"role": "assistant", "content": json.dumps(draft)}, {}
+    monkeypatch.setattr(agent, "chat", constrained)
+    report, details = await agent.structured_answer("报价", SOURCES, [])
+    assert details["validated"] and "100.50" in report.findings[0].quote

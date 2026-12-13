@@ -58,6 +58,7 @@ export async function workspaceRequest<T>(
     headers: { "Content-Type": "application/json", ...options.headers },
   });
   const data = await response.json().catch(() => ({}));
+  if (response.status === 429) throw new Error("操作频繁，请稍后重试。");
   if (!response.ok)
     throw new Error(
       typeof data.detail === "string"

@@ -8,7 +8,7 @@ import Skeleton from "../components/ui/Skeleton";
 import SkinImage from "../components/SkinImage";
 import Button from "../components/ui/Button";
 import EmptyState from "../components/ui/EmptyState";
-import { getItemOverview } from "../services/api";
+import { getItemBatch } from "../services/api";
 import { formatCNY } from "../utils/formatters";
 export default function Watchlist() {
   const navigate = useNavigate(),
@@ -18,10 +18,10 @@ export default function Watchlist() {
     [failed, setFailed] = useState(false),
     [reload, setReload] = useState(0);
   useEffect(() => {
-    let ignore = false;
+    const controller = new AbortController();
     setLoading(true);
-    Promise.all(ids.map((id) => getItemOverview(id))).then((data) => {
-      if (ignore) return;
+    getItemBatch(ids, controller.signal).then((data) => {
+      if (controller.signal.aborted) return;
       setItems(
         data.map(
           (item, index) => item || { item_id: ids[index], unavailable: true },
@@ -31,7 +31,7 @@ export default function Watchlist() {
       setLoading(false);
     });
     return () => {
-      ignore = true;
+      controller.abort();
     };
   }, [ids, reload]);
   return (
@@ -83,7 +83,7 @@ export default function Watchlist() {
         <EmptyState
           icon={Star}
           title="把喜欢的饰品加入自选"
-          sub="在饰品详情页点击「加入自选」，即可在这里集中查看。"
+          sub="点击市场卡片上的星标，即可在这里集中查看报价。"
           action={
             <Button variant="primary" onClick={() => navigate("/")}>
               发现饰品

@@ -15,6 +15,7 @@ export default function RentVsBuy() {
   const initialItem = params.get('item')
   const [selected, setSelected] = useState(null), [days, setDays] = useState(7), [budget, setBudget] = useState(1000)
   const [result, setResult] = useState(null), [loading, setLoading] = useState(false), [error, setError] = useState('')
+  const [lossPct, setLossPct] = useState(4)
   const [selecting, setSelecting] = useState(false)
   const version = useRef(0)
   const resultRef = useRef(null)
@@ -45,7 +46,7 @@ export default function RentVsBuy() {
     if (!selected) return
     const requestVersion = ++version.current
     setLoading(true); setError(''); setResult(null)
-    const data = await rentVsBuy(selected.id, { days: Number(days), budget: Number(budget) })
+    const data = await rentVsBuy(selected.id, { days: Number(days), budget: Number(budget), expected_resale_loss_pct: Number(lossPct) / 100 })
     if (requestVersion !== version.current) return
     setLoading(false)
     if (data) setResult(data)
@@ -77,6 +78,11 @@ export default function RentVsBuy() {
                 <p className="field-help">押金金额未知时，不会视为零押金。</p>
               </div>
             </div>
+            <div>
+              <label className="field-label" htmlFor="rental-loss">04 · 持有期转卖损耗（%）</label>
+              <input id="rental-loss" className="field-input" type="number" min="0" max="100" required step="0.01" value={lossPct} onChange={e=>edit(setLossPct,e.target.value)}/>
+              <p className="field-help">自定义情景，按买入价的比例计算。损耗不随天数自动倍增。</p>
+            </div>
             <Button type="submit" variant="primary" disabled={!selected} loading={loading} className="w-full"><Calculator size={18} />{loading ? '正在比较方案…' : '比较租赁与购买'}</Button>
           </fieldset>
         </form>
@@ -84,6 +90,10 @@ export default function RentVsBuy() {
         {result && <section ref={resultRef} tabIndex={-1} className="mt-6 rental-result" aria-label="租买分析结果" aria-live="polite">
           <div className="flex items-center gap-2 mb-3"><CheckCircle size={19} className="text-[var(--accent)]" /><h2 className="text-base font-semibold">{result.days} 天使用方案</h2></div>
           <p className="muted-copy mb-3">{result.item_name} · 预算 {formatCNY(result.budget)}</p>
+          {result.buy_resale_loss != null && <div className="rental-threshold">
+            <strong>{formatCNY(result.buy_resale_loss / result.days)} / 天</strong>
+            <p>按 {lossPct}% 损耗计算，日均租金低于此值时，租金合计低于预计转卖损耗。另需核对押金、手续费和预算。</p>
+          </div>}
           <RentVsBuyCard {...result} />
           <div className="flex gap-3 flex-wrap mt-4"><Button onClick={() => navigate(`/item/${result.item_id}`)}>查看饰品研究</Button><Button variant="ghost" onClick={() => navigate(`/compare/${result.item_id}`)}>核对平台报价</Button></div>
         </section>}

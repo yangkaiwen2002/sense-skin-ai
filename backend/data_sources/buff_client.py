@@ -166,7 +166,11 @@ def fetch_buff_goods_info(goods_id: int) -> dict:
     d = data.get("data", {})
     if not isinstance(d, dict):
         return {"ok": False, "error": "invalid_response", "goods_id": goods_id}
+    if str(d.get("id", goods_id)) != str(goods_id):
+        return {"ok": False, "error": "identity_mismatch", "goods_id": goods_id}
     def amount(value):
+        if isinstance(value, bool):
+            return None
         try:
             number = float(value)
             return number if math.isfinite(number) and number > 0 else None

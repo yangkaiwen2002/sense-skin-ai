@@ -35,14 +35,14 @@ export default function RentVsBuyCard({ rent_cost, buy_price, buy_affordable, re
       <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-[var(--border-subtle)]">
         <Plan
           label="租赁方案" amount={rent_cost} sub={`${days} 天租赁总费用`}
-          recommended={recommendation === 'rent'} platform={rental_platform}
+          recommended={buy_price != null && recommendation === 'rent'} platform={rental_platform}
           pros="按使用期付租金" cons="可能需要押金，持续付费"
         >
           <p className="text-xs leading-5 mt-3 text-[var(--text-secondary)]">{!rent_available ? '暂无可用租赁报价' : deposit_required ? '需另行确认押金，预算是否足够尚不确定' : rent_affordable === false ? '租金已超出当前预算' : '请核对实际租金及押金要求'}</p>
         </Plan>
         <Plan
           label="购买方案" amount={buy_resale_loss} sub={`${days} 天持有后转卖预估损耗`}
-          recommended={recommendation === 'buy'} platform={buy_platform}
+          recommended={rent_available && recommendation === 'buy'} platform={buy_platform}
           pros="拥有饰品，可自行决定出售时间" cons="占用本金，转卖价格不确定"
         >
           <p className="text-sm mt-3">购买本金 <strong className="font-tabular">{formatCNY(buy_price)}</strong></p>

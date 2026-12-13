@@ -34,7 +34,9 @@ from app.rag.fusion import DEFAULT_RRF_K, FusionWeights, reciprocal_rank_fusion
 from app.rag.models import KnowledgeBaseError, KnowledgeEntry, RetrievalDetail, RetrievalResult
 from app.rag.tokenization import tokenize
 from app.rag.corpus import load_corpus, corpus_hash
-from collections import Counter
+from collections import Counter, defaultdict
+from threading import Lock
+from app.services.market_identity import normalize
 
 logger = logging.getLogger(__name__)
 
@@ -194,6 +196,15 @@ class HybridRetriever:
         self._entries_ordered: list[KnowledgeEntry] = []
         self._entries_by_id: dict[int, KnowledgeEntry] = {}
         self._load(data_path)
+        self._names = defaultdict(set)
+        for entry in self._entries_ordered:
+            # Only canonical names, never linked collections or tournament aliases.
+            names = [entry.title]
+            if entry.kind == "catalog" and entry.aliases:
+                names.append(entry.aliases[0])
+            for name in names:
+                if normalize(name):
+                    self._names[normalize(name)].add(entry.id)
 
         ids    = [e.id for e in self._entries_ordered]
         corpus = [_doc_text(e) for e in self._entries_ordered]
@@ -283,6 +294,13 @@ class HybridRetriever:
         if not ranked_lists:
             return {"results": [], "meta": meta}
 
+        # Promote an exact entity within lexical candidates *before* RRF.
+        # Raw scores remain intact and the displayed ranks explain the fusion.
+        exact = self._names.get(normalize(question), set()) & allowed_ids
+        if exact:
+            for engine, hits in ranked_lists.items():
+                if engine in ("tfidf", "bm25"):
+                    hits.sort(key=lambda hit: hit[0] not in exact)
         fused_hits = reciprocal_rank_fusion(ranked_lists, self._weights, k=self._rrf_k)
         active = list(ranked_lists)
 
@@ -303,7 +321,7 @@ class HybridRetriever:
                 fused_score=round(hit.fused_score, 6),
                 retrieval_details=detail,
             )
-            results.append({**result.to_dict(), **entry.metadata()})
+            results.append({**result.to_dict(), **entry.metadata(), "exact_name": entry.id in exact})
         meta.update(active_retrievers=active, total=len(fused_hits), elapsed_ms=round((perf_counter() - started) * 1000, 3))
         return {"results": results, "meta": meta}
 
@@ -341,11 +359,16 @@ Retriever = HybridRetriever
 
 # Singleton — built once per process on first use, exactly like the old retriever.
 _retriever: Optional[HybridRetriever] = None
+_init_lock = Lock()
 
 
 def get_retriever() -> HybridRetriever:
     global _retriever
-    if _retriever is None:
+    if _retriever is not None:
+        return _retriever
+    with _init_lock:
+        if _retriever is not None:
+            return _retriever
         from app.config import settings
         _retriever = HybridRetriever(
             embedder=SentenceTransformerEmbedder(settings.RAG_EMBEDDING_MODEL),

@@ -17,6 +17,7 @@ interface Entry extends KnowledgeMetadata {
   category: string;
   content: string;
   kind: string;
+  exact_name?: boolean;
   retrieval_details?: { bm25_rank: number | null; tfidf_rank: number | null };
   source_record_id?: string;
 }
@@ -304,6 +305,11 @@ export default function Knowledge() {
               <div>
                 <div className="knowledge-entry-top">
                   <small>{entry.category}</small>
+                  {entry.exact_name && (
+                    <span className="source-badge source-observed">
+                      精确名称
+                    </span>
+                  )}
                   <span>
                     {entry.kind === "catalog" ? "基础资料" : "规则 / 方法"}
                   </span>

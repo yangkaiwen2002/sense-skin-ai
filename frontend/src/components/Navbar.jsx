@@ -24,7 +24,17 @@ export default function Navbar() {
     <header className="site-header">
       <div className="site-nav">
         <Link to="/" className="brand">
-          <span className="brand-symbol">S</span>
+          <span className="brand-symbol" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="29" height="29" fill="none">
+              <path
+                d="M24 8H12a4 4 0 0 0 0 8h8a4 4 0 0 1 0 8H8"
+                stroke="currentColor"
+                strokeWidth="3.5"
+                strokeLinecap="round"
+              />
+              <circle cx="24" cy="8" r="2.6" fill="#95e6fc" />
+            </svg>
+          </span>
           <span>
             SenseSkin<small>饰品行情与研究</small>
           </span>

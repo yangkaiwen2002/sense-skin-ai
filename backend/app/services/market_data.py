@@ -41,7 +41,8 @@ def summarize_snapshots(snapshots, now=None):
     if not rows:
         return None
     current = rows[-1]
-    rows = [s for s in rows if s.price_kind == current.price_kind and s.source == current.source]
+    rows = [s for s in rows if s.price_kind == current.price_kind and s.source == current.source
+            and s.source_item_id == current.source_item_id]
     daily = {}
     for row in rows:
         daily[row.snapshot_time.date()] = row
